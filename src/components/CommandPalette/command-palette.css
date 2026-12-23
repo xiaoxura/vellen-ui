@@ -1,0 +1,178 @@
+@layer components {
+  .vl-cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vl-z-dialog);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: min(14vh, 112px) 16px 24px;
+    background-color: var(--vl-scrim);
+    backdrop-filter: blur(4px);
+    animation: vl-backdrop-in var(--vl-dur-2) var(--vl-ease-out) both;
+  }
+
+  .vl-cmd-panel {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--vl-radius-panel);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    color: var(--vl-text);
+    box-shadow: var(--vl-shadow-dialog);
+    outline: none;
+    animation: vl-dialog-in var(--vl-spring-soft-dur) var(--vl-spring-soft) both;
+  }
+
+  .vl-cmd__input-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    height: 46px;
+    border-bottom: 1px solid var(--vl-border);
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-cmd__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-md);
+    outline: none;
+  }
+
+  .vl-cmd__input::placeholder {
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-cmd__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-cmd__clear:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-cmd__list {
+    max-height: min(360px, 52vh);
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vl-cmd__group-label {
+    padding: 8px 10px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vl-text-subtle);
+    letter-spacing: 0.03em;
+  }
+
+  .vl-cmd__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--vl-radius-control);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-cmd__item[data-highlighted="true"] {
+    background-color: var(--vl-accent-soft);
+    color: var(--vl-accent);
+  }
+
+  .vl-cmd__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vl-cmd__item-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .vl-cmd__item-title {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vl-cmd__item-sub {
+    font-size: 12px;
+    color: var(--vl-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vl-cmd__shortcut {
+    padding: 1px 6px;
+    border-radius: var(--vl-radius-xs);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-surface);
+    font-family: var(--vl-font-code);
+    font-size: 11px;
+    color: var(--vl-text-muted);
+    flex-shrink: 0;
+  }
+
+  .vl-cmd__empty {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: var(--vl-font-size-sm);
+    color: var(--vl-text-muted);
+  }
+
+  .vl-cmd__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    border-top: 1px solid var(--vl-border);
+    background-color: var(--vl-surface);
+    font-size: 11.5px;
+    color: var(--vl-text-subtle);
+  }
+}

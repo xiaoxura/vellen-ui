@@ -1,0 +1,231 @@
+/* ==========================================================================
+ * vellen-ui · Built-in Theme Presets (16 Crisp Light & Dark Palettes)
+ * ========================================================================== */
+
+/* 1. 清行 (qingxing) — 纯白高净度默认浅色 */
+:root,
+[data-vl-theme="qingxing"],
+[data-theme="qingxing"] {
+  --vl-accent: #0169CC;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FFFFFF;
+  --vl-text: #0D0D0D;
+  --vl-surface: #F7F7F7;
+  --vl-code-bg: #F0F0F0;
+  --vl-sidebar: #FFFFFF;
+  --vl-verified: #0F766E;
+  --vl-warning: #B45309;
+  --vl-danger: #C2410C;
+  color-scheme: light;
+}
+
+/* 2. 草稿 (caogao) — 暖白手稿纸张 */
+[data-vl-theme="caogao"],
+[data-theme="caogao"] {
+  --vl-accent: #2B5B84;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FAF8F5;
+  --vl-text: #1C1917;
+  --vl-surface: #F2EFE9;
+  --vl-code-bg: #EAE5DC;
+  --vl-sidebar: #F6F3EC;
+  color-scheme: light;
+}
+
+/* 3. 林地 (lindi) — 植物标本室松柏绿 */
+[data-vl-theme="lindi"],
+[data-theme="lindi"] {
+  --vl-accent: #1F6E58;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #F7FAF8;
+  --vl-text: #10211B;
+  --vl-surface: #EDF4F0;
+  --vl-code-bg: #E2ECE7;
+  --vl-sidebar: #F1F7F4;
+  color-scheme: light;
+}
+
+/* 4. 源码 (yuanma) — 工程文档冷灰 */
+[data-vl-theme="yuanma"],
+[data-theme="yuanma"] {
+  --vl-accent: #0969DA;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #F8FAFC;
+  --vl-text: #0F172A;
+  --vl-surface: #F1F5F9;
+  --vl-code-bg: #E2E8F0;
+  --vl-sidebar: #F3F6FA;
+  color-scheme: light;
+}
+
+/* 5. 炉火 (luhuo) — 典雅书房琥珀赭石 */
+[data-vl-theme="luhuo"],
+[data-theme="luhuo"] {
+  --vl-accent: #B45309;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FDFBF7;
+  --vl-text: #1F1814;
+  --vl-surface: #F6EFE6;
+  --vl-code-bg: #EFE5D8;
+  --vl-sidebar: #F9F4EC;
+  color-scheme: light;
+}
+
+/* 6. 轨道 (guidao) — 精密观测深空蓝灰 */
+[data-vl-theme="guidao"],
+[data-theme="guidao"] {
+  --vl-accent: #3B5BDB;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #F8F9FC;
+  --vl-text: #111827;
+  --vl-surface: #EEF1F7;
+  --vl-code-bg: #E4E9F2;
+  --vl-sidebar: #F3F5FA;
+  color-scheme: light;
+}
+
+/* 7. 宁静 (ningjing) — 实验室器皿青灰 */
+[data-vl-theme="ningjing"],
+[data-theme="ningjing"] {
+  --vl-accent: #0E7490;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #F7FAFA;
+  --vl-text: #0F1E22;
+  --vl-surface: #ECF3F4;
+  --vl-code-bg: #E0ECEE;
+  --vl-sidebar: #F1F7F8;
+  color-scheme: light;
+}
+
+/* 8. 聚焦 (jujiao) — 极简黑白单色高对比 */
+[data-vl-theme="jujiao"],
+[data-theme="jujiao"] {
+  --vl-accent: #18181B;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FFFFFF;
+  --vl-text: #09090B;
+  --vl-surface: #F4F4F5;
+  --vl-code-bg: #E4E4E7;
+  --vl-sidebar: #FAFAFA;
+  color-scheme: light;
+}
+
+/* 9. 绽放 (zhanfang) — 克制靛紫调性 */
+[data-vl-theme="zhanfang"],
+[data-theme="zhanfang"] {
+  --vl-accent: #6D28D9;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FCFBFD;
+  --vl-text: #1A1423;
+  --vl-surface: #F4F1F8;
+  --vl-code-bg: #EBE5F3;
+  --vl-sidebar: #F8F5FB;
+  color-scheme: light;
+}
+
+/* 10. 现代派 (xiandaipai) — 瑞士出版朱红点缀 */
+[data-vl-theme="xiandaipai"],
+[data-theme="xiandaipai"] {
+  --vl-accent: #C83E2B;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FAFAFA;
+  --vl-text: #121212;
+  --vl-surface: #F0F0EE;
+  --vl-code-bg: #E7E6E2;
+  --vl-sidebar: #F5F5F3;
+  color-scheme: light;
+}
+
+/* 11. 印刷 (yinshua) — 顶刊胶版米纸油墨 */
+[data-vl-theme="yinshua"],
+[data-theme="yinshua"] {
+  --vl-accent: #1D4E89;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #F6F4EE;
+  --vl-text: #1A1A1A;
+  --vl-surface: #ECE8DF;
+  --vl-code-bg: #E3DDD1;
+  --vl-sidebar: #F1EEE6;
+  color-scheme: light;
+}
+
+/* 12. 暖纸 (nuanzhi) — 陶土期刊暖纸 */
+[data-vl-theme="nuanzhi"],
+[data-theme="nuanzhi"] {
+  --vl-accent: #B8522E;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FAF7F2;
+  --vl-text: #1F1D1A;
+  --vl-surface: #F4EFE6;
+  --vl-code-bg: #ECE4D7;
+  --vl-sidebar: #F6F1E9;
+  --vl-verified: #2A6B52;
+  --vl-warning: #A36417;
+  --vl-danger: #B42318;
+  color-scheme: light;
+}
+
+/* 13. 午夜 (wuye) — 深邃天文蓝暗色 */
+[data-vl-theme="wuye"],
+[data-theme="wuye"] {
+  --vl-accent: #4DA3FF;
+  --vl-accent-fg: #071320;
+  --vl-bg: #0D1117;
+  --vl-text: #E6EDF3;
+  --vl-surface: #161B22;
+  --vl-code-bg: #21262D;
+  --vl-sidebar: #0B0F14;
+  --vl-verified: #34D399;
+  --vl-warning: #FBBF24;
+  --vl-danger: #FB7185;
+  --vl-text-subtle: #8B949E;
+  color-scheme: dark;
+}
+
+/* 14. 文集 (wenji) — 夜间暖炭精读 */
+[data-vl-theme="wenji"],
+[data-theme="wenji"] {
+  --vl-accent: #D99B52;
+  --vl-accent-fg: #18120B;
+  --vl-bg: #171513;
+  --vl-text: #EAE4DC;
+  --vl-surface: #211E1B;
+  --vl-code-bg: #2B2723;
+  --vl-sidebar: #131110;
+  --vl-verified: #4ADE80;
+  --vl-warning: #FBBF24;
+  --vl-danger: #F87171;
+  color-scheme: dark;
+}
+
+/* 15. 画布 (huabu) — 暗室蓝灰专业画板 */
+[data-vl-theme="huabu"],
+[data-theme="huabu"] {
+  --vl-accent: #5B8DEF;
+  --vl-accent-fg: #0B1220;
+  --vl-bg: #12151C;
+  --vl-text: #E5E9F0;
+  --vl-surface: #1B202B;
+  --vl-code-bg: #252C3B;
+  --vl-sidebar: #0F1218;
+  --vl-verified: #34D399;
+  --vl-warning: #FBBF24;
+  --vl-danger: #FB7185;
+  color-scheme: dark;
+}
+
+/* 16. 碳夜代码 (tanye) — 极客高锐度碳黑 */
+[data-vl-theme="tanye"],
+[data-theme="tanye"] {
+  --vl-accent: #38BDF8;
+  --vl-accent-fg: #06131A;
+  --vl-bg: #0B0C0E;
+  --vl-text: #F1F5F9;
+  --vl-surface: #14161A;
+  --vl-code-bg: #1E2128;
+  --vl-sidebar: #090A0C;
+  --vl-verified: #34D399;
+  --vl-warning: #FBBF24;
+  --vl-danger: #FB7185;
+  color-scheme: dark;
+}

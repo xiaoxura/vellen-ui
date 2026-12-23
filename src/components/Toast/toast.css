@@ -1,0 +1,129 @@
+@layer components {
+  .vl-toast-viewport {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--vl-z-toast);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: min(460px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+
+  .vl-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    min-width: min(240px, 100%);
+    padding: 10px 14px;
+    border-radius: var(--vl-radius-panel);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-card-elevated);
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    line-height: 1.45;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--vl-shadow-toast);
+  }
+
+  .vl-toast--enter {
+    animation: vl-toast-in var(--vl-spring-soft-dur) var(--vl-spring-soft) forwards;
+  }
+
+  .vl-toast--exit {
+    animation: vl-toast-out var(--vl-dur-2) var(--vl-ease-in) forwards;
+  }
+
+  .vl-toast--success {
+    border-color: color-mix(in srgb, var(--vl-verified) 36%, var(--vl-border-strong));
+    background-color: color-mix(in srgb, var(--vl-verified) 9%, var(--vl-card-elevated));
+  }
+
+  .vl-toast--info {
+    border-color: color-mix(in srgb, var(--vl-accent) 36%, var(--vl-border-strong));
+    background-color: color-mix(in srgb, var(--vl-accent) 9%, var(--vl-card-elevated));
+  }
+
+  .vl-toast--warning {
+    border-color: color-mix(in srgb, var(--vl-warning) 40%, var(--vl-border-strong));
+    background-color: color-mix(in srgb, var(--vl-warning) 10%, var(--vl-card-elevated));
+  }
+
+  .vl-toast--error {
+    border-color: color-mix(in srgb, var(--vl-danger) 38%, var(--vl-border-strong));
+    background-color: color-mix(in srgb, var(--vl-danger) 9%, var(--vl-card-elevated));
+  }
+
+  .vl-toast__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+    animation: vl-toast-icon-pop var(--vl-spring-snappy-dur) var(--vl-spring-snappy) 40ms both;
+  }
+
+  .vl-toast--success .vl-toast__icon { color: var(--vl-verified); }
+  .vl-toast--info .vl-toast__icon { color: var(--vl-accent); }
+  .vl-toast--warning .vl-toast__icon { color: var(--vl-warning); }
+  .vl-toast--error .vl-toast__icon { color: var(--vl-danger); }
+
+  .vl-toast__message {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .vl-toast__action {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-accent);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .vl-toast__action:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .vl-toast__close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-toast__close:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+}

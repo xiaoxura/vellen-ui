@@ -1,0 +1,80 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { NumberInput } from '../NumberInput/NumberInput'
+import { PinInput } from '../PinInput/PinInput'
+import { Table } from '../Table/Table'
+import { Tabs } from '../Tabs/Tabs'
+import { Tooltip } from '../Tooltip/Tooltip'
+
+describe('Component audit regressions', () => {
+  it('supports ArrowRight/ArrowLeft keyboard navigation in Tabs', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tabs
+        defaultValue="a"
+        items={[
+          { value: 'a', label: 'A', content: <p>Panel A</p> },
+          { value: 'b', label: 'B', content: <p>Panel B</p> },
+        ]}
+      />,
+    )
+
+    const tabA = screen.getByRole('tab', { name: 'A' })
+    tabA.focus()
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'B' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText('Panel B')).toBeInTheDocument()
+  })
+
+  it('recovers from invalid draft and clamps out-of-range input in NumberInput', async () => {
+    const user = userEvent.setup()
+    render(<NumberInput defaultValue={5} min={0} max={20} />)
+
+    const input = screen.getByRole('spinbutton')
+    await user.clear(input)
+    await user.type(input, 'abc')
+    await user.click(screen.getByRole('button', { name: '增加' }))
+    expect(input).toHaveValue('6')
+
+    await user.clear(input)
+    await user.type(input, '99{Enter}')
+    expect(input).toHaveValue('20')
+  })
+
+  it('overwrites an already filled cell in PinInput without needing Backspace', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<PinInput length={4} defaultValue="1234" onChange={onChange} />)
+
+    const first = screen.getByLabelText('第 1 位')
+    await user.click(first)
+    await user.keyboard('9')
+    expect(onChange).toHaveBeenCalledWith('9234')
+  })
+
+  it('dismisses open Tooltip on Escape', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tooltip content="提示文案" delay={0}>
+        <button type="button">触发</button>
+      </Tooltip>,
+    )
+
+    await user.hover(screen.getByRole('button', { name: '触发' }))
+    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+  })
+
+  it('renders emptyText row when Table data is empty', () => {
+    render(
+      <Table
+        data={[]}
+        rowKey={() => 'x'}
+        emptyText="目前没有记录"
+        columns={[{ key: 'name', header: '名称', render: () => null }]}
+      />,
+    )
+    expect(screen.getByText('目前没有记录')).toBeInTheDocument()
+  })
+})

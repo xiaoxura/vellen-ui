@@ -1,0 +1,28 @@
+/* ==========================================================================
+ * vellen-ui · Optional Tailwind CSS v4 Bridge (import 'vellen-ui/tailwind.css')
+ * Exposes Vellen semantic tokens as Tailwind v4 utility classes.
+ * ========================================================================== */
+
+@theme inline {
+  --color-accent: var(--vl-accent);
+  --color-accent-fg: var(--vl-accent-fg);
+  --color-accent-soft: var(--vl-accent-soft);
+  --color-accent-border: var(--vl-accent-border);
+  --color-bg: var(--vl-bg);
+  --color-fg: var(--vl-text);
+  --color-muted: var(--vl-text-muted);
+  --color-subtle: var(--vl-text-subtle);
+  --color-surface: var(--vl-surface);
+  --color-surface-hover: var(--vl-surface-hover);
+  --color-code: var(--vl-code-bg);
+  --color-sidebar: var(--vl-sidebar);
+  --color-border: var(--vl-border);
+  --color-border-strong: var(--vl-border-strong);
+  --color-card: var(--vl-card);
+  --color-verified: var(--vl-verified);
+  --color-warning: var(--vl-warning);
+  --color-danger: var(--vl-danger);
+  --font-sans: var(--vl-font-ui);
+  --font-serif: var(--vl-font-serif);
+  --font-mono: var(--vl-font-code);
+}

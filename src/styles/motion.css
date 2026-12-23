@@ -1,0 +1,166 @@
+/* ==========================================================================
+ * vellen-ui · Physical Spring Motion Core
+ * Global --vl-ms multiplier (automatically 0 under reduced motion).
+ * ========================================================================== */
+
+:root {
+  --vl-ms: 1;
+
+  --vl-dur-1: calc(90ms * var(--vl-ms));
+  --vl-dur-2: calc(150ms * var(--vl-ms));
+  --vl-dur-3: calc(240ms * var(--vl-ms));
+  --vl-dur-4: calc(340ms * var(--vl-ms));
+
+  --vl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vl-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+  --vl-spring-soft-dur: calc(460ms * var(--vl-ms));
+  --vl-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --vl-spring-dur: calc(420ms * var(--vl-ms));
+  --vl-spring: cubic-bezier(0.3, 1.28, 0.5, 1);
+
+  --vl-spring-snappy-dur: calc(300ms * var(--vl-ms));
+  --vl-spring-snappy: cubic-bezier(0.34, 1.38, 0.56, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --vl-spring-soft: linear(
+      0, .016, .06, .124, .203, .29, .38, .47, .556, .636, .709,
+      .773, .828, .874, .911, .94, .962, .978, .988, .995, .998, 1
+    );
+    --vl-spring: linear(
+      0, .023, .083, .166, .262, .363, .463, .558, .645, .722, .79, .847,
+      .894, .933, .963, .986, 1.003, 1.016, 1.023, 1.028, 1.03, 1.03,
+      1.029, 1.027, 1.024, 1.021, 1.018, 1.015, 1.012, 1.01, 1.007, 1.006, 1
+    );
+    --vl-spring-snappy: linear(
+      0, .042, .148, .289, .439, .582, .707, .811, .892, .952, .994,
+      1.021, 1.038, 1.046, 1.048, 1.045, 1.04, 1.033, 1.026, 1.019,
+      1.013, 1.008, 1.004, 1.001, 1
+    );
+  }
+}
+
+[data-vl-motion="reduced"] {
+  --vl-ms: 0;
+}
+
+/* View Transition API circular reveal on theme / day-night switch */
+html[data-vl-theme-transition="circle"]::view-transition-old(root),
+html[data-vl-theme-transition="circle"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vl-theme-transition="circle"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-vl-theme-transition="circle"]::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-vl-motion="full"]) {
+    --vl-ms: 0;
+  }
+}
+
+@keyframes vl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vl-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vl-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes vl-popover-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vl-popover-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vl-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vl-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+@keyframes vl-toast-icon-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-10deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.14) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes vl-live-dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  75%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}

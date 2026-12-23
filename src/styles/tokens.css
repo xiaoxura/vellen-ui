@@ -1,0 +1,139 @@
+/* ==========================================================================
+ * vellen-ui · Semantic Design Tokens
+ * Crisp paper-and-ink engineering aesthetic: pure canvas, subtle surfaces,
+ * sharp disciplined radii, Maple Mono NF CN typography, color-mix() derivation.
+ * ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* —— Core 6 Palette Inputs (default: Qingxing 清行) —— */
+  --vl-accent: #0169CC;
+  --vl-accent-fg: #FFFFFF;
+  --vl-bg: #FFFFFF;
+  --vl-text: #0D0D0D;
+  --vl-surface: #F7F7F7;
+  --vl-code-bg: #F0F0F0;
+  --vl-sidebar: #FFFFFF;
+
+  /* —— Status Palette —— */
+  --vl-verified: #0F766E;
+  --vl-warning: #B45309;
+  --vl-danger: #C2410C;
+  --vl-status-fg: #FFFFFF;
+
+  /* —— Typography (Maple Mono NF CN first, clean system fallback) —— */
+  --vl-font-ui: "Maple Mono NF CN", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --vl-font-serif: "Maple Mono NF CN", "Newsreader", "Noto Serif SC", "Songti SC",
+    "STSong", Georgia, serif;
+  --vl-font-code: "Maple Mono NF CN", "SF Mono", "JetBrains Mono", "Fira Code",
+    Menlo, Consolas, monospace;
+  --vl-font-size-xs: 12px;
+  --vl-font-size-sm: 13px;
+  --vl-font-size-md: 14px;
+  --vl-font-size-lg: 15px;
+  --vl-font-size-code: 13px;
+
+  /* —— Density & Sharp Engineering Geometry (default: compact) —— */
+  --vl-h-xs: 28px;
+  --vl-h-sm: 32px;
+  --vl-h-md: 36px;
+  --vl-h-lg: 44px;
+
+  --vl-radius-xs: 4px;
+  --vl-radius-sm: 5px;
+  --vl-radius-control: 6px;
+  --vl-radius-card: 8px;
+  --vl-radius-panel: 10px;
+  --vl-radius-stage: 12px;
+  --vl-radius-pill: 9999px;
+
+  /* —— Restraint Elevation & Hairlines —— */
+  --vl-hi: rgb(255 255 255 / 0.7);
+  --vl-shadow-control: 0 1px 2px rgb(0 0 0 / 0.06);
+  --vl-shadow-card: none;
+  --vl-shadow-card-hover: 0 4px 14px -6px rgb(0 0 0 / 0.12);
+  --vl-shadow-popover: 0 10px 28px -10px rgb(0 0 0 / 0.20), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --vl-shadow-dialog: 0 24px 48px -12px rgb(0 0 0 / 0.28), 0 4px 12px -4px rgb(0 0 0 / 0.10);
+  --vl-shadow-toast: 0 12px 32px -12px rgb(0 0 0 / 0.32), 0 2px 8px -2px rgb(0 0 0 / 0.08);
+  --vl-scrim: rgb(0 0 0 / 0.45);
+
+  /* —— Z-Index Layers —— */
+  --vl-z-popover: 100;
+  --vl-z-tooltip: 105;
+  --vl-z-dialog: 110;
+  --vl-z-toast: 120;
+
+  /* —— Derived Semantic Tokens (Light Mode) —— */
+  --vl-text-muted: color-mix(in srgb, var(--vl-text) 62%, var(--vl-bg));
+  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 45%, var(--vl-bg));
+  --vl-border: color-mix(in srgb, var(--vl-text) 11%, var(--vl-bg));
+  --vl-border-strong: color-mix(in srgb, var(--vl-text) 20%, var(--vl-bg));
+  --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 11%, var(--vl-bg));
+  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 30%, var(--vl-bg));
+  --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, var(--vl-text));
+  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 5%, var(--vl-surface));
+  --vl-hover: color-mix(in srgb, var(--vl-text) 5%, transparent);
+  --vl-card: var(--vl-bg);
+  --vl-card-elevated: color-mix(in srgb, var(--vl-bg) 94%, var(--vl-surface));
+  --vl-well: var(--vl-surface);
+  --vl-well-2: color-mix(in srgb, var(--vl-text) 13%, var(--vl-surface));
+
+  --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 11%, var(--vl-bg));
+  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 28%, var(--vl-bg));
+  --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 11%, var(--vl-bg));
+  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 28%, var(--vl-bg));
+  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 12%, var(--vl-bg));
+  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 34%, var(--vl-bg));
+
+  --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 8%, var(--vl-bg));
+  --vl-skeleton-shine: color-mix(in srgb, var(--vl-text) 2%, var(--vl-bg));
+}
+
+/* —— Comfortable Density Preset (spacious editorial / touch apps) —— */
+[data-vl-density="comfortable"] {
+  --vl-h-xs: 32px;
+  --vl-h-sm: 36px;
+  --vl-h-md: 42px;
+  --vl-h-lg: 48px;
+
+  --vl-radius-xs: 5px;
+  --vl-radius-sm: 7px;
+  --vl-radius-control: 9px;
+  --vl-radius-card: 12px;
+  --vl-radius-panel: 14px;
+  --vl-radius-stage: 16px;
+}
+
+/* —— Derived Semantic Tokens (Dark Mode) —— */
+[data-color-mode="dark"],
+[data-vl-color-mode="dark"] {
+  color-scheme: dark;
+  --vl-hi: rgb(255 255 255 / 0.05);
+  --vl-text-muted: color-mix(in srgb, var(--vl-text) 72%, var(--vl-bg));
+  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 58%, var(--vl-bg));
+  --vl-border: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
+  --vl-border-strong: color-mix(in srgb, var(--vl-text) 24%, var(--vl-bg));
+  --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 36%, var(--vl-bg));
+  --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, #FFFFFF);
+  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 8%, var(--vl-surface));
+  --vl-hover: color-mix(in srgb, var(--vl-text) 6%, transparent);
+  --vl-card: color-mix(in srgb, var(--vl-surface) 72%, var(--vl-bg));
+  --vl-card-elevated: var(--vl-surface);
+  --vl-well: var(--vl-surface);
+  --vl-well-2: color-mix(in srgb, var(--vl-text) 16%, var(--vl-surface));
+
+  --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 16%, var(--vl-bg));
+  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 34%, var(--vl-bg));
+  --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 16%, var(--vl-bg));
+  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 34%, var(--vl-bg));
+  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 17%, var(--vl-bg));
+  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 38%, var(--vl-bg));
+
+  --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 9%, var(--vl-bg));
+  --vl-skeleton-shine: color-mix(in srgb, var(--vl-text) 17%, var(--vl-bg));
+  --vl-shadow-card-hover: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --vl-scrim: rgb(0 0 0 / 0.62);
+}

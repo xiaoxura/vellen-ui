@@ -1,0 +1,78 @@
+@layer components {
+  .vl-number {
+    display: inline-flex;
+    align-items: stretch;
+    height: var(--vl-h-md);
+    border-radius: var(--vl-radius-control);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    overflow: hidden;
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-number--sm {
+    height: var(--vl-h-sm);
+  }
+
+  .vl-number:focus-within {
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-number--disabled {
+    opacity: 0.5;
+  }
+
+  .vl-number__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    padding: 0;
+    border: 0;
+    background-color: var(--vl-surface);
+    color: var(--vl-text-muted);
+    font-family: var(--vl-font-code);
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-number__btn:first-child {
+    border-right: 1px solid var(--vl-border);
+  }
+
+  .vl-number__btn:last-child {
+    border-left: 1px solid var(--vl-border);
+  }
+
+  @media (hover: hover) {
+    .vl-number__btn:hover:not(:disabled) {
+      background-color: var(--vl-surface-hover);
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-number__btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .vl-number__input {
+    width: 64px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-code);
+    font-size: var(--vl-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+  }
+}

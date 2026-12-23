@@ -1,0 +1,73 @@
+@layer components {
+  .vl-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .vl-progress__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--vl-font-size-xs);
+  }
+
+  .vl-progress__label {
+    color: var(--vl-text-muted);
+    font-weight: 500;
+  }
+
+  .vl-progress__val {
+    color: var(--vl-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-progress__track {
+    width: 100%;
+    height: 7px;
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-well-2);
+    overflow: hidden;
+  }
+
+  .vl-progress--sm .vl-progress__track {
+    height: 5px;
+  }
+
+  .vl-progress__fill {
+    height: 100%;
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-accent);
+    transition: width var(--vl-spring-soft-dur) var(--vl-spring-soft);
+  }
+
+  .vl-progress--verified .vl-progress__fill { background-color: var(--vl-verified); }
+  .vl-progress--warning .vl-progress__fill { background-color: var(--vl-warning); }
+  .vl-progress--danger .vl-progress__fill { background-color: var(--vl-danger); }
+
+  /* —— Skeleton —— */
+  .vl-skeleton {
+    display: block;
+    border-radius: var(--vl-radius-sm);
+    background: linear-gradient(
+      90deg,
+      var(--vl-skeleton-base) 25%,
+      var(--vl-skeleton-shine) 50%,
+      var(--vl-skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: vl-shimmer calc(1500ms * var(--vl-ms)) ease-in-out infinite;
+  }
+
+  .vl-skeleton--circle {
+    border-radius: 9999px;
+  }
+}
+
+@keyframes vl-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

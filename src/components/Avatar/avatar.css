@@ -1,0 +1,49 @@
+@layer components {
+  .vl-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    overflow: hidden;
+    flex-shrink: 0;
+    user-select: none;
+    font-family: var(--vl-font-ui);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    background-color: var(--vl-accent-soft);
+    color: var(--vl-accent);
+    border: 1px solid var(--vl-accent-border);
+  }
+
+  .vl-avatar--sm { width: 28px; height: 28px; font-size: 12px; }
+  .vl-avatar--md { width: 36px; height: 36px; font-size: 14px; }
+  .vl-avatar--lg { width: 46px; height: 46px; font-size: 17px; }
+  .vl-avatar--xl { width: 58px; height: 58px; font-size: 21px; }
+
+  .vl-avatar__initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .vl-avatar__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vl-avatar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .vl-avatar-group > .vl-avatar + .vl-avatar {
+    margin-left: -8px;
+    box-shadow: 0 0 0 2px var(--vl-avatar-ring, var(--vl-card));
+  }
+}

@@ -1,0 +1,104 @@
+@layer components {
+  .vl-timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--vl-font-ui);
+  }
+
+  .vl-timeline__item {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+
+  .vl-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .vl-timeline__rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 14px;
+    flex-shrink: 0;
+  }
+
+  .vl-timeline__dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-radius: 9999px;
+    background-color: var(--vl-border-strong);
+    border: 2px solid var(--vl-bg);
+    box-shadow: 0 0 0 1px var(--vl-border-strong);
+    flex-shrink: 0;
+  }
+
+  .vl-timeline__item--accent .vl-timeline__dot {
+    background-color: var(--vl-accent);
+    box-shadow: 0 0 0 1px var(--vl-accent);
+  }
+
+  .vl-timeline__item--verified .vl-timeline__dot {
+    background-color: var(--vl-verified);
+    box-shadow: 0 0 0 1px var(--vl-verified);
+  }
+
+  .vl-timeline__item--warning .vl-timeline__dot {
+    background-color: var(--vl-warning);
+    box-shadow: 0 0 0 1px var(--vl-warning);
+  }
+
+  .vl-timeline__item--danger .vl-timeline__dot {
+    background-color: var(--vl-danger);
+    box-shadow: 0 0 0 1px var(--vl-danger);
+  }
+
+  .vl-timeline__line {
+    flex: 1 1 auto;
+    width: 1px;
+    margin-top: 6px;
+    background-color: var(--vl-border);
+  }
+
+  .vl-timeline__item:last-child .vl-timeline__line {
+    display: none;
+  }
+
+  .vl-timeline__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .vl-timeline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vl-timeline__title {
+    font-size: var(--vl-font-size-sm);
+    font-weight: 600;
+    color: var(--vl-text);
+  }
+
+  .vl-timeline__time {
+    font-size: 11.5px;
+    color: var(--vl-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-timeline__desc {
+    margin-top: 3px;
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.55;
+    color: var(--vl-text-muted);
+  }
+}

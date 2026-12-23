@@ -1,0 +1,41 @@
+/* ==========================================================================
+ * vellen-ui · Component Base Helpers (scoped to .vl-*, never pollutes host)
+ * ========================================================================== */
+
+@layer components {
+  .vl-focusable:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 1px var(--vl-bg),
+      0 0 0 3px var(--vl-accent);
+  }
+
+  .vl-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .vl-spin {
+    animation: vl-spin 700ms linear infinite;
+  }
+
+  .vl-mono {
+    font-family: var(--vl-font-code);
+    font-size: var(--vl-font-size-code);
+  }
+
+  .vl-serif {
+    font-family: var(--vl-font-serif);
+  }
+
+  .vl-tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

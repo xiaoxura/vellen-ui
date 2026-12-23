@@ -1,0 +1,130 @@
+@layer components {
+  .vl-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vl-z-dialog);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: var(--vl-scrim);
+    backdrop-filter: blur(5px);
+    animation: vl-backdrop-in var(--vl-dur-3) var(--vl-ease-out) both;
+  }
+
+  .vl-dialog-panel {
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: calc(var(--vl-radius-panel) + 2px);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    color: var(--vl-text);
+    box-shadow: var(--vl-shadow-dialog);
+    outline: none;
+    animation: vl-dialog-in var(--vl-spring-soft-dur) var(--vl-spring-soft) both;
+  }
+
+  .vl-dialog-panel--sm { max-width: 400px; }
+  .vl-dialog-panel--md { max-width: 520px; }
+  .vl-dialog-panel--lg { max-width: 768px; }
+  .vl-dialog-panel--xl { max-width: 1040px; }
+  .vl-dialog-panel--2xl { max-width: 1220px; }
+  .vl-dialog-panel--full { max-width: 94vw; }
+
+  .vl-dialog__header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--vl-border);
+    background-color: var(--vl-bg);
+  }
+
+  .vl-dialog__heading {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .vl-dialog__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--vl-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-dialog__description {
+    margin: 3px 0 0;
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.4;
+    color: var(--vl-text-muted);
+  }
+
+  .vl-dialog__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .vl-dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-dialog__close:hover:not(:disabled) {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-dialog__close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .vl-dialog__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .vl-dialog__body--no-scroll {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vl-dialog__footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--vl-border);
+    background-color: color-mix(in srgb, var(--vl-surface) 80%, var(--vl-bg));
+  }
+}

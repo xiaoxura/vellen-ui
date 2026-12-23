@@ -1,0 +1,64 @@
+@layer components {
+  .vl-confirm__body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .vl-confirm__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .vl-confirm__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--vl-radius-card);
+    background-color: var(--vl-accent-soft);
+    border: 1px solid var(--vl-accent-border);
+    color: var(--vl-accent);
+    flex-shrink: 0;
+  }
+
+  .vl-confirm__icon--danger {
+    background-color: var(--vl-danger-soft);
+    border-color: var(--vl-danger-border);
+    color: var(--vl-danger);
+  }
+
+  .vl-confirm__text {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .vl-confirm__title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--vl-text);
+  }
+
+  .vl-confirm__desc {
+    margin: 0;
+    font-size: var(--vl-font-size-sm);
+    line-height: 1.6;
+    color: var(--vl-text-muted);
+  }
+
+  .vl-confirm__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

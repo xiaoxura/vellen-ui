@@ -1,0 +1,106 @@
+@layer components {
+  .vl-filedrop {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .vl-filedrop__zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px 16px;
+    border-radius: var(--vl-radius-card);
+    border: 1.5px dashed var(--vl-border-strong);
+    background-color: var(--vl-surface);
+    color: var(--vl-text);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-filedrop__zone[data-dragging="true"] {
+    border-color: var(--vl-accent);
+    background-color: var(--vl-accent-soft);
+  }
+
+  @media (hover: hover) {
+    .vl-filedrop__zone:hover:not([aria-disabled="true"]) {
+      border-color: var(--vl-accent-border);
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-filedrop__zone[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .vl-filedrop__title {
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+  }
+
+  .vl-filedrop__hint {
+    font-size: var(--vl-font-size-xs);
+    color: var(--vl-text-muted);
+  }
+
+  .vl-filedrop__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .vl-filedrop__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: var(--vl-radius-control);
+    border: 1px solid var(--vl-border);
+    background-color: var(--vl-card);
+    font-size: var(--vl-font-size-xs);
+  }
+
+  .vl-filedrop__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .vl-filedrop__size {
+    color: var(--vl-text-subtle);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .vl-filedrop__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .vl-filedrop__remove:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+}

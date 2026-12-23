@@ -1,0 +1,40 @@
+@layer components {
+  .vl-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    color: var(--vl-text-subtle);
+    font-family: var(--vl-font-ui);
+    font-size: 11.5px;
+  }
+
+  .vl-divider::before,
+  .vl-divider::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--vl-border);
+  }
+
+  .vl-divider--no-label {
+    gap: 0;
+  }
+
+  .vl-divider--no-label::after {
+    display: none;
+  }
+
+  .vl-divider--vertical {
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    background-color: var(--vl-border-strong);
+    vertical-align: middle;
+  }
+
+  .vl-divider--vertical::before,
+  .vl-divider--vertical::after {
+    display: none;
+  }
+}

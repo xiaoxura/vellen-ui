@@ -1,0 +1,48 @@
+@layer components {
+  .vl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .vl-field__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vl-field__label {
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+    color: var(--vl-text);
+    line-height: 1.35;
+  }
+
+  .vl-field__req {
+    margin-left: 3px;
+    color: var(--vl-danger);
+  }
+
+  .vl-field__hint {
+    font-size: var(--vl-font-size-xs);
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-field__desc {
+    margin: 0;
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.45;
+    color: var(--vl-text-muted);
+  }
+
+  .vl-field__error {
+    margin: 0;
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.45;
+    color: var(--vl-danger);
+    font-weight: 500;
+  }
+}

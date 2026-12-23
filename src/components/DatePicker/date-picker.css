@@ -1,0 +1,367 @@
+@layer components {
+  .vl-date-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--vl-font-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--vl-text);
+    background-color: var(--vl-bg);
+    border: 1px solid var(--vl-border-strong);
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-date-trigger--xs {
+    height: var(--vl-h-xs);
+    padding: 0 8px;
+    font-size: var(--vl-font-size-xs);
+    border-radius: var(--vl-radius-sm);
+    gap: 6px;
+  }
+
+  .vl-date-trigger--sm {
+    height: var(--vl-h-sm);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-xs);
+    border-radius: var(--vl-radius-control);
+    gap: 6px;
+  }
+
+  .vl-date-trigger--md {
+    height: var(--vl-h-md);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-sm);
+    border-radius: var(--vl-radius-control);
+    gap: 8px;
+  }
+
+  @media (hover: hover) {
+    .vl-date-trigger:hover:not(:disabled) {
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-date-trigger[aria-expanded="true"],
+  .vl-date-trigger:focus-visible {
+    outline: none;
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-date-trigger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .vl-date-trigger__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-date-trigger__text--placeholder {
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-date-trigger__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--vl-text-subtle);
+    flex-shrink: 0;
+  }
+
+  .vl-date-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    color: var(--vl-text-subtle);
+  }
+
+  @media (hover: hover) {
+    .vl-date-clear:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-date-popover {
+    position: fixed;
+    z-index: var(--vl-z-popover);
+    padding: 10px;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-card-elevated);
+    color: var(--vl-text);
+    box-shadow: var(--vl-shadow-popover);
+    font-family: var(--vl-font-ui);
+    font-variant-numeric: tabular-nums;
+    animation: vl-popover-in-down var(--vl-dur-2) var(--vl-spring-snappy) both;
+    transform-origin: top left;
+  }
+
+  .vl-date-popover--up {
+    animation-name: vl-popover-in-up;
+    transform-origin: bottom left;
+  }
+
+  .vl-date-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .vl-date-nav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .vl-date-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out), color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-date-nav-btn:hover {
+      background-color: var(--vl-surface-hover);
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-date-title-btn {
+    padding: 3px 8px;
+    border: 0;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .vl-date-title-btn:hover {
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-date-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 32px);
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+
+  .vl-date-weekday {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-date-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 32px);
+    gap: 2px;
+  }
+
+  .vl-date-cell {
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      border-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-date-cell--muted {
+    color: var(--vl-text-subtle);
+    opacity: 0.6;
+  }
+
+  .vl-date-cell--today {
+    border-color: var(--vl-accent-border);
+    color: var(--vl-accent);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    .vl-date-cell:hover:not(:disabled):not([aria-selected="true"]) {
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-date-cell[aria-selected="true"] {
+    background-color: var(--vl-accent);
+    color: var(--vl-accent-fg);
+    border-color: var(--vl-accent);
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  .vl-date-cell:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .vl-month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 6px;
+    padding: 4px 0;
+  }
+
+  .vl-month-cell {
+    height: 34px;
+    border: 1px solid transparent;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .vl-month-cell:hover:not(:disabled):not([aria-selected="true"]) {
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-month-cell[aria-selected="true"] {
+    background-color: var(--vl-accent);
+    color: var(--vl-accent-fg);
+    font-weight: 600;
+  }
+
+  .vl-month-cell:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .vl-time-panel {
+    width: 212px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vl-time-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: var(--vl-radius-sm);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    color: var(--vl-text);
+    font-family: var(--vl-font-code);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .vl-time-input:focus {
+    outline: none;
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-time-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    border-top: 1px solid var(--vl-border);
+    padding-top: 6px;
+  }
+
+  .vl-time-col {
+    max-height: 176px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vl-time-opt {
+    height: 26px;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-code);
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    .vl-time-opt:hover:not([aria-selected="true"]) {
+      background-color: var(--vl-surface-hover);
+    }
+  }
+
+  .vl-time-opt[aria-selected="true"] {
+    background-color: var(--vl-accent-soft);
+    color: var(--vl-accent);
+    font-weight: 600;
+  }
+
+  .vl-date-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--vl-border);
+  }
+
+  .vl-date-foot-btn {
+    padding: 3px 8px;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-accent);
+    font-family: var(--vl-font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .vl-date-foot-btn:hover {
+      background-color: var(--vl-accent-soft);
+    }
+  }
+}

@@ -1,0 +1,144 @@
+@layer components {
+  .vl-check-field {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--vl-font-ui);
+    color: var(--vl-text);
+  }
+
+  .vl-check-field--disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .vl-check-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .vl-check-native {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .vl-checkbox-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    color: var(--vl-accent-fg);
+    transition:
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-check-native:checked + .vl-checkbox-box {
+    background-color: var(--vl-accent);
+    border-color: var(--vl-accent);
+  }
+
+  .vl-check-native:focus-visible + .vl-checkbox-box,
+  .vl-check-native:focus-visible + .vl-radio-circle {
+    box-shadow:
+      0 0 0 1px var(--vl-bg),
+      0 0 0 3px var(--vl-accent);
+  }
+
+  .vl-check-field:active:not(.vl-check-field--disabled) .vl-checkbox-box,
+  .vl-check-field:active:not(.vl-check-field--disabled) .vl-radio-circle {
+    transform: scale(0.9);
+    transition-duration: var(--vl-dur-1);
+  }
+
+  .vl-checkbox-mark {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-check-native:checked + .vl-checkbox-box .vl-checkbox-mark {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .vl-radio-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-check-native:checked + .vl-radio-circle {
+    border-color: var(--vl-accent);
+  }
+
+  .vl-radio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--vl-accent);
+    transform: scale(0);
+    transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-check-native:checked + .vl-radio-circle .vl-radio-dot {
+    transform: scale(1);
+  }
+
+  .vl-check-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vl-check-label {
+    font-size: var(--vl-font-size-md);
+    line-height: 1.35;
+    font-weight: 450;
+  }
+
+  .vl-check-desc {
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.4;
+    color: var(--vl-text-muted);
+  }
+
+  .vl-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vl-radio-group--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}

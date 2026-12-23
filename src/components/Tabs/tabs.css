@@ -1,0 +1,67 @@
+@layer components {
+  .vl-tabs-list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-bottom: 1px solid var(--vl-border);
+  }
+
+  .vl-tabs-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--vl-accent);
+    pointer-events: none;
+    transform: translate3d(var(--vl-tab-x, 0px), 0, 0);
+    width: var(--vl-tab-w, 0px);
+    opacity: 0;
+  }
+
+  .vl-tabs-list[data-ready="true"] .vl-tabs-indicator {
+    opacity: 1;
+    transition:
+      transform var(--vl-spring-dur) var(--vl-spring),
+      width var(--vl-spring-dur) var(--vl-spring),
+      opacity var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-tabs-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: var(--vl-radius-sm) var(--vl-radius-sm) 0 0;
+    background: transparent;
+    color: var(--vl-text-muted);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-tabs-trigger[aria-selected="true"] {
+    color: var(--vl-text);
+  }
+
+  @media (hover: hover) {
+    .vl-tabs-trigger:hover:not(:disabled) {
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-tabs-trigger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vl-tabs-panel {
+    padding-top: 14px;
+  }
+}

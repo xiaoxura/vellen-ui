@@ -1,0 +1,230 @@
+@layer components {
+  .vl-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--vl-font-ui);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      opacity var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+    will-change: transform;
+  }
+
+  .vl-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.955);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
+  }
+
+  .vl-btn:disabled,
+  .vl-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* —— Inner content & state-morph overlay (preserves button width smoothly) —— */
+  .vl-btn__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    transition:
+      transform var(--vl-dur-3) var(--vl-ease-out),
+      opacity var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-btn[data-status="loading"] .vl-btn__content,
+  .vl-btn[data-status="success"] .vl-btn__content,
+  .vl-btn[data-status="error"] .vl-btn__content {
+    transform: translateY(-135%);
+    opacity: 0;
+  }
+
+  .vl-btn__overlay {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+    animation: vl-btn-morph-in var(--vl-dur-3) var(--vl-spring-snappy) both;
+  }
+
+  .vl-btn[data-status="error"] {
+    animation: vl-btn-shake calc(360ms * var(--vl-ms)) var(--vl-ease-out);
+  }
+
+  .vl-btn__check-path {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: vl-check-draw calc(280ms * var(--vl-ms)) var(--vl-ease-out) 40ms forwards;
+  }
+
+  /* —— Sizes —— */
+  .vl-btn--xs {
+    height: var(--vl-h-xs);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-xs);
+    gap: 4px;
+    border-radius: var(--vl-radius-sm);
+  }
+
+  .vl-btn--sm {
+    height: var(--vl-h-sm);
+    padding: 0 12px;
+    font-size: var(--vl-font-size-sm);
+    gap: 6px;
+    border-radius: var(--vl-radius-control);
+  }
+
+  .vl-btn--md {
+    height: var(--vl-h-md);
+    padding: 0 15px;
+    font-size: var(--vl-font-size-md);
+    gap: 7px;
+    border-radius: var(--vl-radius-control);
+  }
+
+  .vl-btn--lg {
+    height: var(--vl-h-lg);
+    padding: 0 20px;
+    font-size: var(--vl-font-size-lg);
+    gap: 8px;
+    border-radius: calc(var(--vl-radius-control) + 2px);
+  }
+
+  .vl-btn--icon {
+    width: var(--vl-h-sm);
+    height: var(--vl-h-sm);
+    padding: 0;
+    border-radius: var(--vl-radius-control);
+  }
+
+  .vl-btn--block {
+    width: 100%;
+  }
+
+  /* —— Variants —— */
+  .vl-btn--primary {
+    background-color: var(--vl-accent);
+    color: var(--vl-accent-fg);
+    border-color: transparent;
+    box-shadow: var(--vl-shadow-control);
+  }
+
+  @media (hover: hover) {
+    .vl-btn--primary:hover:not(:disabled) {
+      background-color: var(--vl-accent-hover);
+    }
+  }
+
+  .vl-btn--secondary {
+    background-color: var(--vl-card);
+    color: var(--vl-text);
+    border-color: var(--vl-border-strong);
+    box-shadow: var(--vl-shadow-control);
+  }
+
+  @media (hover: hover) {
+    .vl-btn--secondary:hover:not(:disabled) {
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-btn--outline {
+    background-color: transparent;
+    color: var(--vl-text);
+    border-color: var(--vl-border-strong);
+  }
+
+  @media (hover: hover) {
+    .vl-btn--outline:hover:not(:disabled) {
+      background-color: var(--vl-hover);
+    }
+  }
+
+  .vl-btn--ghost {
+    background-color: transparent;
+    color: var(--vl-text-muted);
+    border-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .vl-btn--ghost:hover:not(:disabled) {
+      background-color: var(--vl-hover);
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-btn--subtle {
+    background-color: var(--vl-accent-soft);
+    color: var(--vl-accent);
+    border-color: var(--vl-accent-border);
+  }
+
+  @media (hover: hover) {
+    .vl-btn--subtle:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+    }
+  }
+
+  .vl-btn--danger {
+    background-color: transparent;
+    color: var(--vl-danger);
+    border-color: var(--vl-danger-border);
+  }
+
+  @media (hover: hover) {
+    .vl-btn--danger:hover:not(:disabled) {
+      background-color: var(--vl-danger-soft);
+    }
+  }
+
+  .vl-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes vl-btn-morph-in {
+  from {
+    opacity: 0;
+    transform: translateY(55%) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vl-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vl-btn-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}

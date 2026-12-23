@@ -1,0 +1,66 @@
+@layer components {
+  .vl-codeblock {
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border);
+    background-color: var(--vl-code-bg);
+    overflow: hidden;
+  }
+
+  .vl-codeblock__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--vl-border);
+    background-color: color-mix(in srgb, var(--vl-card) 60%, var(--vl-code-bg));
+  }
+
+  .vl-codeblock__meta {
+    font-family: var(--vl-font-code);
+    font-size: 11.5px;
+    color: var(--vl-text-muted);
+  }
+
+  .vl-codeblock__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--vl-border);
+    border-radius: var(--vl-radius-xs);
+    background-color: var(--vl-card);
+    color: var(--vl-text-muted);
+    font-family: var(--vl-font-ui);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-codeblock__copy:hover {
+      color: var(--vl-text);
+      border-color: var(--vl-border-strong);
+    }
+  }
+
+  .vl-codeblock__copy[data-copied="true"] {
+    color: var(--vl-verified);
+    border-color: var(--vl-verified-border);
+  }
+
+  .vl-codeblock__pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--vl-font-code);
+    font-size: var(--vl-font-size-code);
+    line-height: 1.6;
+    color: var(--vl-text);
+    tab-size: 2;
+  }
+}

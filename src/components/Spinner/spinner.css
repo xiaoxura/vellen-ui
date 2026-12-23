@@ -1,0 +1,14 @@
+@layer components {
+  .vl-spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--vl-accent);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+  }
+
+  .vl-spinner__label {
+    color: var(--vl-text-muted);
+  }
+}

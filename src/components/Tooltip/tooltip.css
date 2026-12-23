@@ -1,0 +1,81 @@
+@layer components {
+  .vl-tooltip {
+    position: fixed;
+    z-index: var(--vl-z-tooltip);
+    pointer-events: none;
+    padding: 5px 9px;
+    border-radius: var(--vl-radius-control);
+    background-color: color-mix(in srgb, var(--vl-text) 95%, var(--vl-bg));
+    color: var(--vl-bg);
+    border: 1px solid color-mix(in srgb, var(--vl-bg) 12%, transparent);
+    box-shadow:
+      0 8px 22px -6px rgb(0 0 0 / 0.28),
+      0 2px 6px -2px rgb(0 0 0 / 0.14);
+    font-family: var(--vl-font-ui);
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: min(280px, calc(100vw - 16px));
+  }
+
+  [data-vl-color-mode="dark"] .vl-tooltip {
+    background-color: color-mix(in srgb, var(--vl-code-bg) 90%, var(--vl-text) 10%);
+    color: var(--vl-text);
+    border-color: color-mix(in srgb, var(--vl-text) 20%, var(--vl-bg));
+    box-shadow:
+      0 10px 26px -6px rgb(0 0 0 / 0.65),
+      0 2px 8px -2px rgb(0 0 0 / 0.42);
+  }
+
+  .vl-tooltip__sub {
+    margin-top: 1px;
+    font-size: 11px;
+    font-weight: 400;
+    color: color-mix(in srgb, var(--vl-bg) 68%, transparent);
+  }
+
+  [data-vl-color-mode="dark"] .vl-tooltip__sub {
+    color: var(--vl-text-muted);
+  }
+
+  .vl-tooltip--enter-top {
+    animation: vl-tip-top calc(180ms * var(--vl-ms)) var(--vl-spring-snappy) both;
+    transform-origin: center bottom;
+  }
+
+  .vl-tooltip--enter-bottom {
+    animation: vl-tip-bottom calc(180ms * var(--vl-ms)) var(--vl-spring-snappy) both;
+    transform-origin: center top;
+  }
+
+  .vl-tooltip--enter-right {
+    animation: vl-tip-right calc(180ms * var(--vl-ms)) var(--vl-spring-snappy) both;
+    transform-origin: left center;
+  }
+
+  .vl-tooltip--enter-left {
+    animation: vl-tip-left calc(180ms * var(--vl-ms)) var(--vl-spring-snappy) both;
+    transform-origin: right center;
+  }
+}
+
+@keyframes vl-tip-top {
+  from { opacity: 0; transform: scale(0.92) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes vl-tip-bottom {
+  from { opacity: 0; transform: scale(0.92) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes vl-tip-right {
+  from { opacity: 0; transform: scale(0.92) translateX(-4px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+@keyframes vl-tip-left {
+  from { opacity: 0; transform: scale(0.92) translateX(4px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}

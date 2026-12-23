@@ -1,0 +1,162 @@
+@layer components {
+  .vl-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--vl-font-ui);
+    color: var(--vl-text);
+    background-color: var(--vl-bg);
+    border: 1px solid var(--vl-border-strong);
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-select--xs {
+    height: var(--vl-h-xs);
+    padding: 0 8px;
+    font-size: var(--vl-font-size-xs);
+    border-radius: var(--vl-radius-sm);
+    gap: 6px;
+  }
+
+  .vl-select--sm {
+    height: var(--vl-h-sm);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-xs);
+    border-radius: var(--vl-radius-control);
+    gap: 6px;
+  }
+
+  .vl-select--md {
+    height: var(--vl-h-md);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-sm);
+    border-radius: var(--vl-radius-control);
+    gap: 8px;
+  }
+
+  @media (hover: hover) {
+    .vl-select:hover:not(:disabled) {
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-select[aria-expanded="true"],
+  .vl-select:focus-visible {
+    outline: none;
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .vl-select__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-select__label--placeholder {
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-select__chevron {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+    transition: transform var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-select[aria-expanded="true"] .vl-select__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* —— Popover Listbox —— */
+  .vl-select-menu {
+    position: fixed;
+    z-index: var(--vl-z-popover);
+    padding: 4px;
+    overflow-y: auto;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-card-elevated);
+    color: var(--vl-text);
+    box-shadow: var(--vl-shadow-popover);
+    animation: vl-popover-in-down var(--vl-dur-2) var(--vl-spring-snappy) both;
+    transform-origin: top center;
+  }
+
+  .vl-select-menu--up {
+    animation-name: vl-popover-in-up;
+    transform-origin: bottom center;
+  }
+
+  .vl-select-group-label {
+    padding: 6px 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vl-text-subtle);
+    letter-spacing: 0.02em;
+  }
+
+  .vl-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: var(--vl-radius-sm);
+    background: transparent;
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-select-option[data-highlighted="true"] {
+    background-color: var(--vl-surface-hover);
+  }
+
+  .vl-select-option[aria-selected="true"] {
+    color: var(--vl-accent);
+    background-color: var(--vl-accent-soft);
+    font-weight: 500;
+  }
+
+  .vl-select-option[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vl-select-option__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-select-option__check {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--vl-accent);
+  }
+}

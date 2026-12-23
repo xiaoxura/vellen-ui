@@ -1,0 +1,93 @@
+@layer components {
+  .vl-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border);
+    background-color: var(--vl-surface);
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    line-height: 1.5;
+  }
+
+  .vl-alert--info {
+    border-color: var(--vl-accent-border);
+    background-color: var(--vl-accent-soft);
+  }
+
+  .vl-alert--verified {
+    border-color: var(--vl-verified-border);
+    background-color: var(--vl-verified-soft);
+  }
+
+  .vl-alert--warning {
+    border-color: var(--vl-warning-border);
+    background-color: var(--vl-warning-soft);
+  }
+
+  .vl-alert--danger {
+    border-color: var(--vl-danger-border);
+    background-color: var(--vl-danger-soft);
+  }
+
+  .vl-alert__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .vl-alert--info .vl-alert__icon { color: var(--vl-accent); }
+  .vl-alert--verified .vl-alert__icon { color: var(--vl-verified); }
+  .vl-alert--warning .vl-alert__icon { color: var(--vl-warning); }
+  .vl-alert--danger .vl-alert__icon { color: var(--vl-danger); }
+
+  .vl-alert__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vl-alert__title {
+    font-weight: 600;
+    color: var(--vl-text);
+  }
+
+  .vl-alert__desc {
+    color: var(--vl-text-muted);
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.5;
+  }
+
+  .vl-alert__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .vl-alert__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .vl-alert__close:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-hover);
+    }
+  }
+}

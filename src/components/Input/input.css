@@ -1,0 +1,117 @@
+@layer components {
+  .vl-input,
+  .vl-textarea {
+    display: block;
+    width: 100%;
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-md);
+    color: var(--vl-text);
+    background-color: var(--vl-bg);
+    border: 1px solid var(--vl-border-strong);
+    border-radius: var(--vl-radius-control);
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-input {
+    height: var(--vl-h-md);
+    padding: 0 12px;
+  }
+
+  .vl-input--sm {
+    height: var(--vl-h-sm);
+    padding: 0 10px;
+    font-size: var(--vl-font-size-sm);
+  }
+
+  .vl-input--lg {
+    height: var(--vl-h-lg);
+    padding: 0 14px;
+    font-size: var(--vl-font-size-lg);
+  }
+
+  .vl-textarea {
+    min-height: 88px;
+    padding: 10px 12px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .vl-input::placeholder,
+  .vl-textarea::placeholder {
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-input:focus,
+  .vl-textarea:focus {
+    outline: none;
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-input:disabled,
+  .vl-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .vl-input--error,
+  .vl-textarea--error {
+    border-color: var(--vl-danger);
+  }
+
+  .vl-input--error:focus,
+  .vl-textarea--error:focus {
+    border-color: var(--vl-danger);
+    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+  }
+
+  /* —— SecretInput —— */
+  .vl-secret-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .vl-secret-input {
+    padding-right: 36px;
+  }
+
+  .vl-secret-input--masked {
+    -webkit-text-security: disc;
+  }
+
+  .vl-secret-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text-subtle);
+    cursor: pointer;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-secret-toggle:hover:not(:disabled) {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+
+  .vl-secret-toggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
