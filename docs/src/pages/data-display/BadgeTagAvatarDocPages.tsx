@@ -158,12 +158,12 @@ const TAG_PROPS: PropRow[] = [
   {
     name: 'onSelect',
     type: '() => void',
-    description: '传入后标签升级为可键盘聚焦切换的筛选胶囊。',
+    description: '传入后在标签内渲染独立的原生 <button type="button" className="vl-tag__action"> 筛选触发器（与关闭按钮平级兄弟节点，避免交互角色嵌套）。',
   },
   {
     name: 'onClose',
     type: '() => void',
-    description: '传入后在末尾渲染可点击移除的 × 按钮（已做好点击事件隔离，不误触 onSelect）。',
+    description: '传入后在末尾渲染独立的 <button type="button" className="vl-tag__close"> 移除按钮，与 onSelect 在点击和键盘 Enter/Space 下完全隔离互不串扰。',
   },
   {
     name: 'closeLabel',
@@ -283,7 +283,7 @@ export function TagDocPage() {
         />
         <A11yNotes
           items={[
-            <>传入 <code>onSelect</code> 时自动挂载 <code>role=&quot;button&quot; tabIndex=0</code> 与 <code>aria-pressed</code>，支持键盘 <code>Enter</code> 与 <code>Space</code> 切换筛选状态。</>,
+            <>外层 <code>&lt;span&gt;</code> 始终作为非交互容器承载 <code>ref</code> 与 <code>data-selected</code>：传入 <code>onSelect</code> 时内部渲染独立的原生 <code>&lt;button type=&quot;button&quot;&gt;</code> 并维护 <code>aria-pressed</code>，与 <code>onClose</code> 关闭按钮作为平级兄弟节点彻底隔离，杜绝交互角色嵌套，同时组合透传原生 <code>onClick</code> / <code>onKeyDown</code> 并尊重 <code>e.preventDefault()</code>。</>,
           ]}
         />
       </DocSection>
@@ -296,7 +296,7 @@ const AVATAR_PROPS: PropRow[] = [
     name: 'name',
     type: 'string',
     required: true,
-    description: '用户或实体名称；在未传 src 或远程图片加载失败（onError）时自动提取中文末字或英文双首字母作为缩写回退，并作为 img alt。',
+    description: '用户或实体名称；在未传 src 或远程图片加载失败（onError）时自动提取中文首字或英文双首字母作为缩写回退，并作为 img alt。',
   },
   {
     name: 'src',
@@ -344,7 +344,7 @@ export function AvatarDocPage() {
     >
       <DocSection
         title="四档尺寸、图片与中英文缩写提取"
-        description="中文姓名提取末尾有效单字（如『林知微』→『微』），英文双词提取双首字母（如『Ada Lovelace』→『AL』）。"
+        description="中文姓名提取首个有效汉字（如『林知微』→『林』），英文双词提取双首字母（如『Ada Lovelace』→『AL』）。"
       >
         <Demo
           code={`<Avatar size="sm" name="林知微" />
@@ -428,7 +428,7 @@ export function AvatarDocPage() {
           <Avatar name="沈清秋" src="data:image/gif;base64,invalid" />
           <Avatar name="" />
           <span className="u-muted">
-            左：损坏图片自动触发 onError 回退「秋」；右：空字符串 name 安全兜底为「?」
+            左：损坏图片自动触发 onError 回退「沈」；右：空字符串 name 安全兜底为「?」
           </span>
         </Demo>
       </DocSection>

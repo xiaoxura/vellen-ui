@@ -308,7 +308,7 @@ if (ok) toast.success('密钥已吊销')`}
         />
         <A11yNotes
           items={[
-            <>弹窗声明 <code>role=&quot;alertdialog&quot; aria-modal=&quot;true&quot;</code> 并接入 <code>overlayStack</code>：即使是在已打开的 <code>Dialog</code> 或 <code>Drawer</code> 内再次调用 <code>await confirm()</code>，按 <code>Escape</code> 也只会关闭最顶层的确认框并返回 <code>false</code>，关闭后焦点自动退回触发按钮。</>,
+            <>弹窗底层复用 <code>Dialog</code> 渲染 <code>role=&quot;dialog&quot; aria-modal=&quot;true&quot;</code>（通过 <code>aria-labelledby</code> 自动关联确认标题）并接入 <code>overlayStack</code>：即使是在已打开的 <code>Dialog</code> 或 <code>Drawer</code> 内再次调用 <code>await confirm()</code>，按 <code>Escape</code> 也只会关闭最顶层的确认框并返回 <code>false</code>，关闭后焦点自动退回触发按钮。</>,
           ]}
         />
       </DocSection>

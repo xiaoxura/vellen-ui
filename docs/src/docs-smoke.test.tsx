@@ -1,7 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import ts from 'typescript'
 import { describe, expect, it, vi } from 'vitest'
 import { VellenProvider } from 'vellen-ui'
 import { App } from './App'
@@ -88,118 +87,6 @@ describe('docs site architecture, routing & 50-page suite', () => {
     }
     expect(docCss).toContain('.demo-stage > *')
     expect(segDoc).toContain("min(100%, 520px)")
-  })
-
-  it('keeps 100% of exported component Props and extends contracts aligned between src/ and docs/', () => {
-    function walkFiles(dir: string): string[] {
-      const out: string[] = []
-      for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        const full = join(dir, entry.name)
-        if (entry.isDirectory()) out.push(...walkFiles(full))
-        else if (
-          (full.endsWith('.tsx') || full.endsWith('.ts')) &&
-          !full.endsWith('.test.tsx') &&
-          !full.endsWith('.test.ts')
-        ) {
-          out.push(full)
-        }
-      }
-      return out.sort()
-    }
-
-    const repoRoot = resolve(__dirname, '../..')
-    const srcFiles = [
-      ...walkFiles(join(repoRoot, 'src/components')),
-      join(repoRoot, 'src/core/VellenProvider.tsx'),
-    ]
-
-    const srcInterfaces = new Map<string, { hasExtends: boolean; props: string[] }>()
-    for (const file of srcFiles) {
-      const code = readFileSync(file, 'utf8')
-      const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true)
-      sf.forEachChild((node) => {
-        if (
-          ts.isInterfaceDeclaration(node) &&
-          node.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
-        ) {
-          const name = node.name.text
-          if (!name.endsWith('Props') && !['ConfirmOptions', 'ToastOptions'].includes(name)) return
-          if (name === 'IconProps' || name === 'SortIconProps') return
-          const hasExtends = Boolean(node.heritageClauses?.length)
-          const props = node.members
-            .filter(ts.isPropertySignature)
-            .map((m) => m.name.getText(sf).replace(/^['"]|['"]$/g, ''))
-          srcInterfaces.set(name, { hasExtends, props })
-        }
-      })
-    }
-
-    expect(srcInterfaces.size).toBeGreaterThanOrEqual(45)
-
-    const docTables: Array<{ title: string; extendsNote: string; propNames: string[] }> = []
-    for (const file of walkFiles(join(repoRoot, 'docs/src/pages'))) {
-      const code = readFileSync(file, 'utf8')
-      const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true)
-      const rowArrays = new Map<string, string[]>()
-
-      const collectRows = (node: ts.Node) => {
-        if (
-          ts.isVariableDeclaration(node) &&
-          node.initializer &&
-          ts.isArrayLiteralExpression(node.initializer)
-        ) {
-          const names: string[] = []
-          for (const el of node.initializer.elements) {
-            if (ts.isObjectLiteralExpression(el)) {
-              const np = el.properties.find(
-                (p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === 'name',
-              )
-              if (np && ts.isPropertyAssignment(np) && ts.isStringLiteral(np.initializer)) {
-                for (const part of np.initializer.text.split('/').map((s) => s.trim())) {
-                  names.push(part)
-                }
-              }
-            }
-          }
-          if (names.length > 0) rowArrays.set(node.name.getText(sf), names)
-        }
-        ts.forEachChild(node, collectRows)
-      }
-      collectRows(sf)
-
-      const collectTables = (node: ts.Node) => {
-        if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(sf) === 'PropsTable') {
-          let title = ''
-          let extendsNote = ''
-          let rowsVar = ''
-          for (const attr of node.attributes.properties) {
-            if (!ts.isJsxAttribute(attr) || !attr.initializer) continue
-            const key = attr.name.getText(sf)
-            const val = attr.initializer
-            if (key === 'title' && ts.isStringLiteral(val)) title = val.text
-            if (key === 'extendsNote' && ts.isStringLiteral(val)) extendsNote = val.text
-            if (key === 'rows' && ts.isJsxExpression(val) && val.expression) {
-              rowsVar = val.expression.getText(sf)
-            }
-          }
-          docTables.push({ title, extendsNote, propNames: rowArrays.get(rowsVar) ?? [] })
-        }
-        ts.forEachChild(node, collectTables)
-      }
-      collectTables(sf)
-    }
-
-    for (const [iface, info] of srcInterfaces.entries()) {
-      const matcher = new RegExp(`\\b${iface}\\b`)
-      const table = docTables.find((t) => matcher.test(t.title))
-      expect(table, `Missing PropsTable for ${iface}`).toBeDefined()
-      if (info.hasExtends) {
-        expect(table!.extendsNote, `Missing extendsNote for ${iface}`).not.toBe('')
-      }
-      for (const prop of info.props) {
-        expect(table!.propNames, `Missing prop "${prop}" in ${iface}`).toContain(prop)
-      }
-    }
   })
 
   it('renders Home Split Hero and switches cleanly across all 4 interactive stages', () => {

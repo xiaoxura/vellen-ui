@@ -228,7 +228,7 @@ export function InputDocPage() {
         />
         <A11yNotes
           items={[
-            <>复合输入框外框点击任意空白内边距处均会自动聚焦内部 <code>&lt;input&gt;</code>；一键清空按钮带有 <code>aria-label=&quot;清空输入&quot;</code> 且清空后焦点不丢失。</>,
+            <>复合输入框外框点击任意空白内边距处均会自动聚焦内部 <code>&lt;input&gt;</code>；一键清空按钮带有 <code>aria-label=&quot;清空&quot;</code> 且清空后焦点不丢失。</>,
             <>传入 <code>error</code> 时自动同步 <code>aria-invalid=&quot;true&quot;</code>，配合 <code>Field</code> 可提供完整的屏幕阅读器报错播报。</>,
           ]}
         />

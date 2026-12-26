@@ -18,12 +18,18 @@ const COMMAND_PALETTE_PROPS: PropRow[] = [
   { name: 'placeholder', type: 'string', default: "'输入命令或搜索页面…'", description: '顶部搜索框占位提示。' },
   { name: 'emptyText', type: 'string', default: "'没有找到匹配的命令'", description: '无匹配结果时的空态文案。' },
   { name: 'className', type: 'string', description: '面板外框附加类名。' },
+  { name: 'aria-label', type: 'string', default: "'命令面板'", description: '模态背景 role="dialog" 容器的无障碍名称。' },
 ]
 
 const COMMAND_ITEM_PROPS: PropRow[] = [
   { name: 'id', type: 'string', required: true, description: '命令唯一标识。' },
   { name: 'label', type: 'string', required: true, description: '命令主标题。' },
-  { name: 'onSelect', type: '() => void', required: true, description: '回车或点击执行该命令的回调（执行后自动调用 onClose）。' },
+  {
+    name: 'onSelect',
+    type: '() => void',
+    required: true,
+    description: '回车或点击执行该命令的回调（触发时先调用 onClose 关闭面板，再执行 item.onSelect，便于在回调中安全打开新弹窗或切换路由）。',
+  },
   { name: 'subtitle', type: 'string', description: '紧跟主标题或次行的辅助副说明。' },
   { name: 'group', type: 'string', description: '分组标题（如 "外观操作"、"表单组件"）。' },
   { name: 'keywords', type: 'string', description: '不直接渲染但参与搜索匹配的拼音、英文别名或路由关键词。' },

@@ -228,7 +228,7 @@ export function GroupDocPage() {
   />
   <Row
     label="闲置 15 分钟自动锁定私钥会话"
-    control={<Switch checked={autoLock} onCheckedChange={setAutoLock} />}
+    control={<Switch checked={autoLock} onCheckedChange={setAutoLock} aria-label="自动锁定签名会话" />}
     onClick={() => setAutoLock((v) => !v)}
   />
 </Group>`}
@@ -291,7 +291,7 @@ export function GroupDocPage() {
         />
         <A11yNotes
           items={[
-            <>当向 <code>Row</code> 传入 <code>onClick</code> 时，若点击目标本身就是右侧 <code>control</code> 内的按钮或开关，组件会自动避免双重触发，并支持键盘激活。</>,
+            <>当向 <code>Row</code> 传入 <code>onClick</code> 时自动赋予 <code>role=&quot;button&quot; tabIndex=0</code>，同时在点击与键盘 <code>Enter</code> / <code>Space</code> 下自动识别并隔离 <code>control</code> 槽位内的嵌套交互控件（按钮、开关、选择器），避免双重触发。</>,
           ]}
         />
       </DocSection>
@@ -387,7 +387,7 @@ export function DescriptionListDocPage() {
               { label: '运行时依赖数', value: <Badge size="sm" variant="verified">0 Dependencies</Badge> },
               { label: 'CSS 层叠隔离', value: <code className="vl-mono">@layer components</code> },
               { label: '目标引擎', value: 'React >= 18 · ES2022 + CJS' },
-              { label: '单测覆盖门禁', value: '17 套套件 · 53 项全绿' },
+              { label: '单测覆盖门禁', value: '20 套套件 · 全量断言通过' },
             ]}
           />
         </Demo>

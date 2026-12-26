@@ -57,6 +57,12 @@ const PAGINATION_PROPS: PropRow[] = [
     type: 'string',
     description: '外层 <nav> 容器自定义类名。',
   },
+  {
+    name: 'aria-label',
+    type: 'string',
+    default: "'分页导航'",
+    description: '分页 <nav> 地标容器的无障碍名称。',
+  },
 ]
 
 export function PaginationDocPage() {

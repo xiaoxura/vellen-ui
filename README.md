@@ -210,11 +210,11 @@ import 'vellen-ui/styles/table.css'
 
 | 职能域 | 导出组件 / 原语 | 代表性工程细节 |
 | --- | --- | --- |
-| **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `NumberInput` · `PinInput` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | `Button` 原位过程态（加载→对勾/失败轻抖）；`SecretInput` 采用 `-webkit-text-security` 杜绝浏览器弹保存密码窗；`Input` 前后缀/清空/等宽模式；`Textarea` 自适应高度与字数统计；`Combobox` 分组检索与 `maxTagCount` 折叠；`Checkbox` 原生 `indeterminate` 半选；`RadioGroup` 卡片变体 |
+| **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `NumberInput` · `PinInput` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | `Button` 原位过程态（加载→对勾/失败轻抖）；`SecretInput` 采用 `-webkit-text-security` 杜绝浏览器弹保存密码窗；`Input` 前后缀/清空/等宽模式；`Textarea` 自适应高度与字数统计；`Select` 原生 `FormData` 隐藏域同步与 `<option>` 渐进迁移；`Combobox` 分组检索与 `maxTagCount` 折叠；`Checkbox` 原生 `indeterminate` 半选；`RadioGroup` 卡片变体 |
 | **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `FileDrop` | `DatePicker` 零日期库覆盖 `date` / `month` / `time` 与月历键盘漫游；`ColorPicker` 预设矩阵 + HEX 校验 + 系统吸管；`FileDrop` 支持格式、单文件大小、总数量前置拦截与 `onReject` 回调 |
 | **导航与结构** | `SlidingNav` · `SlidingTabs` · `ThemeToggle` · `Segmented` · `Tabs` · `Breadcrumb` · `Steps` · `Pagination` · `Divider` | `SlidingNav` / `SlidingTabs` 基于 `ResizeObserver` 驱动弹簧药丸穿梭且不绑定路由库；`ThemeToggle` 指针坐标圆形揭幕换肤；`Tabs` 支持右侧 `extra` 操作槽位；`Steps` 支持点击回跳与单步 `error` 态 |
 | **数据与展示** | `Table` · `Card` · `Group` / `Row` · `DescriptionList` · `Accordion` · `Timeline` · `Badge` / `LiveDot` · `Tag` · `Avatar` / `AvatarGroup` · `CodeBlock` | `Table` 原生支持受控/非受控三态列排序、支持半选与行级禁选的全选多选框、对齐列宽的 `Skeleton` 骨架屏、吸顶表头与结构化空态；`Accordion` 纯 CSS `0fr → 1fr` 无抖动展开；`Avatar` 404 图片自动零裂图回退首字缩写与 `+N` 叠放；`CodeBlock` 防误选行号与重点行高亮 |
-| **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 模态与弹层全量接入 `overlayStack` 并支持视口边缘碰撞翻转；`CommandPalette` 多字段与隐藏别名检索；`Tooltip` 内置 350ms Warm-group 相邻工具栏 `0ms` 热组瞬切且触屏零粘连 |
+| **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 模态与弹层全量接入 `overlayStack` 并支持视口边缘碰撞翻转；`ContextMenu` 支持键盘 `ContextMenu` / `Shift+F10` 目标元素中心唤醒；`CommandPalette` 多字段与隐藏别名检索；`Tooltip` 内置 350ms Warm-group 相邻工具栏 `0ms` 热组瞬切且触屏零粘连 |
 | **反馈与状态** | `Alert` · `ToastViewport` / `toast` · `ConfirmViewport` / `confirm` · `EmptyState` · `Progress` · `Skeleton` · `Spinner` | `toast` 支持 800ms 同文案防刷屏去重、悬停暂停倒计时与同 ID 原地升级；`await confirm()` Promise 化确认框；`Spinner` 在减弱动效模式下自动静止降级 |
 | **核心原语** | `VellenProvider` · `useVellen` · `VELLEN_THEMES` · `useOverlayEscape` · `useBodyScrollLock` · `useFocusTrap` · `getOverlayStackDepth` | 暴露完整的主题/密度/动效上下文与全局叠层栈 Hooks，供宿主项目自定义业务弹层直接复用 |
 

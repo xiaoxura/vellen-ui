@@ -99,10 +99,15 @@ const SELECT_PROPS: PropRow[] = [
     description: '渐进迁移友好：可直接书写 <option> / <optgroup> 作为选项数据源。',
   },
   {
-    name: 'id / name',
+    name: 'id',
     type: 'string',
-    default: "name: ''",
-    description: 'id 用于联动 <Field htmlFor>；name 非空时自动渲染隐藏 <input type="hidden"> 支持原生 FormData 提交。',
+    description: '用于联动 <Field htmlFor> 点击标签聚焦触发器。',
+  },
+  {
+    name: 'name',
+    type: 'string',
+    default: "''",
+    description: '表单字段名；非空时在触发器旁自动同步渲染 <input type="hidden" name={name} value={currentValue} disabled={disabled} /> 支持原生 FormData 提交（无 name 时不渲染隐藏域，disabled 时随 HTML 规范自动排除）。',
   },
   {
     name: 'title',
@@ -479,7 +484,7 @@ export function ComboboxDocPage() {
         <PropsTable title="ComboboxOption" rows={COMBOBOX_OPTION_PROPS} />
         <A11yNotes
           items={[
-            <>内部输入框遵循 WAI-ARIA 1.2 <code>role=&quot;combobox&quot;</code> 规范，实时联动 <code>aria-expanded</code>、<code>aria-controls</code> 与 <code>aria-activedescendant</code>。</>,
+            <>内部输入框遵循 WAI-ARIA 1.2 <code>role=&quot;combobox&quot;</code> 规范，实时联动 <code>aria-expanded</code>、<code>aria-controls</code> 以及多选列表框的 <code>aria-multiselectable</code>。</>,
             <>支持 <code>ArrowDown</code> / <code>ArrowUp</code> 跳过禁用项高亮候选列表，<code>Enter</code> 切换选中状态，多选输入框为空时按 <code>Backspace</code> 快捷移除末尾已选标签，按 <code>Escape</code> 仅收起候选浮层。</>,
           ]}
         />

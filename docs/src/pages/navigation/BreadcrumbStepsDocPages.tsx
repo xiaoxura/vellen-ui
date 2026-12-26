@@ -22,8 +22,8 @@ const BREADCRUMB_PROPS: PropRow[] = [
   {
     name: 'separator',
     type: 'React.ReactNode',
-    default: "'/'",
-    description: '自定义层级分隔符（如 "/"、"›" 或自定义 SVG 箭头）。',
+    default: '<ChevronRightIcon size={13} />',
+    description: '自定义层级分隔符（默认使用内置右尖括号图标，可覆盖为 "/"、"›" 等任意节点）。',
   },
   {
     name: 'className',

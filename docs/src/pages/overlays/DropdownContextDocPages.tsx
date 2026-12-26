@@ -22,7 +22,7 @@ const MENU_ENTRY_PROPS: PropRow[] = [
   { name: 'kind', type: "'item' | 'separator' | 'label'", default: "'item'", description: '条目类型判别字段。' },
   { name: 'id', type: 'string', required: true, description: '动作项唯一 id（separator 与 label 可选）。' },
   { name: 'label', type: 'React.ReactNode', required: true, description: '菜单项或分组头显示文案（separator 无此字段）。' },
-  { name: 'onSelect', type: '() => void', required: true, description: '点击或按 Enter/Space 选中动作项时的回调（仅 item）。' },
+  { name: 'onSelect', type: '() => void', required: true, description: '点击或高亮后按 Enter 选中动作项时的回调（先关闭菜单再触发 onSelect，仅 item）。' },
   { name: 'icon', type: 'React.ReactNode', description: '前置图标槽位（仅 item）。' },
   { name: 'shortcut', type: 'string', description: '右侧等宽快捷键提示，如 "⌘C"、"⇧⌫"（仅 item）。' },
   { name: 'danger', type: 'boolean', default: 'false', description: '高危破坏性动作红色警示样式（仅 item）。' },
@@ -108,7 +108,7 @@ export function DropdownMenuDocPage() {
         <PropsTable title="DropdownMenuEntry (Item | Separator | Label)" rows={MENU_ENTRY_PROPS} />
         <A11yNotes
           items={[
-            <>面板遵循 WAI-ARIA <code>role=&quot;menu&quot;</code> 与 <code>role=&quot;menuitem&quot;</code> 规范：支持 <code>ArrowDown</code> / <code>ArrowUp</code> / <code>Home</code> / <code>End</code> 循环焦点漫游，<code>Enter</code> / <code>Space</code> 执行动作并自动归还焦点至触发按钮。</>,
+            <>面板遵循 WAI-ARIA <code>role=&quot;menu&quot;</code> 与 <code>role=&quot;menuitem&quot;</code> 规范：支持 <code>ArrowDown</code> / <code>ArrowUp</code> / <code>Home</code> / <code>End</code> 循环焦点漫游，<code>Enter</code>（或鼠标点击）先关闭菜单并自动归还焦点至触发按钮，再执行目标动作。</>,
           ]}
         />
       </DocSection>
@@ -167,12 +167,14 @@ export function ContextMenuDocPage() {
     >
       <DocSection
         title="手稿画布右键审校实测"
-        description="在下方纸面校样区单击鼠标右键（或触控板双指点按），体验跟随指针坐标弹出的上下文操作。"
+        description="在下方纸面校样区单击鼠标右键（或 Tab 聚焦后按 ContextMenu / Shift+F10），体验跟随坐标或目标元素中心弹出的上下文操作。"
       >
         <Demo
           layout="block"
           code={`<ContextMenu items={contextItems}>
-  <div className="proof-zone">在此区域点击鼠标右键唤起校样审阅菜单…</div>
+  <div tabIndex={0} className="vl-focusable proof-zone">
+    在此区域点击鼠标右键（或聚焦后按 Shift+F10）唤起校样审阅菜单…
+  </div>
 </ContextMenu>`}
         >
           <ContextMenu items={contextItems}>
@@ -227,7 +229,7 @@ export function ContextMenuDocPage() {
         />
         <A11yNotes
           items={[
-            <>除了标准鼠标右键触发，聚焦目标区域后按键盘上下文菜单键（<code>ContextMenu</code> 键或 <code>Shift + F10</code>）同样可在元素中心唤起菜单并进入键盘方向键导航；接入 <code>overlayStack</code> 支持 <code>Escape</code> 关闭。</>,
+            <>除了标准鼠标右键按指针坐标弹出，为目标区域设置 <code>tabIndex=&#123;0&#125;</code> 聚焦后按键盘上下文菜单键（<code>ContextMenu</code> 键、<code>Shift + F10</code> 或无指针坐标的键盘 <code>contextmenu</code> 事件）会自动取目标元素 <code>getBoundingClientRect()</code> 中心坐标并经视口边界夹紧后弹出，支持 <code>ArrowDown</code> / <code>ArrowUp</code> 与 <code>Enter</code> 执行动作；接入 <code>overlayStack</code> 支持 <code>Escape</code> 关闭。</>,
           ]}
         />
       </DocSection>

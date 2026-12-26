@@ -98,7 +98,7 @@ export function EmptyStateDocPage() {
         />
         <A11yNotes
           items={[
-            <>顶部装饰图标容器自动标记 <code>aria-hidden=&quot;true&quot;</code>，不向屏幕阅读器制造冗余朗读噪音。</>,
+            <>主标题采用语义化 <code>&lt;h3&gt;</code> 渲染，内置装饰 SVG 图标均默认标记 <code>aria-hidden=&quot;true&quot;</code>，不向屏幕阅读器制造冗余朗读噪音。</>,
           ]}
         />
       </DocSection>
@@ -173,7 +173,7 @@ export function ProgressDocPage() {
         />
         <A11yNotes
           items={[
-            <>根节点遵循 WAI-ARIA <code>role=&quot;progressbar&quot;</code> 契约，完整输出 <code>aria-valuemin=&#123;0&#125;</code>、<code>aria-valuemax=&#123;max&#125;</code> 与实时钳位后的 <code>aria-valuenow</code>。</>,
+            <>进度轨道 <code>.vl-progress__track</code> 遵循 WAI-ARIA <code>role=&quot;progressbar&quot;</code> 契约，将进度归一化至百分比区间并输出 <code>aria-valuemin=&#123;0&#125;</code>、<code>aria-valuemax=&#123;100&#125;</code> 与钳位取整后的 <code>aria-valuenow</code>。</>,
           ]}
         />
       </DocSection>
@@ -271,7 +271,7 @@ export function SkeletonDocPage() {
 }
 
 const SPINNER_PROPS: PropRow[] = [
-  { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: '旋转圆弧直径档位（12px / 14px / 18px / 24px）。' },
+  { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: '旋转圆弧直径档位（12px / 15px / 20px / 28px）。' },
   { name: 'label', type: 'React.ReactNode', description: '加载说明文案：传入时并排渲染可视文本，未传时自动注入隐藏的 .vl-sr-only "加载中" 供读屏软件识别。' },
 ]
 
@@ -299,9 +299,9 @@ export function SpinnerDocPage() {
               onChange={setSize}
               options={[
                 { value: 'xs', label: 'xs (12px)' },
-                { value: 'sm', label: 'sm (14px)' },
-                { value: 'md', label: 'md (18px)' },
-                { value: 'lg', label: 'lg (24px)' },
+                { value: 'sm', label: 'sm (15px)' },
+                { value: 'md', label: 'md (20px)' },
+                { value: 'lg', label: 'lg (28px)' },
               ]}
             />
           }

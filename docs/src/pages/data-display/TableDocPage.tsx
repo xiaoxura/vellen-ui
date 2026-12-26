@@ -449,7 +449,7 @@ export function TableDocPage() {
         <A11yNotes
           items={[
             <>可排序列头自动在 <code>&lt;th&gt;</code> 上实时维护 <code>aria-sort=&quot;ascending | descending | none&quot;</code>，内部触发器为原生 <code>&lt;button type=&quot;button&quot;&gt;</code> 支持 <code>Tab</code> 聚焦与 <code>Enter</code> / <code>Space</code> 切换排序。</>,
-            <>全选与单行复选框均具备明确的 <code>aria-label=&quot;全选所有行&quot;</code> / <code>&quot;选择第 N 行&quot;</code>，半选时同步 <code>aria-checked=&quot;mixed&quot;</code>；当设置 <code>onRowClick</code> 时数据行自动支持键盘 <code>Enter</code> / <code>Space</code> 激活。</>,
+            <>全选与单行复选框均具备明确的 <code>aria-label=&quot;全选&quot;</code> / <code>&quot;选择第 N 行&quot;</code>，半选时同步 <code>aria-checked=&quot;mixed&quot;</code>；当设置 <code>onRowClick</code> 时数据行自动支持键盘 <code>Enter</code> / <code>Space</code> 激活（加载态下同步封锁）。</>,
           ]}
         />
       </DocSection>

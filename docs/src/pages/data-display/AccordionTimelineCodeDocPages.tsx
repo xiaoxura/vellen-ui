@@ -387,7 +387,7 @@ export function CodeBlockDocPage() {
         />
         <A11yNotes
           items={[
-            <>右上角复制按钮为键盘可聚焦 <code>&lt;button type=&quot;button&quot;&gt;</code>，点击后动态更新 <code>aria-label</code> 为「已复制代码」并在 1.6 秒后自动复位。</>,
+            <>右上角复制按钮为键盘可聚焦 <code>&lt;button type=&quot;button&quot;&gt;</code>，点击后按钮可视名称与 <code>data-copied=&quot;true&quot;</code> 状态即时切换为「已复制」并在 1.6 秒后自动复位为「复制」；开启行号时 <code>.vl-codeblock__ln</code> 标记 <code>aria-hidden=&quot;true&quot;</code> 且禁止拖选。</>,
           ]}
         />
       </DocSection>

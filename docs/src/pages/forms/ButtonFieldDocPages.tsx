@@ -72,6 +72,12 @@ const BUTTON_PROPS: PropRow[] = [
     description: '禁用按钮（链接模式下同步写入 aria-disabled 并阻止跳转）。',
   },
   {
+    name: 'type',
+    type: "'button' | 'submit' | 'reset'",
+    default: "'button'",
+    description: '原生 button 类型；默认显式设为 "button"，避免在 <form> 内意外触发刷新提交。',
+  },
+  {
     name: 'href',
     type: 'string',
     description: '传入后自动切换底层标签为语义化 <a> 锚点，保持与按钮完全一致的视觉与弹簧按压反馈。',
