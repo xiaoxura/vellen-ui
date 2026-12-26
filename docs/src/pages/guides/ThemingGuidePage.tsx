@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Badge,
   Button,
@@ -71,8 +71,34 @@ const DENSITY_SPEC = [
   },
 ]
 
+const PREVIEW_TOKEN_KEYS = [
+  '--vl-accent',
+  '--vl-accent-fg',
+  '--vl-bg',
+  '--vl-surface',
+  '--vl-text',
+  '--vl-code-bg',
+] as const
+
+function hexLuminance(hex: string): number {
+  const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#F7F9F8'
+  const toLinear = (offset: number) => {
+    const c = Number.parseInt(clean.slice(offset, offset + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * toLinear(1) + 0.7152 * toLinear(3) + 0.0722 * toLinear(5)
+}
+
+function restoreProviderDom(root: HTMLElement, targetTheme: string, targetMode: 'light' | 'dark') {
+  for (const key of PREVIEW_TOKEN_KEYS) root.style.removeProperty(key)
+  root.removeAttribute('data-color-mode')
+  root.setAttribute('data-vl-theme', targetTheme)
+  root.setAttribute('data-vl-color-mode', targetMode)
+  root.style.colorScheme = targetMode
+}
+
 export function ThemingPage() {
-  const { theme, density, setTheme, setDensity } = useVellen()
+  const { theme, colorMode, density, motion, setTheme, setDensity } = useVellen()
   const [accent, setAccent] = useState('#1F6E58')
   const [accentFg, setAccentFg] = useState('#FFFFFF')
   const [bg, setBg] = useState('#F7F9F8')
@@ -81,9 +107,35 @@ export function ThemingPage() {
   const [codeBg, setCodeBg] = useState('#EBF1EE')
   const [livePreview, setLivePreview] = useState(false)
 
+  const latestProviderRef = useRef({ theme, colorMode })
+  latestProviderRef.current = { theme, colorMode }
+  const prevProviderRef = useRef({ theme, colorMode })
+
+  const previewMode: 'light' | 'dark' = hexLuminance(bg) < 0.2 ? 'dark' : 'light'
+
   useEffect(() => {
     const root = document.documentElement
-    const keys = [
+    const prev = prevProviderRef.current
+    const providerChanged = prev.theme !== theme || prev.colorMode !== colorMode
+    prevProviderRef.current = { theme, colorMode }
+
+    if (providerChanged) {
+      if (livePreview) setLivePreview(false)
+      restoreProviderDom(root, theme, colorMode)
+      return
+    }
+
+    if (!livePreview) {
+      restoreProviderDom(root, theme, colorMode)
+      return
+    }
+
+    root.setAttribute('data-vl-theme', 'custom-preview')
+    root.setAttribute('data-vl-color-mode', previewMode)
+    root.setAttribute('data-color-mode', previewMode)
+    root.style.colorScheme = previewMode
+
+    const entries = [
       ['--vl-accent', accent],
       ['--vl-accent-fg', accentFg],
       ['--vl-bg', bg],
@@ -91,26 +143,32 @@ export function ThemingPage() {
       ['--vl-text', text],
       ['--vl-code-bg', codeBg],
     ] as const
-    if (!livePreview) {
-      for (const [k] of keys) root.style.removeProperty(k)
-      root.removeAttribute('data-color-mode')
-      return
-    }
-    const cleanBg = /^#[0-9a-fA-F]{6}$/.test(bg) ? bg : '#F7F9F8'
-    const bgLum =
-      (0.2126 * Number.parseInt(cleanBg.slice(1, 3), 16) +
-        0.7152 * Number.parseInt(cleanBg.slice(3, 5), 16) +
-        0.0722 * Number.parseInt(cleanBg.slice(5, 7), 16)) /
-      255
-    root.setAttribute('data-color-mode', bgLum < 0.35 ? 'dark' : 'light')
-    for (const [k, v] of keys) root.style.setProperty(k, v)
-    return () => {
-      for (const [k] of keys) root.style.removeProperty(k)
-      root.removeAttribute('data-color-mode')
-    }
-  }, [livePreview, accent, accentFg, bg, surface, text, codeBg])
+    for (const [k, v] of entries) root.style.setProperty(k, v)
+  }, [
+    livePreview,
+    previewMode,
+    accent,
+    accentFg,
+    bg,
+    surface,
+    text,
+    codeBg,
+    theme,
+    colorMode,
+    density,
+    motion,
+  ])
 
-  const generatedCss = `:root {
+  useEffect(() => {
+    return () => {
+      const { theme: t, colorMode: m } = latestProviderRef.current
+      restoreProviderDom(document.documentElement, t, m)
+    }
+  }, [])
+
+  const selector = previewMode === 'dark' ? ':root[data-color-mode="dark"]' : ':root'
+  const generatedCss = `${selector} {
+  color-scheme: ${previewMode};
   --vl-accent: ${accent};
   --vl-accent-fg: ${accentFg};
   --vl-bg: ${bg};
@@ -275,7 +333,7 @@ export function ThemingPage() {
             <button
               key={item.id}
               type="button"
-              aria-pressed={theme === item.id}
+              aria-pressed={!livePreview && theme === item.id}
               className="theme-option vl-focusable"
               onClick={() => {
                 setLivePreview(false)

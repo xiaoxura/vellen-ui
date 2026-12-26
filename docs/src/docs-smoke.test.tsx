@@ -219,17 +219,102 @@ describe('docs site architecture, routing & 50-page suite', () => {
     darkColorView.unmount()
 
     const themingPage = DOC_PAGES.find((p) => p.path === '/docs/theming')!
-    const darkThemingView = render(
-      <VellenProvider defaultTheme="wuye">
+    const tokensCss = readFileSync(resolve(__dirname, '../../src/styles/tokens.css'), 'utf8')
+    const darkSelectorMatch = tokensCss.match(
+      /(\[data-color-mode="dark"\][\s\S]*?:not\(\[data-vl-color-mode="light"\]\))\s*\{/,
+    )
+    expect(darkSelectorMatch).not.toBeNull()
+    const darkRootSelector = darkSelectorMatch![1]!.replace(/\s+/g, ' ').trim()
+
+    const root = document.documentElement
+    const snapshotRootPreview = () => ({
+      vlTheme: root.getAttribute('data-vl-theme'),
+      vlMode: root.getAttribute('data-vl-color-mode'),
+      mode: root.getAttribute('data-color-mode'),
+      scheme: root.style.colorScheme,
+      matchesDarkTokensRule: root.matches(darkRootSelector),
+      matchesAnyPresetDarkTheme: root.matches(
+        '[data-vl-theme="wuye"], [data-vl-theme="wenji"], [data-vl-theme="huabu"], [data-vl-theme="tanye"]',
+      ),
+      accent: root.style.getPropertyValue('--vl-accent'),
+      accentFg: root.style.getPropertyValue('--vl-accent-fg'),
+      bg: root.style.getPropertyValue('--vl-bg'),
+      surface: root.style.getPropertyValue('--vl-surface'),
+      text: root.style.getPropertyValue('--vl-text'),
+      codeBg: root.style.getPropertyValue('--vl-code-bg'),
+    })
+
+    // 1. Apply the default light 6-color recipe from Qingxing (light)
+    const lightThemingView = render(
+      <VellenProvider defaultTheme="qingxing" themeTransition={false}>
         <DocNavContext.Provider value={{ currentPath: themingPage.path, pages: DOC_PAGES }}>
           {themingPage.render()}
         </DocNavContext.Provider>
       </VellenProvider>,
     )
     fireEvent.click(screen.getByRole('button', { name: '应用到当前页' }))
-    expect(document.documentElement.getAttribute('data-color-mode')).toBe('light')
+    const previewFromLight = snapshotRootPreview()
+    expect(previewFromLight.vlTheme).toBe('custom-preview')
+    expect(previewFromLight.vlMode).toBe('light')
+    expect(previewFromLight.mode).toBe('light')
+    expect(previewFromLight.scheme).toBe('light')
+    expect(previewFromLight.matchesDarkTokensRule).toBe(false)
+    expect(previewFromLight.matchesAnyPresetDarkTheme).toBe(false)
+    lightThemingView.unmount()
+    expect(root.getAttribute('data-vl-theme')).toBe('qingxing')
+    expect(root.getAttribute('data-color-mode')).toBeNull()
+    expect(root.style.getPropertyValue('--vl-bg')).toBe('')
+
+    // 2. Apply the exact same light 6-color recipe from Wuye (dark): effective mode, tokens.css selector match & color-scheme must match 100%
+    const darkThemingView = render(
+      <VellenProvider defaultTheme="wuye" themeTransition={false}>
+        <SiteHeader path="/docs/theming" />
+        <DocNavContext.Provider value={{ currentPath: themingPage.path, pages: DOC_PAGES }}>
+          {themingPage.render()}
+        </DocNavContext.Provider>
+      </VellenProvider>,
+    )
+    expect(root.getAttribute('data-vl-theme')).toBe('wuye')
+    expect(root.getAttribute('data-vl-color-mode')).toBe('dark')
+    expect(root.style.colorScheme).toBe('dark')
+    expect(root.matches(darkRootSelector)).toBe(true)
+
+    fireEvent.click(screen.getByRole('button', { name: '应用到当前页' }))
+    const previewFromDark = snapshotRootPreview()
+    expect(previewFromDark).toEqual(previewFromLight)
+
+    // 3. Manual restore returns cleanly to Wuye dark state with zero residue
     fireEvent.click(screen.getByRole('button', { name: '恢复预设主题' }))
-    expect(document.documentElement.getAttribute('data-color-mode')).toBeNull()
+    expect(root.getAttribute('data-vl-theme')).toBe('wuye')
+    expect(root.getAttribute('data-vl-color-mode')).toBe('dark')
+    expect(root.getAttribute('data-color-mode')).toBeNull()
+    expect(root.style.colorScheme).toBe('dark')
+    expect(root.matches(darkRootSelector)).toBe(true)
+    expect(root.style.getPropertyValue('--vl-accent')).toBe('')
+
+    // 4. Switching theme from header while preview is active exits preview and applies the chosen theme cleanly
+    fireEvent.click(screen.getByRole('button', { name: '应用到当前页' }))
+    expect(root.matches(darkRootSelector)).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: '切换主题：林地' }))
+    expect(root.getAttribute('data-vl-theme')).toBe('lindi')
+    expect(root.getAttribute('data-vl-color-mode')).toBe('light')
+    expect(root.getAttribute('data-color-mode')).toBeNull()
+    expect(root.style.getPropertyValue('--vl-bg')).toBe('')
+    expect(screen.getByRole('button', { name: '应用到当前页' })).toBeInTheDocument()
+
+    // 5. Leaving page (unmount) while preview is active under dark mode restores Provider dark state cleanly
+    fireEvent.click(screen.getByRole('button', { name: '切换至深色模式' }))
+    expect(root.getAttribute('data-vl-theme')).toBe('wuye')
+    expect(root.matches(darkRootSelector)).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: '应用到当前页' }))
+    expect(root.matches(darkRootSelector)).toBe(false)
+    expect(root.style.colorScheme).toBe('light')
     darkThemingView.unmount()
+    expect(root.getAttribute('data-vl-theme')).toBe('wuye')
+    expect(root.getAttribute('data-vl-color-mode')).toBe('dark')
+    expect(root.getAttribute('data-color-mode')).toBeNull()
+    expect(root.style.colorScheme).toBe('dark')
+    expect(root.matches(darkRootSelector)).toBe(true)
+    expect(root.style.getPropertyValue('--vl-bg')).toBe('')
   })
 })
