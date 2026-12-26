@@ -4,15 +4,9 @@ import {
   AvatarGroup,
   Badge,
   Button,
-  Card,
-  CardContent,
   LiveDot,
-  Segmented,
   Tag,
   getAvatarInitials,
-  type AvatarSize,
-  type BadgeSize,
-  type TagSize,
   toast,
 } from 'vellen-ui'
 import { CheckCircleIcon, PaletteIcon } from '../../../../src/core/icons'
@@ -23,13 +17,13 @@ const BADGE_PROPS: PropRow[] = [
     name: 'variant',
     type: "'default' | 'accent' | 'outline' | 'verified' | 'warning' | 'danger' | 'code'",
     default: "'default'",
-    description: '7 种语义变体：中性灰、强调色、细描边、验证通过绿、告警琥珀、危险红与 Maple Mono 等宽代码胶囊。',
+    description: '7 种样式：柔和灰底、品牌强调、细描边、通过绿、提醒琥珀、警示红与等宽代码胶囊。',
   },
   {
     name: 'size',
     type: "'sm' | 'md'",
     default: "'md'",
-    description: '徽标尺寸；sm 专为高密表格行内、侧栏计数器与必填角标优化。',
+    description: '尺寸档位；sm 适合表格单元格与标题角标。',
   },
 ]
 
@@ -38,7 +32,7 @@ const LIVE_DOT_PROPS: PropRow[] = [
     name: 'tone',
     type: "'success' | 'accent' | 'warning'",
     default: "'success'",
-    description: '脉冲状态点色调：在线正常（success）、同步进行中（accent）或亚健康降级（warning）。',
+    description: '圆点色调：在线正常（success）、进行中（accent）或提醒（warning）。',
   },
   {
     name: 'size',
@@ -49,69 +43,63 @@ const LIVE_DOT_PROPS: PropRow[] = [
 ]
 
 export function BadgeDocPage() {
-  const [size, setSize] = useState<BadgeSize>('md')
-
   return (
     <DocPage
       title="Badge & LiveDot 徽标"
-      subtitle="Badge · LiveDot"
-      lead="只读紧凑状态胶囊与实时脉冲呼吸指示点。所有状态底色（verified-soft / warning-soft / danger-soft）均由 color-mix() 随当前浅暗画布自动调和，绝不刺眼。"
-      importCode="import { Badge, LiveDot } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/badge.css"
+      lead="只读胶囊徽标与实时呼吸指示圆点，用于标注状态、版本号或分类计数。"
     >
       <DocSection
-        title="7 种语义变体、双档尺寸与 LiveDot 组合"
-        description="需要点击选择或关闭移除时请使用 Tag；纯状态标注、版本号与计数器请使用 Badge。"
+        title="变体"
+        description="默认均为无边框柔和底色胶囊，仅 outline 保留细边线。"
       >
         <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <span className="u-label">切换徽标尺寸（size）</span>
-              <Segmented
-                size="sm"
-                aria-label="Badge 尺寸"
-                value={size}
-                onChange={setSize}
-                options={[
-                  { value: 'sm', label: '紧凑 sm' },
-                  { value: 'md', label: '标准 md' },
-                ]}
-              />
-            </div>
-          }
-          code={`<Badge size="${size}" variant="verified"><LiveDot tone="success" />节点在线</Badge>
-<Badge size="${size}" variant="accent"><LiveDot tone="accent" />正在同步</Badge>
-<Badge size="${size}" variant="code">v0.1.0</Badge>`}
+          code={`<Badge variant="default">默认</Badge>
+<Badge variant="accent">进行中</Badge>
+<Badge variant="outline">草稿</Badge>
+<Badge variant="verified">已完成</Badge>
+<Badge variant="warning">待确认</Badge>
+<Badge variant="danger">已逾期</Badge>
+<Badge variant="code">v0.4.2</Badge>`}
         >
-          <div className="u-row">
-            <Badge size={size} variant="default">默认 default</Badge>
-            <Badge size={size} variant="accent">强调 accent</Badge>
-            <Badge size={size} variant="outline">描边 outline</Badge>
-            <Badge size={size} variant="verified">已验证 verified</Badge>
-            <Badge size={size} variant="warning">预警 warning</Badge>
-            <Badge size={size} variant="danger">阻断 danger</Badge>
-            <Badge size={size} variant="code">sha256:faf9138</Badge>
-          </div>
-
-          <div className="u-row">
-            <Badge size={size} variant="verified">
-              <LiveDot tone="success" />
-              主集群健康
-            </Badge>
-            <Badge size={size} variant="accent">
-              <LiveDot tone="accent" />
-              增量索引构建中
-            </Badge>
-            <Badge size={size} variant="warning">
-              <LiveDot tone="warning" />
-              备节点高延迟
-            </Badge>
-          </div>
+          <Badge variant="default">默认</Badge>
+          <Badge variant="accent">进行中</Badge>
+          <Badge variant="outline">草稿</Badge>
+          <Badge variant="verified">已完成</Badge>
+          <Badge variant="warning">待确认</Badge>
+          <Badge variant="danger">已逾期</Badge>
+          <Badge variant="code">v0.4.2</Badge>
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection
+        title="尺寸与状态点"
+        description="支持 sm 与 md 两档尺寸，可内嵌 LiveDot 表达实时在线或同步状态。"
+      >
+        <Demo
+          code={`<Badge size="sm" variant="accent">小号 sm</Badge>
+<Badge size="md" variant="accent">标准 md</Badge>
+<Badge variant="verified"><LiveDot tone="success" />在线</Badge>
+<Badge variant="accent"><LiveDot tone="accent" />同步中</Badge>
+<Badge variant="warning"><LiveDot tone="warning" />网络波动</Badge>`}
+        >
+          <Badge size="sm" variant="default">小号 sm</Badge>
+          <Badge size="md" variant="default">标准 md</Badge>
+          <Badge variant="verified">
+            <LiveDot tone="success" />
+            服务在线
+          </Badge>
+          <Badge variant="accent">
+            <LiveDot tone="accent" />
+            正在同步
+          </Badge>
+          <Badge variant="warning">
+            <LiveDot tone="warning" />
+            网络波动
+          </Badge>
+        </Demo>
+      </DocSection>
+
+      <DocSection title="API">
         <PropsTable
           title="BadgeProps"
           extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
@@ -124,7 +112,7 @@ export function BadgeDocPage() {
         />
         <A11yNotes
           items={[
-            <><code>LiveDot</code> 默认标记 <code>aria-hidden=&quot;true&quot;</code>，请始终搭配可视文字（如「节点在线」）表达状态，切勿仅靠单一颜色圆点传递关键告警；减弱动效模式下外圈扩散波纹自动静止。</>,
+            <><code>LiveDot</code> 默认标记 <code>aria-hidden=&quot;true&quot;</code>，请搭配文字一同表达状态；开启系统减弱动效后脉冲波纹会自动静止。</>,
           ]}
         />
       </DocSection>
@@ -137,33 +125,33 @@ const TAG_PROPS: PropRow[] = [
     name: 'tone',
     type: "'default' | 'accent' | 'verified' | 'warning' | 'danger'",
     default: "'default'",
-    description: '标签语义色调。',
+    description: '标签色调。',
   },
   {
     name: 'size',
     type: "'sm' | 'md'",
     default: "'md'",
-    description: '标签高度与字号档位。',
+    description: '高度与字号档位。',
   },
   {
     name: 'icon',
     type: 'React.ReactNode',
-    description: '前置小图标槽位。',
+    description: '左侧小图标。',
   },
   {
     name: 'selected',
     type: 'boolean',
-    description: '与 onSelect 配合表示筛选器标签的当前激活态（自动高亮描边并同步 aria-pressed）。',
+    description: '搭配 onSelect 表示当前筛选激活态，同步更新 aria-pressed。',
   },
   {
     name: 'onSelect',
     type: '() => void',
-    description: '传入后在标签内渲染独立的原生 <button type="button" className="vl-tag__action"> 筛选触发器（与关闭按钮平级兄弟节点，避免交互角色嵌套）。',
+    description: '传入后渲染独立可点击按钮，支持点选切换。',
   },
   {
     name: 'onClose',
     type: '() => void',
-    description: '传入后在末尾渲染独立的 <button type="button" className="vl-tag__close"> 移除按钮，与 onSelect 在点击和键盘 Enter/Space 下完全隔离互不串扰。',
+    description: '传入后在末尾显示独立移除按钮，与点选操作互不干扰。',
   },
   {
     name: 'closeLabel',
@@ -173,11 +161,10 @@ const TAG_PROPS: PropRow[] = [
   },
 ]
 
-const INITIAL_TOPICS = ['零运行时依赖', '@layer components', '物理弹簧', '16 套纸墨主题']
+const INITIAL_TOPICS = ['界面设计', '无边框层次', '大圆角', '浅暗主题']
 
 export function TagDocPage() {
-  const [size, setSize] = useState<TagSize>('md')
-  const [selectedFilters, setSelectedFilters] = useState<string[]>(['p0', 'a11y'])
+  const [selectedFilters, setSelectedFilters] = useState<string[]>(['design', 'a11y'])
   const [topics, setTopics] = useState<string[]>(INITIAL_TOPICS)
 
   const toggleFilter = (id: string) => {
@@ -189,93 +176,79 @@ export function TagDocPage() {
   return (
     <DocPage
       title="Tag 交互标签"
-      subtitle="Tag"
-      lead="支持前置图标、多选过滤切换（selected + onSelect）与单项关闭移除（onClose）的交互式胶囊标签。广泛用于筛选工具栏、多选分类及 Combobox 已选令牌。"
-      importCode="import { Tag } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/tag.css"
+      lead="支持点击筛选切换与单项关闭移除的交互标签，常用于分类筛选栏与已选词条。"
     >
       <DocSection
-        title="多选过滤胶囊与可移除标签列表"
-        description="点击第一排筛选标签切换选中态；点击第二排右侧关闭图标移除条目。"
+        title="色调与尺寸"
+        description="提供五种语义色调，以及 sm 与 md 两档尺寸。"
+      >
+        <Demo
+          code={`<Tag tone="default">默认</Tag>
+<Tag tone="accent">主题</Tag>
+<Tag tone="verified">已核对</Tag>
+<Tag tone="warning">待补充</Tag>
+<Tag tone="danger">需修改</Tag>
+<Tag size="sm">紧凑 sm</Tag>`}
+        >
+          <Tag tone="default">默认</Tag>
+          <Tag tone="accent">主题</Tag>
+          <Tag tone="verified">已核对</Tag>
+          <Tag tone="warning">待补充</Tag>
+          <Tag tone="danger">需修改</Tag>
+          <Tag size="sm" tone="accent">紧凑 sm</Tag>
+        </Demo>
+      </DocSection>
+
+      <DocSection
+        title="点选与移除"
+        description="第一排点击可多选筛选；第二排点击右侧关闭图标可逐项移除。"
       >
         <Demo
           layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="Tag 尺寸"
-                value={size}
-                onChange={setSize}
-                options={[
-                  { value: 'sm', label: '小号 sm' },
-                  { value: 'md', label: '标准 md' },
-                ]}
-              />
-              {topics.length < INITIAL_TOPICS.length && (
-                <Button size="xs" variant="ghost" onClick={() => setTopics(INITIAL_TOPICS)}>
-                  恢复全部标签
-                </Button>
-              )}
-            </div>
-          }
-          code={`<Tag
-  size="${size}"
-  icon={<CheckCircleIcon size={12} />}
-  selected={selected}
-  onSelect={() => toggleFilter('a11y')}
->
-  WCAG AA 已核验
-</Tag>
-<Tag size="${size}" tone="accent" onClose={() => removeTopic(t)}>{t}</Tag>`}
+          code={`<Tag selected={selected} onSelect={() => toggleFilter('design')}>视觉规范</Tag>
+<Tag tone="accent" onClose={() => removeTopic(t)}>{t}</Tag>`}
         >
-          <div className="u-stack-sm">
-            <span className="u-label">1. 多选筛选栏（onSelect + selected）：</span>
-            <div className="u-row" style={{ gap: 6 }}>
-              {[
-                { id: 'p0', label: '核心重构组件', icon: <PaletteIcon size={12} /> },
-                { id: 'a11y', label: 'WCAG AA 已核验', icon: <CheckCircleIcon size={12} /> },
-                { id: 'overlay', label: '接入 overlayStack' },
-              ].map((f) => (
-                <Tag
-                  key={f.id}
-                  size={size}
-                  icon={f.icon}
-                  selected={selectedFilters.includes(f.id)}
-                  onSelect={() => toggleFilter(f.id)}
-                >
-                  {f.label}
-                </Tag>
-              ))}
-            </div>
+          <div className="u-row" style={{ gap: 8 }}>
+            {[
+              { id: 'design', label: '视觉规范', icon: <PaletteIcon size={12} /> },
+              { id: 'a11y', label: '键盘无障碍', icon: <CheckCircleIcon size={12} /> },
+              { id: 'mobile', label: '移动端适配' },
+            ].map((f) => (
+              <Tag
+                key={f.id}
+                icon={f.icon}
+                selected={selectedFilters.includes(f.id)}
+                onSelect={() => toggleFilter(f.id)}
+              >
+                {f.label}
+              </Tag>
+            ))}
           </div>
 
-          <div className="u-stack-sm">
-            <span className="u-label">2. 可移除专题词条（onClose + 五种色调）：</span>
-            <div className="u-row" style={{ gap: 6 }}>
-              {topics.map((t) => (
-                <Tag
-                  key={t}
-                  size={size}
-                  tone="accent"
-                  closeLabel={`移除 ${t}`}
-                  onClose={() => {
-                    setTopics((prev) => prev.filter((x) => x !== t))
-                    toast.info(`已移除标签：${t}`)
-                  }}
-                >
-                  {t}
-                </Tag>
-              ))}
-              <Tag size={size} tone="verified">verified</Tag>
-              <Tag size={size} tone="warning">warning</Tag>
-              <Tag size={size} tone="danger">danger</Tag>
-            </div>
+          <div className="u-row" style={{ gap: 8 }}>
+            {topics.map((t) => (
+              <Tag
+                key={t}
+                tone="accent"
+                closeLabel={`移除 ${t}`}
+                onClose={() => {
+                  setTopics((prev) => prev.filter((x) => x !== t))
+                  toast.info(`已移除：${t}`)
+                }}
+              >
+                {t}
+              </Tag>
+            ))}
+            {topics.length < INITIAL_TOPICS.length && (
+              <Button size="xs" variant="ghost" onClick={() => setTopics(INITIAL_TOPICS)}>
+                恢复全部
+              </Button>
+            )}
           </div>
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="TagProps"
           extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
@@ -283,7 +256,7 @@ export function TagDocPage() {
         />
         <A11yNotes
           items={[
-            <>外层 <code>&lt;span&gt;</code> 始终作为非交互容器承载 <code>ref</code> 与 <code>data-selected</code>：传入 <code>onSelect</code> 时内部渲染独立的原生 <code>&lt;button type=&quot;button&quot;&gt;</code> 并维护 <code>aria-pressed</code>，与 <code>onClose</code> 关闭按钮作为平级兄弟节点彻底隔离，杜绝交互角色嵌套，同时组合透传原生 <code>onClick</code> / <code>onKeyDown</code> 并尊重 <code>e.preventDefault()</code>。</>,
+            <>同时传入 <code>onSelect</code> 与 <code>onClose</code> 时，点选按钮与关闭按钮作为平级兄弟节点渲染，互不嵌套且键盘回车完全隔离。</>,
           ]}
         />
       </DocSection>
@@ -296,18 +269,18 @@ const AVATAR_PROPS: PropRow[] = [
     name: 'name',
     type: 'string',
     required: true,
-    description: '用户或实体名称；在未传 src 或远程图片加载失败（onError）时自动提取中文首字或英文双首字母作为缩写回退，并作为 img alt。',
+    description: '用户或团队名称；未传图片或图片加载失败时自动提取中文首字或英文双首字母作为缩写。',
   },
   {
     name: 'src',
     type: 'string',
-    description: '可选图片 URL；当 URL 失效触发 onError 时自动隐藏裂图并优雅降级回首字缩写，更换新 src 后自动重试。',
+    description: '头像图片地址；失效时自动隐藏破损图片并回退为文字缩写。',
   },
   {
     name: 'size',
     type: "'sm' | 'md' | 'lg' | 'xl'",
     default: "'md'",
-    description: '头像直径规格（26px / 32px / 40px / 52px）。',
+    description: '头像直径规格（26 / 32 / 40 / 52px）。',
   },
 ]
 
@@ -315,12 +288,12 @@ const AVATAR_GROUP_PROPS: PropRow[] = [
   {
     name: 'max',
     type: 'number',
-    description: '最多展开显示的头像个数；超出部分自动截断并在末尾生成同尺寸 "+N" 溢出计数头像。',
+    description: '最多展开显示的头像数，超出部分自动收敛为 "+N"。',
   },
   {
     name: 'size',
     type: "'sm' | 'md' | 'lg' | 'xl'",
-    description: '统一注入组内未显式指定 size 的子 Avatar 尺寸。',
+    description: '统一指定组内子头像的尺寸。',
   },
 ]
 
@@ -331,31 +304,25 @@ const INLINE_SVG_AVATAR =
   )
 
 export function AvatarDocPage() {
-  const [groupSize, setGroupSize] = useState<AvatarSize>('md')
-  const [maxCount, setMaxCount] = useState<number>(3)
-
   return (
     <DocPage
       title="Avatar & AvatarGroup 头像"
-      subtitle="Avatar · AvatarGroup"
-      lead="智能识别中英文姓名的纸墨圆形头像与叠放协作者组。内置图片加载失败（onError）自动回退首字缩写机制与 AvatarGroup 的 max 溢出 +N 折叠，彻底消灭浏览器裂图图标。"
-      importCode="import { Avatar, AvatarGroup, getAvatarInitials } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/avatar.css"
+      lead="自动提取中英文首字缩写的圆形头像与叠放头像组，图片加载失败时平滑回退为文字缩写，不会露出裂图图标。"
     >
       <DocSection
-        title="四档尺寸、图片与中英文缩写提取"
-        description="中文姓名提取首个有效汉字（如『林知微』→『林』），英文双词提取双首字母（如『Ada Lovelace』→『AL』）。"
+        title="尺寸与缩写"
+        description="提供 sm、md、lg、xl 四档直径，中文自动取首字，英文双词取首字母组合。"
       >
         <Demo
           code={`<Avatar size="sm" name="林知微" />
 <Avatar size="md" name="Ada Lovelace" />
 <Avatar size="lg" name="陈思远" src={avatarUrl} />
-<Avatar size="xl" name="Vellen Core" />`}
+<Avatar size="xl" name="Vellen Studio" />`}
         >
           <Avatar size="sm" name="林知微" />
           <Avatar size="md" name="Ada Lovelace" />
           <Avatar size="lg" name="陈思远" src={INLINE_SVG_AVATAR} />
-          <Avatar size="xl" name="Vellen Core" />
+          <Avatar size="xl" name="Vellen Studio" />
           <Badge variant="code">
             getAvatarInitials(&quot;林知微&quot;) = &quot;{getAvatarInitials('林知微')}&quot;
           </Badge>
@@ -363,77 +330,52 @@ export function AvatarDocPage() {
       </DocSection>
 
       <DocSection
-        title="AvatarGroup 叠放与 max 溢出折叠（+N）"
-        description="每个叠放头像外圈带 2px --vl-avatar-ring（默认取 --vl-bg，置于托盘内可覆盖为 --vl-surface），传入 max 自动归并超额协作者。"
+        title="头像组"
+        description="通过 AvatarGroup 实现协作者头像叠放，设置 max 可将超出人数折叠为 +N。"
       >
         <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="头像组尺寸"
-                value={groupSize}
-                onChange={setGroupSize}
-                options={[
-                  { value: 'sm', label: 'sm' },
-                  { value: 'md', label: 'md' },
-                  { value: 'lg', label: 'lg' },
-                ]}
-              />
-              <Segmented
-                size="sm"
-                aria-label="最大展示数"
-                value={String(maxCount) as '2' | '3' | '5'}
-                onChange={(v) => setMaxCount(Number(v))}
-                options={[
-                  { value: '2', label: 'max=2' },
-                  { value: '3', label: 'max=3' },
-                  { value: '5', label: 'max=5' },
-                ]}
-              />
-            </div>
-          }
-          code={`<AvatarGroup size="${groupSize}" max={${maxCount}}>
-  <Avatar name="林知微" src={avatarUrl} />
-  <Avatar name="周明轩" />
-  <Avatar name="Ada Lovelace" />
-  <Avatar name="陈思远" />
-  <Avatar name="Ken Thompson" />
-</AvatarGroup>`}
+          code={`<AvatarGroup size="sm" max={3}>...</AvatarGroup>
+<AvatarGroup size="md" max={3}>...</AvatarGroup>
+<AvatarGroup size="lg" max={4}>...</AvatarGroup>`}
         >
-          <Card style={{ maxWidth: 'min(100%, 460px)' }}>
-            <CardContent className="u-between">
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 13.5 }}>v0.2 发版评审委员会</div>
-                <span className="u-muted">共 5 位维护者已签署批准</span>
-              </div>
-              <AvatarGroup size={groupSize} max={maxCount}>
-                <Avatar name="林知微" src={INLINE_SVG_AVATAR} />
-                <Avatar name="周明轩" />
-                <Avatar name="Ada Lovelace" />
-                <Avatar name="陈思远" />
-                <Avatar name="Ken Thompson" />
-              </AvatarGroup>
-            </CardContent>
-          </Card>
+          <AvatarGroup size="sm" max={3}>
+            <Avatar name="林知微" src={INLINE_SVG_AVATAR} />
+            <Avatar name="周明轩" />
+            <Avatar name="Ada Lovelace" />
+            <Avatar name="陈思远" />
+            <Avatar name="沈清秋" />
+          </AvatarGroup>
+
+          <AvatarGroup size="md" max={3}>
+            <Avatar name="林知微" src={INLINE_SVG_AVATAR} />
+            <Avatar name="周明轩" />
+            <Avatar name="Ada Lovelace" />
+            <Avatar name="陈思远" />
+            <Avatar name="沈清秋" />
+          </AvatarGroup>
+
+          <AvatarGroup size="lg" max={4}>
+            <Avatar name="林知微" src={INLINE_SVG_AVATAR} />
+            <Avatar name="周明轩" />
+            <Avatar name="Ada Lovelace" />
+            <Avatar name="陈思远" />
+            <Avatar name="沈清秋" />
+          </AvatarGroup>
         </Demo>
       </DocSection>
 
       <DocSection
-        title="边界状态：无效图片源自动零裂图回退"
-        description="下方头像传入了损坏的图片数据 URI，触发 img onError 后无缝回退为清晰的首字缩写，既不裸露破损图片框也不产生网络 404 噪音。"
+        title="加载失败回退"
+        description="图片地址失效时自动回退为姓名首字缩写，空姓名则兜底显示问号。"
       >
         <Demo code={`<Avatar name="沈清秋" src="data:image/gif;base64,invalid" />`}>
           <Avatar name="沈清秋" src="data:image/gif;base64,invalid" />
           <Avatar name="" />
-          <span className="u-muted">
-            左：损坏图片自动触发 onError 回退「沈」；右：空字符串 name 安全兜底为「?」
-          </span>
+          <span className="u-muted">左：失效图片回退为「沈」；右：空名称显示「?」</span>
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="AvatarProps"
           extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
@@ -446,7 +388,7 @@ export function AvatarDocPage() {
         />
         <A11yNotes
           items={[
-            <>有有效图片时内部 <code>&lt;img alt=&#123;name&#125;&gt;</code> 暴露可访问名称；回退为缩写文字时外层 <code>&lt;span role=&quot;img&quot; aria-label=&#123;name&#125;&gt;</code> 依然保留完整姓名而非单个截断汉字。</>,
+            <>图片有效时由 <code>&lt;img alt=&#123;name&#125;&gt;</code> 提供名称；回退为文字缩写时外层保留 <code>role=&quot;img&quot; aria-label=&#123;name&#125;</code> 完整姓名。</>,
           ]}
         />
       </DocSection>

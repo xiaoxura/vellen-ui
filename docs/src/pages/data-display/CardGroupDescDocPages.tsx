@@ -9,11 +9,8 @@ import {
   DescriptionList,
   Group,
   Row,
-  Segmented,
   Select,
   Switch,
-  type CardPadding,
-  type CardVariant,
   toast,
 } from 'vellen-ui'
 import { PaletteIcon } from '../../../../src/core/icons'
@@ -24,108 +21,83 @@ const CARD_PROPS: PropRow[] = [
     name: 'variant',
     type: "'default' | 'surface' | 'elevated'",
     default: "'default'",
-    description: '表面层次：纯纸面微阴影（default）、次级灰底（surface）或抬升浮起表面（elevated）。',
+    description: '卡片底色层级：默认纯白卡片（default）、柔和托盘底（surface）或浮起高光卡片（elevated）。',
   },
   {
     name: 'padding',
     type: "'default' | 'sm' | 'none'",
     default: "'default'",
-    description: '内容区间距规格；内嵌满宽 Table、Group 或图片封面时使用 padding="none" 可实现零缝隙贴边。',
+    description: '内边距档位；内嵌满宽表格或列表时使用 padding="none" 可贴边对齐。',
   },
   {
     name: 'interactive',
     type: 'boolean',
     default: 'false',
-    description: '开启悬停上浮阴影与焦点环反馈，适合整卡可点击的导航卡片或模板卡。',
+    description: '开启悬停上浮阴影反馈，适合整张可点击的导航卡或模板卡。',
   },
 ]
 
 export function CardDocPage() {
-  const [variant, setVariant] = useState<CardVariant>('default')
-  const [padding, setPadding] = useState<CardPadding>('default')
-
   return (
     <DocPage
       title="Card 复合卡片"
-      subtitle="Card · Header · Content · Footer"
-      lead="承载独立信息单元的纸面容器。升级后配备极克制的微物理纸张阴影（--vl-shadow-card）与随密度自动伸缩的内边距令牌（--vl-pad-card），在白底画布与次级托盘上皆具清晰边界。"
-      importCode="import { Card, CardHeader, CardContent, CardFooter } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/card.css"
+      lead="承载独立内容模块的圆角卡片容器，包含页眉、正文与底栏插槽，依靠柔和明度与轻阴影自然浮起。"
     >
       <DocSection
-        title="三种表面层级与内边距控制"
-        description="点击下方底色按钮切换『托盘 surface / 画布 bg』，直观检验微物理纸张阴影在纯白画布上的分层质感。"
+        title="变体"
+        description="并排对比 default、surface、elevated 三种卡片层次。"
       >
         <Demo
           layout="block"
-          defaultBg="bg"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="卡片变体"
-                value={variant}
-                onChange={setVariant}
-                options={[
-                  { value: 'default', label: 'default' },
-                  { value: 'surface', label: 'surface' },
-                  { value: 'elevated', label: 'elevated' },
-                ]}
-              />
-              <Segmented
-                size="sm"
-                aria-label="内边距规格"
-                value={padding}
-                onChange={setPadding}
-                options={[
-                  { value: 'default', label: 'padding: default' },
-                  { value: 'sm', label: 'padding: sm' },
-                  { value: 'none', label: 'padding: none' },
-                ]}
-              />
-            </div>
-          }
-          code={`<Card variant="${variant}" padding="${padding}">
-  <CardHeader>...</CardHeader>
-  <CardContent>...</CardContent>
-  <CardFooter>...</CardFooter>
-</Card>`}
+          code={`<Card variant="default">...</Card>
+<Card variant="surface">...</Card>
+<Card variant="elevated">...</Card>`}
         >
-          <Card variant={variant} padding={padding} style={{ maxWidth: 'min(100%, 480px)' }}>
-            <CardHeader>
-              <div className="u-between">
-                <strong>边缘缓存节点 · ap-east-1</strong>
-                <Badge size="sm" variant="verified">
-                  命中率 98.4%
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent style={padding === 'none' ? { padding: 16 } : undefined}>
-              <span className="u-muted">
-                静态 CSS 分包与字体切片均已开启 Immutable 长效指纹缓存，回源带宽较上周期下降 61%。
-              </span>
-            </CardContent>
-            <CardFooter className="u-between">
-              <span className="vl-mono u-muted" style={{ fontSize: 12 }}>
-                TTL: 31536000s
-              </span>
-              <Button size="xs" variant="secondary" onClick={() => toast.info('已触发边缘预热')}>
-                刷新预热
-              </Button>
-            </CardFooter>
-          </Card>
+          <div className="u-grid-2">
+            {(
+              [
+                { variant: 'default', title: '默认白卡 (default)', desc: '日常信息块与统计卡片首选样式。' },
+                { variant: 'surface', title: '柔和底面 (surface)', desc: '适合次级说明区块或卡片内嵌套容器。' },
+                { variant: 'elevated', title: '浮起卡片 (elevated)', desc: '带更清晰阴影层次，适合重点推荐内容。' },
+              ] as const
+            ).map((item) => (
+              <Card key={item.variant} variant={item.variant}>
+                <CardHeader>
+                  <strong>{item.title}</strong>
+                </CardHeader>
+                <CardContent>
+                  <span className="u-muted">{item.desc}</span>
+                </CardContent>
+                <CardFooter className="u-between">
+                  <span className="u-muted">今日更新</span>
+                  <Button size="xs" variant="secondary">查看</Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
         </Demo>
       </DocSection>
 
       <DocSection
-        title="可交互悬停卡片（interactive）"
-        description="开启 interactive 后在桌面悬停时呈现物理弹簧微浮起，适合工作区入口或场景模板列表。"
+        title="可点击卡片"
+        description="开启 interactive 后悬停会轻微上浮，搭配 tabIndex={0} 支持键盘回车激活。"
       >
-        <Demo layout="block">
+        <Demo
+          layout="block"
+          code={`<Card
+  interactive
+  tabIndex={0}
+  role="button"
+  className="vl-focusable"
+  onClick={() => toast.success('已选择该模板')}
+>
+  <CardContent>...</CardContent>
+</Card>`}
+        >
           <div className="u-grid-2">
             {[
-              { title: '高密运维控制台模板', tag: 'compact · 36px', desc: '预设源码冷灰主题与紧凑表格间距' },
-              { title: '长文数字刊物模板', tag: 'comfortable · 42px', desc: '预设印刷米纸主题与衬线大标题' },
+              { title: '周报与会议纪要模板', tag: '文档', desc: '预设本周进展、待办跟进与讨论记录分段' },
+              { title: '产品版本发布清单', tag: '协作', desc: '包含上线前检查项、变更摘要与通知对象' },
             ].map((item) => (
               <Card
                 key={item.title}
@@ -133,20 +105,18 @@ export function CardDocPage() {
                 tabIndex={0}
                 role="button"
                 className="vl-focusable"
-                onClick={() => toast.success(`已预览模板：${item.title}`)}
+                onClick={() => toast.success(`已启用模板：${item.title}`)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
-                    toast.success(`已预览模板：${item.title}`)
+                    toast.success(`已启用模板：${item.title}`)
                   }
                 }}
               >
                 <CardContent className="u-stack-sm">
                   <div className="u-between">
                     <strong>{item.title}</strong>
-                    <Badge size="sm" variant="code">
-                      {item.tag}
-                    </Badge>
+                    <Badge size="sm" variant="default">{item.tag}</Badge>
                   </div>
                   <span className="u-muted">{item.desc}</span>
                 </CardContent>
@@ -156,7 +126,7 @@ export function CardDocPage() {
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="CardProps（CardHeader / CardContent / CardFooter 继承 HTMLAttributes<HTMLDivElement> 并支持 ref）"
           extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
@@ -164,7 +134,7 @@ export function CardDocPage() {
         />
         <A11yNotes
           items={[
-            <>当整张卡片承担点击动作时，建议搭配 <code>interactive tabIndex=&#123;0&#125; role=&quot;button&quot; className=&quot;vl-focusable&quot;</code> 并同时处理 <code>Enter</code> / <code>Space</code> 键盘激活，或将卡片内主标题渲染为语义化链接。</>,
+            <>整卡可点击时建议配合 <code>interactive tabIndex=&#123;0&#125; role=&quot;button&quot; className=&quot;vl-focusable&quot;</code> 并响应 <code>Enter</code> / <code>Space</code> 键。</>,
           ]}
         />
       </DocSection>
@@ -177,102 +147,98 @@ const ROW_PROPS: PropRow[] = [
     name: 'label',
     type: 'React.ReactNode',
     required: true,
-    description: '设置行左侧主标题。',
+    description: '左侧主标题。',
   },
   {
     name: 'description',
     type: 'React.ReactNode',
-    description: '主标题下方的辅助说明文字。',
+    description: '标题下方的补充说明。',
   },
   {
     name: 'leading',
     type: 'React.ReactNode',
-    description: '行首图标、Avatar 或状态圆点槽位。',
+    description: '行首图标或头像槽位。',
   },
   {
     name: 'control',
     type: 'React.ReactNode',
-    description: '行尾操作控件槽位（常放 Switch、Select、Button 或 Badge）。',
+    description: '行尾操作控件（如 Switch、Select 或 Button）。',
   },
   {
     name: 'onClick',
     type: 'React.MouseEventHandler<HTMLDivElement>',
-    description: '传入后整行自动获得悬停高亮与键盘可点击焦点支持。',
+    description: '传入后整行支持悬停高亮与键盘点击触发。',
   },
 ]
 
 export function GroupDocPage() {
-  const [autoLock, setAutoLock] = useState(true)
-  const [channel, setChannel] = useState('stable')
+  const [autoBackup, setAutoBackup] = useState(true)
+  const [lang, setLang] = useState('zh-CN')
 
   return (
     <DocPage
       title="Group & Row 设置分组"
-      subtitle="Group · Row"
-      lead="经典桌面偏好设置风格的圆角分组列表。自动管理相邻行之间的 1px 内缩发丝线与首尾圆角裁切，行内边距随全局双密度（--vl-row-pad）平滑伸缩。"
-      importCode="import { Group, Row } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/group.css"
+      lead="桌面偏好设置风格的圆角分组列表，自动处理相邻行的柔和分割线与首尾圆角。"
     >
       <DocSection
-        title="组合设置面板实测"
-        description="支持混合放置前置图标、双行描述、下拉框、开关以及整行点击动作。"
+        title="基础用法"
+        description="每行可灵活组合前置图标、双行说明与右侧选择器、开关或操作按钮。"
       >
         <Demo
           layout="block"
           code={`<Group>
   <Row
     leading={<PaletteIcon size={16} />}
-    label="更新订阅通道"
-    description="决定自动拉取正式版还是每日预构建包"
-    control={<Select size="sm" value={channel} onValueChange={setChannel} options={...} />}
+    label="界面语言"
+    control={<Select size="sm" value={lang} onValueChange={setLang} options={...} />}
   />
   <Row
-    label="闲置 15 分钟自动锁定私钥会话"
-    control={<Switch checked={autoLock} onCheckedChange={setAutoLock} aria-label="自动锁定签名会话" />}
-    onClick={() => setAutoLock((v) => !v)}
+    label="每日自动备份"
+    control={<Switch checked={autoBackup} onCheckedChange={setAutoBackup} />}
+    onClick={() => setAutoBackup((v) => !v)}
   />
 </Group>`}
         >
-          <div style={{ maxWidth: 'min(100%, 560px)' }}>
+          <div style={{ maxWidth: 520, margin: '0 auto' }}>
             <Group>
               <Row
                 leading={<PaletteIcon size={16} />}
-                label="构建工具链订阅通道"
-                description="切换后将在下一次守护进程重启时拉取对应二进制包"
+                label="界面显示语言"
+                description="更改后立即刷新菜单与日期格式"
                 control={
-                  <div style={{ width: 150 }}>
+                  <div style={{ width: 140 }}>
                     <Select
                       size="sm"
-                      value={channel}
-                      onValueChange={setChannel}
+                      value={lang}
+                      onValueChange={setLang}
                       options={[
-                        { value: 'stable', label: 'Stable 稳定通道' },
-                        { value: 'rc', label: 'RC 候选通道' },
+                        { value: 'zh-CN', label: '简体中文' },
+                        { value: 'en-US', label: 'English' },
                       ]}
                     />
                   </div>
                 }
               />
               <Row
-                label="闲置 15 分钟自动锁定签名会话"
-                description="锁定后重新执行本地 S3 推送需再次验证硬件密钥"
+                label="每日自动云端备份"
+                description="每天凌晨自动保留一份历史快照"
                 control={
                   <Switch
-                    checked={autoLock}
-                    onCheckedChange={setAutoLock}
-                    aria-label="自动锁定签名会话"
+                    checked={autoBackup}
+                    onCheckedChange={setAutoBackup}
+                    aria-label="每日自动云端备份"
                   />
                 }
-                onClick={() => setAutoLock((v) => !v)}
+                onClick={() => setAutoBackup((v) => !v)}
               />
               <Row
-                label="清理本地构建增量缓存"
-                description="当前已占用 384 MB 磁盘空间"
+                label="清理离线图片缓存"
+                description="当前已占用 128 MB 本地空间"
                 control={
                   <Button
                     size="xs"
-                    variant="outline"
-                    onClick={() => toast.success('已释放 384 MB 增量缓存')}
+                    variant="secondary"
+                    onClick={() => toast.success('已释放 128 MB 缓存')}
                   >
                     立即清理
                   </Button>
@@ -283,7 +249,7 @@ export function GroupDocPage() {
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="RowProps（Group 继承 React.HTMLAttributes<HTMLDivElement> 并支持 ref）"
           extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
@@ -291,7 +257,7 @@ export function GroupDocPage() {
         />
         <A11yNotes
           items={[
-            <>当向 <code>Row</code> 传入 <code>onClick</code> 时自动赋予 <code>role=&quot;button&quot; tabIndex=0</code>，同时在点击与键盘 <code>Enter</code> / <code>Space</code> 下自动识别并隔离 <code>control</code> 槽位内的嵌套交互控件（按钮、开关、选择器），避免双重触发。</>,
+            <>传入 <code>onClick</code> 时自动赋予 <code>role=&quot;button&quot; tabIndex=0</code>，并自动隔离右侧 <code>control</code> 内子控件的点击冒泡，避免重复触发。</>,
           ]}
         />
       </DocSection>
@@ -304,96 +270,71 @@ const DESC_LIST_PROPS: PropRow[] = [
     name: 'items',
     type: 'readonly DescriptionItem[]',
     required: true,
-    description: '键值元数据项数组，每项为 { label: ReactNode, value: ReactNode }。',
+    description: '键值对数组，每项为 { label: ReactNode, value: ReactNode }。',
   },
   {
     name: 'columns',
     type: '1 | 2 | 3',
     default: '2',
-    description: '桌面端网格列数（窄屏视口下自动响应式折行降级为单列）。',
+    description: '桌面端网格列数（窄屏自动折为单列）。',
   },
   {
     name: 'variant',
     type: "'bordered' | 'plain'",
     default: "'bordered'",
-    description: '视觉样式：带 1px 单元格网格线的工程账票式（bordered）或无边框极简阅读式（plain）。',
+    description: '外观样式：带柔和边框网格（bordered）或无框阅读样式（plain）。',
   },
   {
     name: 'className',
     type: 'string',
-    description: '外层 <dl> 元素附加类名。',
+    description: '外层 <dl> 附加类名。',
   },
 ]
 
-export function DescriptionListDocPage() {
-  const [columns, setColumns] = useState<1 | 2 | 3>(2)
-  const [variant, setVariant] = useState<'bordered' | 'plain'>('bordered')
+const SAMPLE_META = [
+  { label: '团队名称', value: 'Vellen Studio' },
+  { label: '当前套餐', value: <Badge size="sm" variant="accent">团队版</Badge> },
+  { label: '成员人数', value: '18 / 50 人' },
+  { label: '已用空间', value: <span className="vl-mono">14.2 GB</span> },
+  { label: '创建时间', value: '2026-03-15' },
+  { label: '账单状态', value: <Badge size="sm" variant="verified">正常</Badge> },
+]
 
+export function DescriptionListDocPage() {
   return (
     <DocPage
       title="DescriptionList 描述列表"
-      subtitle="DescriptionList"
-      lead="基于原生语义化 <dl> / <dt> / <dd> 构建的键值元数据账票。非常适合展示构建签名摘要、订单审计凭证、服务器节点配置等结构化只读详情。"
-      importCode="import { DescriptionList } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/description-list.css"
+      lead="基于语义化 <dl> 标签的键值详情网格，适合展示账号资料、订单信息与项目属性。"
     >
       <DocSection
-        title="列数与描边网格切换"
-        description="bordered 变体拥有类似精密技术说明书的格线质感；plain 变体适合嵌入已带边框的 Card 或 Drawer 内。"
+        title="有框网格"
+        description="默认的 bordered 样式自带清晰柔和的单元格分栏，支持 1、2、3 列排布。"
       >
         <Demo
           layout="block"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="网格样式"
-                value={variant}
-                onChange={setVariant}
-                options={[
-                  { value: 'bordered', label: '网格线 bordered' },
-                  { value: 'plain', label: '无框线 plain' },
-                ]}
-              />
-              <Segmented
-                size="sm"
-                aria-label="列数"
-                value={String(columns) as '1' | '2' | '3'}
-                onChange={(v) => setColumns(Number(v) as 1 | 2 | 3)}
-                options={[
-                  { value: '1', label: '1 列' },
-                  { value: '2', label: '2 列' },
-                  { value: '3', label: '3 列' },
-                ]}
-              />
-            </div>
-          }
-          code={`<DescriptionList
-  columns={${columns}}
-  variant="${variant}"
-  items={[
-    { label: '制品版本', value: <Badge variant="code">v0.1.0</Badge> },
-    { label: '提交哈希', value: <code className="vl-mono">faf9138</code> },
-    ...
-  ]}
-/>`}
+          code={`<DescriptionList columns={3} variant="bordered" items={items} />`}
         >
-          <DescriptionList
-            columns={columns}
-            variant={variant}
-            items={[
-              { label: '包名与版本', value: <code className="vl-mono">vellen-ui@0.1.0</code> },
-              { label: 'Git 提交指纹', value: <code className="vl-mono">faf9138 (clean)</code> },
-              { label: '运行时依赖数', value: <Badge size="sm" variant="verified">0 Dependencies</Badge> },
-              { label: 'CSS 层叠隔离', value: <code className="vl-mono">@layer components</code> },
-              { label: '目标引擎', value: 'React >= 18 · ES2022 + CJS' },
-              { label: '单测覆盖门禁', value: '20 套套件 · 全量断言通过' },
-            ]}
-          />
+          <DescriptionList columns={3} variant="bordered" items={SAMPLE_META} />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection
+        title="无框样式"
+        description="variant=&quot;plain&quot; 去掉外侧框线，适合嵌入已有背景的卡片或抽屉内部。"
+      >
+        <Demo
+          layout="block"
+          code={`<DescriptionList columns={2} variant="plain" items={items} />`}
+        >
+          <Card>
+            <CardContent>
+              <DescriptionList columns={2} variant="plain" items={SAMPLE_META.slice(0, 4)} />
+            </CardContent>
+          </Card>
+        </Demo>
+      </DocSection>
+
+      <DocSection title="API">
         <PropsTable
           title="DescriptionListProps（DescriptionItem 为 { label, value }）"
           extendsNote="继承 React.HTMLAttributes<HTMLDListElement>，支持 ref 转发至 <dl>"
@@ -401,7 +342,7 @@ export function DescriptionListDocPage() {
         />
         <A11yNotes
           items={[
-            <>严格采用原生 <code>&lt;dl&gt;</code>、<code>&lt;dt&gt;</code> 与 <code>&lt;dd&gt;</code> 描述列表标签对，屏幕阅读器能精准关联每一组字段名与字段值。</>,
+            <>采用原生 <code>&lt;dl&gt;</code>、<code>&lt;dt&gt;</code> 与 <code>&lt;dd&gt;</code> 描述列表结构，读屏软件可准确朗读每一组名称与数值的对应关系。</>,
           ]}
         />
       </DocSection>

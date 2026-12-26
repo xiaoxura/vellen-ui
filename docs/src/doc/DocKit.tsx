@@ -27,10 +27,7 @@ export function DocPage({
   children,
 }: {
   title: string
-  subtitle?: string
   lead?: React.ReactNode
-  importCode?: string
-  styleEntry?: string
   children: React.ReactNode
 }) {
   const { currentPath, pages } = useContext(DocNavContext)
@@ -112,10 +109,6 @@ export function Demo({
 }: {
   code?: string
   layout?: 'row' | 'col' | 'block'
-  /** @deprecated Removed in minimalist single-stage Demo; accepted during page migration */
-  controls?: React.ReactNode
-  /** @deprecated Removed in minimalist single-stage Demo; accepted during page migration */
-  defaultBg?: 'surface' | 'bg'
   defaultOpen?: boolean
   highlightLines?: readonly number[]
   children: React.ReactNode

@@ -6,7 +6,6 @@ import {
   CardContent,
   Divider,
   Pagination,
-  Switch,
 } from 'vellen-ui'
 import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '../../doc/DocKit'
 
@@ -15,92 +14,75 @@ const PAGINATION_PROPS: PropRow[] = [
     name: 'page',
     type: 'number',
     required: true,
-    description: '当前页码（1-indexed）。',
+    description: '当前页码（从 1 开始）。',
   },
   {
     name: 'pageSize',
     type: 'number',
     required: true,
-    description: '每页展示条数。',
+    description: '每页条数。',
   },
   {
     name: 'total',
     type: 'number',
     required: true,
-    description: '数据总记录条数。',
+    description: '总记录条数。',
   },
   {
     name: 'onPageChange',
     type: '(nextPage: number) => void',
     required: true,
-    description: '点击页码、上一页/下一页或首尾跳转按钮时的回调。',
+    description: '点击页码或翻页按钮时的回调。',
   },
   {
     name: 'onPageSizeChange',
     type: '(nextSize: number) => void',
-    description: '传入后在右侧渲染每页条数 Select 切换器。',
+    description: '传入后在右侧显示每页条数选择器。',
   },
   {
     name: 'pageSizeOptions',
     type: 'number[]',
     default: '[10, 20, 50, 100]',
-    description: '每页条数下拉候选数组（配合 onPageSizeChange 生效）。',
+    description: '每页条数候选项（搭配 onPageSizeChange 生效）。',
   },
   {
     name: 'compact',
     type: 'boolean',
     default: 'false',
-    description: '紧凑模式：隐藏中间展开页码窗，仅保留起止记录范围与翻页箭头，适合窄屏或侧栏底部。',
+    description: '紧凑模式，仅保留记录范围与翻页箭头，适合窄屏或侧边栏底部。',
   },
   {
     name: 'className',
     type: 'string',
-    description: '外层 <nav> 容器自定义类名。',
+    description: '外层 <nav> 附加类名。',
   },
   {
     name: 'aria-label',
     type: 'string',
     default: "'分页导航'",
-    description: '分页 <nav> 地标容器的无障碍名称。',
+    description: '分页容器的无障碍名称。',
   },
 ]
 
 export function PaginationDocPage() {
   const [page, setPage] = useState(4)
   const [pageSize, setPageSize] = useState(20)
-  const [compact, setCompact] = useState(false)
-  const total = 348
+  const [compactPage, setCompactPage] = useState(2)
 
   return (
     <DocPage
       title="Pagination 分页"
-      subtitle="Pagination"
-      lead="长数据集的等宽页码切片导航器。内置智能省略号窗口折叠、首尾页直达、每页容量调整（Select 联动）与窄容器 compact 精简模式，翻页时页码宽度稳定不晃动。"
-      importCode="import { Pagination } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/pagination.css"
+      lead="长列表页码导航器，支持省略号自动折叠、每页条数切换与紧凑模式，翻页时等宽数字平稳不晃动。"
     >
       <DocSection
-        title="完整页码窗、容量切换与紧凑模式"
-        description="页数较多时自动折叠首尾外侧页码为省略号，调整每页条数时可在回调中将页码重置回第 1 页。"
+        title="基础用法"
+        description="页数较多时自动折叠两侧页码为省略号，传入 onPageSizeChange 可在右侧切换每页容量。"
       >
         <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <span className="u-label">
-                当前区间：第 {(page - 1) * pageSize + 1}–{Math.min(total, page * pageSize)} 条 / 共 {total} 条
-              </span>
-              <div className="u-row" style={{ gap: 8 }}>
-                <span className="u-label">紧凑模式 (compact)</span>
-                <Switch size="sm" checked={compact} onCheckedChange={setCompact} />
-              </div>
-            </div>
-          }
           code={`<Pagination
   page={page}
   pageSize={pageSize}
   total={348}
-  compact={${compact}}
   onPageChange={setPage}
   onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
 />`}
@@ -108,8 +90,7 @@ export function PaginationDocPage() {
           <Pagination
             page={page}
             pageSize={pageSize}
-            total={total}
-            compact={compact}
+            total={348}
             onPageChange={setPage}
             onPageSizeChange={(size) => {
               setPageSize(size)
@@ -120,16 +101,27 @@ export function PaginationDocPage() {
       </DocSection>
 
       <DocSection
-        title="零记录与单页边界态"
-        description="当 total=0 或仅 1 页时，首尾与翻页箭头自动安全置灰禁用。"
+        title="紧凑与边界"
+        description="并排展示 compact 精简模式，以及数据为空（total=0）时的自动置灰保护。"
       >
-        <Demo layout="col">
-          <Pagination page={1} pageSize={20} total={0} onPageChange={() => {}} />
-          <Pagination page={1} pageSize={20} total={8} compact onPageChange={() => {}} />
+        <Demo
+          layout="col"
+          code={`<Pagination compact page={compactPage} pageSize={10} total={86} onPageChange={setCompactPage} />
+<Pagination page={1} pageSize={20} total={0} onPageChange={() => {}} />`}
+        >
+          <Pagination
+            compact
+            page={compactPage}
+            pageSize={10}
+            total={86}
+            onPageChange={setCompactPage}
+            aria-label="紧凑分页"
+          />
+          <Pagination page={1} pageSize={20} total={0} onPageChange={() => {}} aria-label="空数据分页" />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="PaginationProps"
           extendsNote="继承 React.HTMLAttributes<HTMLElement>，支持 ref 转发至 <nav>"
@@ -137,7 +129,7 @@ export function PaginationDocPage() {
         />
         <A11yNotes
           items={[
-            <>外层使用 <code>&lt;nav aria-label=&quot;分页导航&quot;&gt;</code>，当前激活页按钮显式携带 <code>aria-current=&quot;page&quot;</code>，首尾与上下页图标按钮均配备完整中文 <code>aria-label</code>。</>,
+            <>使用 <code>&lt;nav aria-label=&quot;分页导航&quot;&gt;</code> 包裹，当前页按钮带有 <code>aria-current=&quot;page&quot;</code>，首尾与上下页按钮均带有中文 <code>aria-label</code>。</>,
           ]}
         />
       </DocSection>
@@ -150,12 +142,12 @@ const DIVIDER_PROPS: PropRow[] = [
     name: 'orientation',
     type: "'horizontal' | 'vertical'",
     default: "'horizontal'",
-    description: '分割线走向：水平贯通区块（horizontal）或行内操作栏垂直短线（vertical）。',
+    description: '方向：水平贯通线（horizontal）或行内垂直短线（vertical）。',
   },
   {
     name: 'label',
     type: 'React.ReactNode',
-    description: '水平分割线中央镶嵌的分组标题或徽标（传入时双侧发丝线自动对称避让）。',
+    description: '水平分割线中央嵌入的短文字或徽标。',
   },
 ]
 
@@ -163,64 +155,58 @@ export function DividerDocPage() {
   return (
     <DocPage
       title="Divider 分割线"
-      subtitle="Divider"
-      lead="基于 --vl-border（13% / 15% 墨色混合）绘制的 1px 纸面发丝分割线。支持水平区块切分、居中嵌字章节线与行内工具条垂直分隔。"
-      importCode="import { Divider } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/divider.css"
+      lead="极淡的 1px 柔和分割线，用于区分内容段落、嵌入分组小标题或分隔行内信息。"
     >
       <DocSection
-        title="无字发丝线、嵌字标题线与行内竖线"
-        description="试试点击下方底色开关切换『托盘 surface / 画布 bg』，检验 1px 发丝线在两级纸面上的克制对比。"
+        title="水平与嵌字"
+        description="默认绘制通栏发丝横线，传入 label 可在中央嵌入说明短句。"
       >
         <Demo
           layout="block"
           code={`<Divider />
-<Divider label="以下为可选高级网关策略" />
-<div className="u-row">
-  <span>ESM 14.2 KB</span>
-  <Divider orientation="vertical" style={{ height: 14 }} />
-  <span>CSS 15.8 KB</span>
-  <Divider orientation="vertical" style={{ height: 14 }} />
-  <Badge size="sm" variant="verified">0 Deps</Badge>
-</div>`}
+<Divider label="或使用以下方式导出" />`}
         >
-          <Card style={{ maxWidth: 'min(100%, 540px)' }}>
+          <Card style={{ maxWidth: 480, margin: '0 auto' }}>
             <CardContent className="u-stack">
-              <div className="u-between">
-                <strong>构建产物签名报告</strong>
-                <div className="u-row" style={{ gap: 10 }}>
-                  <span className="vl-mono u-muted">ESM 14.2 KB</span>
-                  <Divider orientation="vertical" style={{ height: 14 }} />
-                  <span className="vl-mono u-muted">CSS 15.8 KB</span>
-                  <Divider orientation="vertical" style={{ height: 14 }} />
-                  <Badge size="sm" variant="verified">
-                    0 Deps
-                  </Badge>
-                </div>
-              </div>
-
-              <Divider />
-
+              <div style={{ fontWeight: 600 }}>周度设计小结</div>
               <p className="u-muted" style={{ margin: 0 }}>
-                全部 43 份单组件样式分包均已通过零 !important 静态扫描校验。
+                已完成首页四列卡片墙与全部基础表单组件的无边框视觉调整。
               </p>
-
-              <Divider label="可选分发目标" />
-
-              <div className="u-row">
-                <Button size="xs" variant="secondary">
-                  同步本地 S3 桶
-                </Button>
-                <Button size="xs" variant="outline">
-                  归档离线 Tarball
-                </Button>
+              <Divider />
+              <Divider label="导出格式" />
+              <div className="u-row" style={{ justifyContent: 'center' }}>
+                <Button size="xs" variant="secondary">导出 PDF</Button>
+                <Button size="xs" variant="secondary">复制 Markdown</Button>
               </div>
             </CardContent>
           </Card>
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection
+        title="行内竖线"
+        description="orientation=&quot;vertical&quot; 用于在同一行文字或徽标之间做轻量区隔。"
+      >
+        <Demo
+          code={`<div className="u-row">
+  <span>更新于 10 分钟前</span>
+  <Divider orientation="vertical" style={{ height: 14 }} />
+  <span>字数 1,280</span>
+  <Divider orientation="vertical" style={{ height: 14 }} />
+  <Badge size="sm" variant="verified">已发布</Badge>
+</div>`}
+        >
+          <div className="u-row" style={{ gap: 12 }}>
+            <span className="u-muted">更新于 10 分钟前</span>
+            <Divider orientation="vertical" style={{ height: 14 }} />
+            <span className="u-muted">字数 1,280</span>
+            <Divider orientation="vertical" style={{ height: 14 }} />
+            <Badge size="sm" variant="verified">已发布</Badge>
+          </div>
+        </Demo>
+      </DocSection>
+
+      <DocSection title="API">
         <PropsTable
           title="DividerProps"
           extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
@@ -228,7 +214,7 @@ export function DividerDocPage() {
         />
         <A11yNotes
           items={[
-            <>根节点声明语义化 <code>role=&quot;separator&quot;</code> 并同步 <code>aria-orientation=&quot;horizontal | vertical&quot;</code>。</>,
+            <>声明 <code>role=&quot;separator&quot;</code> 并同步 <code>aria-orientation=&quot;horizontal | vertical&quot;</code>。</>,
           ]}
         />
       </DocSection>

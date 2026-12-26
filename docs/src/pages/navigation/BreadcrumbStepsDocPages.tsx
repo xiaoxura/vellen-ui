@@ -5,8 +5,6 @@ import {
   Card,
   CardContent,
   CardFooter,
-  CardHeader,
-  Segmented,
   Steps,
   toast,
 } from 'vellen-ui'
@@ -17,90 +15,91 @@ const BREADCRUMB_PROPS: PropRow[] = [
     name: 'items',
     type: 'readonly BreadcrumbItem[]',
     required: true,
-    description: '层级路径节点数组；末尾项自动识别为当前页并标记 aria-current="page"。',
+    description: '层级路径数组，末尾项自动标记 aria-current="page"。',
   },
   {
     name: 'separator',
     type: 'React.ReactNode',
     default: '<ChevronRightIcon size={13} />',
-    description: '自定义层级分隔符（默认使用内置右尖括号图标，可覆盖为 "/"、"›" 等任意节点）。',
+    description: '自定义分隔符（如 "/"、"›"），默认使用右尖括号图标。',
   },
   {
     name: 'className',
     type: 'string',
-    description: '附加到外层 <nav> 的自定义类名。',
+    description: '外层 <nav> 附加类名。',
   },
   {
     name: 'aria-label',
     type: 'string',
     default: "'面包屑导航'",
-    description: '面包屑 <nav> 元素的无障碍地标名称。',
+    description: '导航容器的无障碍名称。',
   },
 ]
 
 const BREADCRUMB_ITEM_PROPS: PropRow[] = [
-  { name: 'label', type: 'React.ReactNode', required: true, description: '节点显示文案。' },
-  { name: 'href', type: 'string', description: '传入后渲染为语义化 <a> 链接（非末项时生效）。' },
-  { name: 'onClick', type: '() => void', description: '未传 href 但传入 onClick 时渲染为可点击 <button type="button">。' },
+  { name: 'label', type: 'React.ReactNode', required: true, description: '节点显示文字。' },
+  { name: 'href', type: 'string', description: '传入后渲染为 <a> 链接（非末项生效）。' },
+  { name: 'onClick', type: '() => void', description: '未传 href 但传入 onClick 时渲染为可点击按钮。' },
 ]
 
 export function BreadcrumbDocPage() {
-  const [folder, setFolder] = useState<'root' | 'src' | 'components' | 'table'>('table')
+  const [folder, setFolder] = useState<'home' | 'docs' | 'design' | 'spec'>('spec')
 
   const pathItems = [
-    { id: 'root' as const, label: 'vellen-ui', onClick: () => setFolder('root') },
-    ...(folder !== 'root'
-      ? [{ id: 'src' as const, label: 'src', onClick: () => setFolder('src') }]
+    { id: 'home' as const, label: '工作空间', onClick: () => setFolder('home') },
+    ...(folder !== 'home'
+      ? [{ id: 'docs' as const, label: '产品文档', onClick: () => setFolder('docs') }]
       : []),
-    ...(folder === 'components' || folder === 'table'
-      ? [{ id: 'components' as const, label: 'components', onClick: () => setFolder('components') }]
+    ...(folder === 'design' || folder === 'spec'
+      ? [{ id: 'design' as const, label: '视觉规范', onClick: () => setFolder('design') }]
       : []),
-    ...(folder === 'table' ? [{ id: 'table' as const, label: 'Table.tsx' }] : []),
+    ...(folder === 'spec' ? [{ id: 'spec' as const, label: '色彩与圆角' }] : []),
   ]
 
   return (
     <DocPage
       title="Breadcrumb 面包屑"
-      subtitle="Breadcrumb"
-      lead="清晰交代当前页面在深层信息架构中所处位置的轻量路径条。同时支持 href 链接模式与 SPA 状态驱动的 onClick 按钮模式。"
-      importCode="import { Breadcrumb } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/breadcrumb.css"
+      lead="展示当前页面所在的目录层级，同时支持链接跳转、状态点击回调与自定义分隔符。"
     >
       <DocSection
-        title="交互式目录回溯与自定义分隔符"
-        description="点击上方祖先目录节点回退层级，末尾当前项自动以主墨色静态呈现且不可重复点击。"
+        title="基础与自定义分隔符"
+        description="点击上级目录可逐层返回，末尾当前页自动以主文字色静态显示。"
       >
         <Demo
           layout="col"
           code={`<Breadcrumb
   items={[
-    { label: 'vellen-ui', onClick: () => setFolder('root') },
-    { label: 'src', onClick: () => setFolder('src') },
-    { label: 'Table.tsx' },
+    { label: '工作空间', onClick: () => setFolder('home') },
+    { label: '产品文档', onClick: () => setFolder('docs') },
+    { label: '色彩与圆角' },
   ]}
+/>
+<Breadcrumb
+  separator="/"
+  items={[{ label: '设置', href: '#/docs/breadcrumb' }, { label: '团队成员' }]}
 />`}
         >
-          <div className="u-between">
+          <div className="u-row">
             <Breadcrumb items={pathItems} />
-            {folder !== 'table' && (
-              <Button size="xs" variant="outline" onClick={() => setFolder('table')}>
-                恢复完整深层路径
+            {folder !== 'spec' && (
+              <Button size="xs" variant="secondary" onClick={() => setFolder('spec')}>
+                恢复完整路径
               </Button>
             )}
           </div>
 
           <Breadcrumb
-            separator="›"
+            separator="/"
             items={[
-              { label: '组织控制台', href: '#/docs/breadcrumb' },
-              { label: '制品签名仓', href: '#/docs/breadcrumb' },
-              { label: 'sha256:faf9138' },
+              { label: '账号设置', href: '#/docs/breadcrumb' },
+              { label: '团队与权限', href: '#/docs/breadcrumb' },
+              { label: '成员管理' },
             ]}
           />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="BreadcrumbProps"
           extendsNote="继承 React.HTMLAttributes<HTMLElement>，支持 ref 转发至 <nav>"
@@ -109,7 +108,7 @@ export function BreadcrumbDocPage() {
         <PropsTable title="BreadcrumbItem" rows={BREADCRUMB_ITEM_PROPS} />
         <A11yNotes
           items={[
-            <>使用标准 <code>&lt;nav aria-label=&quot;面包屑导航&quot;&gt;&lt;ol&gt;...&lt;/ol&gt;&lt;/nav&gt;</code> 有序列表结构，分隔符标记 <code>aria-hidden=&quot;true&quot;</code>，末尾节点自动挂载 <code>aria-current=&quot;page&quot;</code>。</>,
+            <>采用 <code>&lt;nav aria-label=&quot;面包屑导航&quot;&gt;&lt;ol&gt;...&lt;/ol&gt;&lt;/nav&gt;</code> 结构，分隔符标记 <code>aria-hidden=&quot;true&quot;</code>，末尾项自动挂载 <code>aria-current=&quot;page&quot;</code>。</>,
           ]}
         />
       </DocSection>
@@ -122,111 +121,87 @@ const STEPS_PROPS: PropRow[] = [
     name: 'items',
     type: 'readonly StepItem[]',
     required: true,
-    description: '步骤列表配置。',
+    description: '步骤配置数组。',
   },
   {
     name: 'current',
     type: 'number',
     default: '0',
-    description: '当前所处步骤索引（0-indexed）；小于 current 的步骤默认标记为 done，大于的标记为 wait。',
+    description: '当前步骤索引（从 0 开始）；之前的步骤自动显示完成对勾。',
   },
   {
     name: 'direction',
     type: "'horizontal' | 'vertical'",
     default: "'horizontal'",
-    description: '布局方向：顶部水平向导条（horizontal）或侧栏/抽屉内纵向流水线（vertical）。',
+    description: '排列方向：横向（horizontal）或纵向（vertical）。',
   },
   {
     name: 'onChange',
     type: '(index: number) => void',
-    description: '传入后步骤节点升级为可聚焦交互按钮，支持点击或键盘回跳/切换步骤。',
+    description: '传入后步骤节点变为可点击按钮，支持点击或键盘切换步骤。',
   },
   {
     name: 'className',
     type: 'string',
-    description: '外层 <ol> 容器自定义类名。',
+    description: '外层 <ol> 附加类名。',
   },
 ]
 
 const STEP_ITEM_PROPS: PropRow[] = [
-  { name: 'title', type: 'React.ReactNode', required: true, description: '步骤主标题。' },
-  { name: 'description', type: 'React.ReactNode', description: '步骤副说明或耗时记录。' },
+  { name: 'title', type: 'React.ReactNode', required: true, description: '步骤标题。' },
+  { name: 'description', type: 'React.ReactNode', description: '步骤补充说明。' },
   {
     name: 'status',
     type: "'wait' | 'current' | 'done' | 'error'",
-    description: '显式覆盖由 current 自动推导的状态（例如标记某一步校验失败为 error）。',
+    description: '手动指定该步状态（如标记某步异常为 error）。',
   },
   {
     name: 'disabled',
     type: 'boolean',
     default: 'false',
-    description: '在开启可点击 onChange 时单独禁止跳入某一步（如尚未解锁的后续步骤）。',
+    description: '开启点击切换时单独禁止跳入某一步。',
   },
 ]
 
 export function StepsDocPage() {
   const [step, setStep] = useState(1)
-  const [direction, setDirection] = useState<'horizontal' | 'vertical'>('horizontal')
 
   return (
     <DocPage
       title="Steps 步骤条"
-      subtitle="Steps"
-      lead="引导多阶段向导或检视构建流水线进度的步骤指示器。升级后支持传入 onChange 开启点击/键盘直接回跳，并支持单项 error 异常阻断态与垂直流水线排版。"
-      importCode="import { Steps } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/steps.css"
+      lead="引导分步表单流程或展示任务进度的步骤指示器，支持横向与纵向排列、点击回跳及异常状态标注。"
     >
       <DocSection
-        title="可点击切换向导（onChange）与双方向排版"
-        description="直接点击上方任意未禁用的步骤节点即可跳转，已完成步骤自动切换为对勾徽章。"
+        title="横向与点击切换"
+        description="传入 onChange 后可直接点击步骤标题跳转，未解锁的后续步骤可设置 disabled。"
       >
         <Demo
           layout="block"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <span className="u-label">当前步骤索引：current = {step}</span>
-              <Segmented
-                size="sm"
-                aria-label="步骤条方向"
-                value={direction}
-                onChange={setDirection}
-                options={[
-                  { value: 'horizontal', label: '水平 horizontal' },
-                  { value: 'vertical', label: '纵向 vertical' },
-                ]}
-              />
-            </div>
-          }
           code={`<Steps
   current={step}
-  direction="${direction}"
   onChange={setStep}
   items={[
-    { title: '类型与单测门禁', description: '53 项断言已通过' },
-    { title: '构建 ESM 与 44 份 CSS', description: '正在生成 dist/' },
-    { title: '制品哈希签名', description: 'Ed25519 离线加签' },
-    { title: '推送本地 S3 存储桶', description: '需完成前置签名', disabled: step < 2 },
+    { title: '基本信息', description: '填写空间名称' },
+    { title: '邀请成员', description: '发送协作链接' },
+    { title: '权限确认', description: '设置默认角色' },
+    { title: '完成创建', description: '完成前三步后解锁', disabled: step < 2 },
   ]}
 />`}
         >
           <Card>
-            <CardHeader>
-              <strong>发版流水线分步向导（点击步骤标题可直接回跳）</strong>
-            </CardHeader>
             <CardContent>
               <Steps
                 current={step}
-                direction={direction}
                 onChange={(idx) => {
                   setStep(idx)
-                  toast.info(`已跳转至第 ${idx + 1} 步`)
+                  toast.info(`已切换至第 ${idx + 1} 步`)
                 }}
                 items={[
-                  { title: '类型与单测门禁', description: 'tsc --noEmit & vitest' },
-                  { title: '生成按需 CSS 分包', description: '44 份 @layer 样式产物' },
-                  { title: '制品哈希加签', description: '生成 SHA-256 校验清单' },
+                  { title: '基本信息', description: '填写空间名称' },
+                  { title: '邀请成员', description: '发送协作链接' },
+                  { title: '权限设置', description: '分配默认角色' },
                   {
-                    title: '本地推送 S3 发版包',
+                    title: '完成创建',
                     description: '完成前 3 步后解锁',
                     disabled: step < 2,
                   },
@@ -236,7 +211,7 @@ export function StepsDocPage() {
             <CardFooter className="u-between">
               <Button
                 size="sm"
-                variant="outline"
+                variant="secondary"
                 disabled={step === 0}
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
               >
@@ -248,7 +223,7 @@ export function StepsDocPage() {
                 disabled={step >= 3}
                 onClick={() => setStep((s) => Math.min(3, s + 1))}
               >
-                完成并推进下一步
+                下一步
               </Button>
             </CardFooter>
           </Card>
@@ -256,27 +231,51 @@ export function StepsDocPage() {
       </DocSection>
 
       <DocSection
-        title="异常阻断边界态（status='error'）"
-        description="当流水线某环节失败时，通过单步 status='error' 精准标红故障阶段。"
+        title="纵向布局"
+        description="direction=&quot;vertical&quot; 适合放在侧边栏或详情抽屉中展示阶段记录。"
+      >
+        <Demo
+          code={`<Steps
+  direction="vertical"
+  current={2}
+  items={[
+    { title: '提交申请', description: '10:15 已提交' },
+    { title: '负责人审批', description: '11:40 已通过' },
+    { title: '开通权限', description: '正在处理中' },
+  ]}
+/>`}
+        >
+          <div style={{ width: 320, maxWidth: '100%' }}>
+            <Steps
+              direction="vertical"
+              current={2}
+              items={[
+                { title: '提交申请', description: '今天 10:15 已提交' },
+                { title: '负责人审批', description: '今天 11:40 已通过' },
+                { title: '开通空间权限', description: '正在自动配置' },
+              ]}
+            />
+          </div>
+        </Demo>
+      </DocSection>
+
+      <DocSection
+        title="错误状态"
+        description="某一步校验失败时，可将该步的 status 设为 &quot;error&quot; 醒目标红。"
       >
         <Demo layout="block">
           <Steps
-            current={2}
+            current={1}
             items={[
-              { title: '拉取工作树', description: '耗时 1.2s' },
-              { title: '编译 TypeScript', description: '耗时 2.8s' },
-              {
-                title: '对比度合规扫描',
-                description: '发现 1 处次级文本低于 4.5:1',
-                status: 'error',
-              },
-              { title: '静态站点归档', description: '已挂起' },
+              { title: '上传文件', description: '已完成' },
+              { title: '格式校验', description: '发现 1 处字段缺失', status: 'error' },
+              { title: '导入数据', description: '等待重试' },
             ]}
           />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="StepsProps"
           extendsNote="继承 Omit<React.OlHTMLAttributes<HTMLOListElement>, 'onChange'>，支持 ref 转发至 <ol>"
@@ -285,7 +284,7 @@ export function StepsDocPage() {
         <PropsTable title="StepItem" rows={STEP_ITEM_PROPS} />
         <A11yNotes
           items={[
-            <>根节点采用语义化有序列表 <code>&lt;ol className=&quot;vl-steps&quot;&gt;</code>，当前正在进行的步骤自动标注 <code>aria-current=&quot;step&quot;</code>；传入 <code>onChange</code> 时每个非禁用节点渲染为支持 <code>Tab</code> / <code>Enter</code> / <code>Space</code> 的原生按钮。</>,
+            <>采用有序列表 <code>&lt;ol&gt;</code> 渲染，当前步骤自动标注 <code>aria-current=&quot;step&quot;</code>；开启 <code>onChange</code> 时可用步骤渲染为原生按钮，支持键盘聚焦与激活。</>,
           ]}
         />
       </DocSection>

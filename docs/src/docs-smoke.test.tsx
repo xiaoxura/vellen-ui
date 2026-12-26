@@ -170,6 +170,26 @@ describe('docs site architecture, routing & 50-page suite', () => {
         </VellenProvider>,
       )
       expect(view.container.querySelector('h1.doc-head__title')).not.toBeNull()
+      expect(view.container.querySelector('.demo-controls')).toBeNull()
+      expect(view.container.querySelector('.demo-toolbar')).toBeNull()
+
+      const headings = [...view.container.querySelectorAll('h2.doc-section__h2')].map(
+        (el) => el.textContent ?? '',
+      )
+      for (const h of headings) {
+        expect(h).not.toMatch(/交互概览与视觉层级|过程态原位变形|真实业务组合|API 参考/)
+      }
+
+      if (page.group !== '开始') {
+        expect(
+          view.container.querySelector('.demo-stage'),
+          `Missing Demo stage on ${page.path}`,
+        ).not.toBeNull()
+        expect(
+          view.container.querySelector('.props-table-card'),
+          `Missing PropsTable on ${page.path}`,
+        ).not.toBeNull()
+      }
       view.unmount()
     }
   })

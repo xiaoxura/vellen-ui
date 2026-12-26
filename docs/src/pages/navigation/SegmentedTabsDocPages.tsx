@@ -8,7 +8,6 @@ import {
   CodeBlock,
   DescriptionList,
   Segmented,
-  Switch,
   Tabs,
   toast,
 } from 'vellen-ui'
@@ -29,24 +28,24 @@ const SEGMENTED_PROPS: PropRow[] = [
   {
     name: 'defaultValue',
     type: 'T',
-    description: '非受控初始激活值（默认取首个非禁用项）。',
+    description: '非受控初始激活值（默认选中首个可用项）。',
   },
   {
     name: 'onChange',
     type: '(value: T) => void',
-    description: '切换激活分段时的回调。',
+    description: '切换分段时的回调。',
   },
   {
     name: 'size',
     type: "'sm' | 'md'",
     default: "'md'",
-    description: '控件高度档位。',
+    description: '高度尺寸档位（32 / 40px）。',
   },
   {
     name: 'block',
     type: 'boolean',
     default: 'false',
-    description: '是否等分撑满父容器 100% 宽度。',
+    description: '是否等分撑满父容器整行宽度。',
   },
   {
     name: 'className',
@@ -56,80 +55,97 @@ const SEGMENTED_PROPS: PropRow[] = [
   {
     name: 'aria-label',
     type: 'string',
-    description: '分段组（role="radiogroup"）的无障碍名称。',
+    description: '分段组的无障碍名称。',
   },
 ]
 
 export function SegmentedDocPage() {
-  const [view, setView] = useState<'diff' | 'ast' | 'bundle'>('diff')
-  const [size, setSize] = useState<'sm' | 'md'>('md')
-  const [block, setBlock] = useState(false)
+  const [period, setPeriod] = useState<'day' | 'week' | 'month'>('week')
+  const [layoutMode, setLayoutMode] = useState<'grid' | 'list' | 'board'>('grid')
 
   return (
     <DocPage
       title="Segmented 分段控制"
-      subtitle="Segmented"
-      lead="紧凑同层视图或参数档位切换器。内部搭载与 SlidingTabs 同源的弹簧胶囊滑块，支持等宽撑满（block）与单项禁用。"
-      importCode="import { Segmented } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/segmented.css"
+      lead="用于同层视图或时间周期切换的分段控制器，采用柔和无框浅灰底槽与亮白浮起滑块。"
     >
       <DocSection
-        title="尺寸、通栏模式与禁用项"
-        description="点击分段或聚焦后按左右方向键即可平滑驱动白色纸片指示块。"
+        title="尺寸"
+        description="提供 sm 与 md 两档高度，点击或使用左右方向键即可平滑移动白色滑块。"
       >
         <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="尺寸选择"
-                value={size}
-                onChange={setSize}
-                options={[
-                  { value: 'sm', label: '小号 sm' },
-                  { value: 'md', label: '标准 md' },
-                ]}
-              />
-              <div className="u-row" style={{ gap: 8 }}>
-                <span className="u-label">通栏等宽 (block)</span>
-                <Switch size="sm" checked={block} onCheckedChange={setBlock} />
-              </div>
-            </div>
-          }
           code={`<Segmented
-  size="${size}"
-  block={${block}}
-  value={view}
-  onChange={setView}
-  options={[
-    { value: 'diff', label: '补丁差异' },
-    { value: 'ast', label: 'AST 语法树' },
-    { value: 'bundle', label: '分包体积' },
-    { value: 'flame', label: '火焰图 (采样中)', disabled: true },
-  ]}
+  size="sm"
+  defaultValue="week"
+  options={[{ value: 'day', label: '日' }, { value: 'week', label: '周' }, { value: 'month', label: '月' }]}
+/>
+<Segmented
+  size="md"
+  value={period}
+  onChange={setPeriod}
+  options={[{ value: 'day', label: '按日' }, { value: 'week', label: '按周' }, { value: 'month', label: '按月' }]}
 />`}
         >
-          <div style={{ maxWidth: block ? '100%' : 'min(100%, 520px)' }}>
-            <Segmented
-              aria-label="产物分析视角"
-              size={size}
-              block={block}
-              value={view}
-              onChange={(v) => setView(v as 'diff' | 'ast' | 'bundle')}
-              options={[
-                { value: 'diff', label: '补丁差异' },
-                { value: 'ast', label: 'AST 语法树' },
-                { value: 'bundle', label: '分包体积' },
-                { value: 'flame', label: '火焰图 (未就绪)', disabled: true },
-              ]}
-            />
-          </div>
-          <Badge variant="code">当前视图：{view}</Badge>
+          <Segmented
+            aria-label="小号周期切换"
+            size="sm"
+            value={period}
+            onChange={setPeriod}
+            options={[
+              { value: 'day', label: '按日 (sm)' },
+              { value: 'week', label: '按周' },
+              { value: 'month', label: '按月' },
+            ]}
+          />
+          <Segmented
+            aria-label="标准周期切换"
+            size="md"
+            value={period}
+            onChange={setPeriod}
+            options={[
+              { value: 'day', label: '按日 (md)' },
+              { value: 'week', label: '按周' },
+              { value: 'month', label: '按月' },
+            ]}
+          />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection
+        title="满宽与禁用"
+        description="开启 block 后各分段自动等分撑满容器宽度，单个选项可通过 disabled 置灰。"
+      >
+        <Demo
+          layout="col"
+          code={`<Segmented
+  block
+  value={layoutMode}
+  onChange={setLayoutMode}
+  options={[
+    { value: 'grid', label: '卡片视图' },
+    { value: 'list', label: '列表视图' },
+    { value: 'board', label: '看板视图' },
+    { value: 'gantt', label: '甘特图（即将开放）', disabled: true },
+  ]}
+/>`}
+        >
+          <div style={{ width: '100%', maxWidth: 480 }}>
+            <Segmented
+              aria-label="视图布局"
+              block
+              value={layoutMode}
+              onChange={(v) => setLayoutMode(v as 'grid' | 'list' | 'board')}
+              options={[
+                { value: 'grid', label: '卡片视图' },
+                { value: 'list', label: '列表视图' },
+                { value: 'board', label: '看板视图' },
+                { value: 'gantt', label: '甘特图', disabled: true },
+              ]}
+            />
+          </div>
+        </Demo>
+      </DocSection>
+
+      <DocSection title="API">
         <PropsTable
           title="SegmentedProps<T>（SegmentedOption 为 { value, label, disabled? }）"
           extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至 role='radiogroup' 容器 <div>"
@@ -137,7 +153,7 @@ export function SegmentedDocPage() {
         />
         <A11yNotes
           items={[
-            <>容器声明 <code>role=&quot;radiogroup&quot;</code>，子按钮声明 <code>role=&quot;radio&quot;</code> 与 <code>aria-checked</code>，并采用 Roving TabIndex：支持 <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> 循环切换并自动跳过禁用分段。</>,
+            <>容器声明 <code>role=&quot;radiogroup&quot;</code>，子项声明 <code>role=&quot;radio&quot;</code>，支持 <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> 循环切换并自动跳过禁用项。</>,
           ]}
         />
       </DocSection>
@@ -150,103 +166,95 @@ const TABS_PROPS: PropRow[] = [
     name: 'items',
     type: 'readonly TabItem<T>[]',
     required: true,
-    description: '标签页定义数组（含 value、label、可选面板 content 与 disabled）。',
+    description: '标签页列表（含 value、label、可选面板 content 与 disabled）。',
   },
   {
     name: 'value',
     type: 'T',
-    description: '受控激活标签页 value。',
+    description: '受控当前激活标签 value。',
   },
   {
     name: 'defaultValue',
     type: 'T',
-    description: '非受控初始激活标签页 value。',
+    description: '非受控初始激活标签 value。',
   },
   {
     name: 'onValueChange',
     type: '(value: T) => void',
-    description: '标签页切换回调。',
+    description: '切换标签页时的回调。',
   },
   {
     name: 'extra',
     type: 'React.ReactNode',
-    description: '标签栏右侧附加操作槽位（适合放置刷新按钮、状态徽标或导出链接）。',
+    description: '标签栏右侧附加操作区域（如操作按钮或统计文案）。',
   },
   {
     name: 'className / listClassName / panelClassName',
     type: 'string',
-    description: '分别作用于根容器、顶部 role="tablist" 导航栏与下方 role="tabpanel" 内容区的类名。',
+    description: '分别附加到根容器、顶部标签栏与下方内容面板的类名。',
   },
 ]
 
 const TAB_ITEM_PROPS: PropRow[] = [
-  { name: 'value', type: 'T (string)', required: true, description: '标签页唯一键值。' },
-  { name: 'label', type: 'React.ReactNode', required: true, description: '标签标题（支持内嵌 Badge 计数）。' },
-  { name: 'content', type: 'React.ReactNode', description: '关联面板内容；若全部项均省略 content，则仅渲染纯头部标签导航条。' },
+  { name: 'value', type: 'T (string)', required: true, description: '标签页唯一标识值。' },
+  { name: 'label', type: 'React.ReactNode', required: true, description: '标签标题（支持内嵌计数徽标）。' },
+  { name: 'content', type: 'React.ReactNode', description: '面板内容；若全部项均省略 content，则仅渲染顶部标签导航栏。' },
   { name: 'disabled', type: 'boolean', default: 'false', description: '禁用该标签页。' },
 ]
 
 export function TabsDocPage() {
-  const [activeTab, setActiveTab] = useState('spec')
+  const [activeTab, setActiveTab] = useState('info')
 
   return (
     <DocPage
       title="Tabs 标签页"
-      subtitle="Tabs"
-      lead="承载多维平行信息区块的底线式标签页容器。升级后内置标签栏右侧 extra 附加操作区，严格对齐 WAI-ARIA Tabs 关联 ID 与方向键焦点漫游契约。"
-      importCode="import { Tabs } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/tabs.css"
+      lead="在同一区域内切换平行内容分组的底线式标签页，支持右侧附加操作区与纯标签栏模式。"
     >
       <DocSection
-        title="带右侧操作区（extra）的真实制品详情面板"
-        description="在卡片或详情页头部通过 extra 放置上下文动作按钮，点击或按左右方向键切换子面板。"
+        title="基础与操作区"
+        description="通过 extra 可在标签栏右侧放置按钮或状态徽标。"
       >
         <Demo
           layout="block"
           code={`<Tabs
   value={activeTab}
   onValueChange={setActiveTab}
-  extra={<Button size="xs" variant="outline">下载清单 (.json)</Button>}
+  extra={<Button size="xs" variant="secondary">导出配置</Button>}
   items={[
-    { value: 'spec', label: '产物元数据', content: ... },
-    { value: 'exports', label: '导出入口 (6)', content: ... },
-    { value: 'vuln', label: '依赖漏洞 (0)', disabled: true },
+    { value: 'info', label: '项目信息', content: ... },
+    { value: 'exports', label: '样式入口', content: ... },
+    { value: 'billing', label: '账单记录', disabled: true },
   ]}
 />`}
         >
           <Card>
             <CardHeader>
-              <strong>vellen-ui@0.1.0 构建制品检视</strong>
+              <strong>vellen-ui 项目概览</strong>
             </CardHeader>
             <CardContent>
               <Tabs
                 value={activeTab}
                 onValueChange={setActiveTab}
                 extra={
-                  <div className="u-row" style={{ gap: 6 }}>
-                    <Badge size="sm" variant="verified">
-                      0 Runtime Deps
-                    </Badge>
-                    <Button
-                      size="xs"
-                      variant="outline"
-                      onClick={() => toast.success('已导出 package-manifest.json')}
-                    >
-                      导出清单
-                    </Button>
-                  </div>
+                  <Button
+                    size="xs"
+                    variant="secondary"
+                    onClick={() => toast.success('已导出 package.json')}
+                  >
+                    导出配置
+                  </Button>
                 }
                 items={[
                   {
-                    value: 'spec',
-                    label: '产物规格',
+                    value: 'info',
+                    label: '基本信息',
                     content: (
                       <DescriptionList
                         columns={2}
                         items={[
-                          { label: 'ESM 主包', value: <code className="vl-mono">dist/vellen-ui.js</code> },
+                          { label: '主入口', value: <code className="vl-mono">dist/vellen-ui.js</code> },
                           { label: '类型声明', value: <code className="vl-mono">dist/index.d.ts</code> },
-                          { label: 'CSS 层叠域', value: <code className="vl-mono">@layer components</code> },
+                          { label: '样式分层', value: <code className="vl-mono">@layer components</code> },
                           { label: 'Peer 依赖', value: 'react >= 18, react-dom >= 18' },
                         ]}
                       />
@@ -256,10 +264,8 @@ export function TabsDocPage() {
                     value: 'exports',
                     label: (
                       <span className="u-row" style={{ gap: 6 }}>
-                        <span>exports 映射</span>
-                        <Badge size="sm" variant="code">
-                          6
-                        </Badge>
+                        <span>导出路径</span>
+                        <Badge size="sm" variant="code">6</Badge>
                       </span>
                     ),
                     content: (
@@ -277,8 +283,8 @@ export function TabsDocPage() {
                     ),
                   },
                   {
-                    value: 'vuln',
-                    label: '第三方审计告警 (无第三方依赖)',
+                    value: 'archive',
+                    label: '历史归档（暂无）',
                     disabled: true,
                   },
                 ]}
@@ -288,21 +294,31 @@ export function TabsDocPage() {
         </Demo>
       </DocSection>
 
-      <DocSection title="纯头部导航条模式（省略 content）">
-        <Demo layout="block">
+      <DocSection
+        title="纯标签栏"
+        description="省略所有项的 content 字段时，仅渲染干净的顶部分栏导航条。"
+      >
+        <Demo
+          layout="block"
+          code={`<Tabs
+  defaultValue="all"
+  extra={<span className="u-muted">共 47 个组件</span>}
+  items={[{ value: 'all', label: '全部' }, { value: 'forms', label: '表单' }, { value: 'overlays', label: '浮层' }]}
+/>`}
+        >
           <Tabs
             defaultValue="all"
-            extra={<span className="u-muted">共 47 项组件</span>}
+            extra={<span className="u-muted">共 47 个组件</span>}
             items={[
-              { value: 'all', label: '全部变更' },
-              { value: 'tokens', label: '设计令牌' },
-              { value: 'a11y', label: '无障碍回归' },
+              { value: 'all', label: '全部文档' },
+              { value: 'forms', label: '表单控件' },
+              { value: 'overlays', label: '弹出浮层' },
             ]}
           />
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="TabsProps<T>"
           extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至根容器 <div>"
@@ -311,7 +327,7 @@ export function TabsDocPage() {
         <PropsTable title="TabItem<T>" rows={TAB_ITEM_PROPS} />
         <A11yNotes
           items={[
-            <>每个标签按钮自动生成唯一 ID 并与下方内容区建立双向 <code>aria-controls</code> / <code>aria-labelledby</code> 关联；仅当前激活标签 <code>tabIndex=0</code>，支持 <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> 键盘漫游。</>,
+            <>每个标签按钮与下方内容面板自动建立双向 <code>aria-controls</code> / <code>aria-labelledby</code> 关联，支持 <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> 键盘切换。</>,
           ]}
         />
       </DocSection>

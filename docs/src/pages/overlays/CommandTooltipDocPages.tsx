@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  Badge,
   Button,
   CommandPalette,
   Tooltip,
@@ -12,29 +11,29 @@ import { CopyIcon, PaletteIcon, SearchIcon, UploadCloudIcon } from '../../../../
 import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '../../doc/DocKit'
 
 const COMMAND_PALETTE_PROPS: PropRow[] = [
-  { name: 'open', type: 'boolean', required: true, description: '受控开启状态。' },
+  { name: 'open', type: 'boolean', required: true, description: '受控打开状态。' },
   { name: 'onClose', type: '() => void', required: true, description: '关闭面板回调。' },
-  { name: 'commands', type: 'readonly CommandItem[]', required: true, description: '命令项全集；支持按 label、subtitle、group 与隐藏 keywords 实时多字段检索。' },
-  { name: 'placeholder', type: 'string', default: "'输入命令或搜索页面…'", description: '顶部搜索框占位提示。' },
-  { name: 'emptyText', type: 'string', default: "'没有找到匹配的命令'", description: '无匹配结果时的空态文案。' },
+  { name: 'commands', type: 'readonly CommandItem[]', required: true, description: '命令列表，支持同时匹配标题、副标题、分组与隐藏关键词。' },
+  { name: 'placeholder', type: 'string', default: "'输入命令或搜索页面…'", description: '搜索框占位文字。' },
+  { name: 'emptyText', type: 'string', default: "'没有找到匹配的命令'", description: '无匹配结果时的提示文案。' },
   { name: 'className', type: 'string', description: '面板外框附加类名。' },
-  { name: 'aria-label', type: 'string', default: "'命令面板'", description: '模态背景 role="dialog" 容器的无障碍名称。' },
+  { name: 'aria-label', type: 'string', default: "'命令面板'", description: '对话框容器的无障碍名称。' },
 ]
 
 const COMMAND_ITEM_PROPS: PropRow[] = [
   { name: 'id', type: 'string', required: true, description: '命令唯一标识。' },
-  { name: 'label', type: 'string', required: true, description: '命令主标题。' },
+  { name: 'label', type: 'string', required: true, description: '命令标题。' },
   {
     name: 'onSelect',
     type: '() => void',
     required: true,
-    description: '回车或点击执行该命令的回调（触发时先调用 onClose 关闭面板，再执行 item.onSelect，便于在回调中安全打开新弹窗或切换路由）。',
+    description: '回车或点击执行命令的回调（触发时先调用 onClose 关闭面板，再执行 onSelect）。',
   },
-  { name: 'subtitle', type: 'string', description: '紧跟主标题或次行的辅助副说明。' },
-  { name: 'group', type: 'string', description: '分组标题（如 "外观操作"、"表单组件"）。' },
-  { name: 'keywords', type: 'string', description: '不直接渲染但参与搜索匹配的拼音、英文别名或路由关键词。' },
-  { name: 'shortcut', type: 'string', description: '右侧等宽快捷键角标（如 "⌘D"）。' },
-  { name: 'icon', type: 'React.ReactNode', description: '左侧命令图标。' },
+  { name: 'subtitle', type: 'string', description: '辅助说明文字。' },
+  { name: 'group', type: 'string', description: '分组标题（如「常用操作」「外观」）。' },
+  { name: 'keywords', type: 'string', description: '不直接显示但参与搜索匹配的拼音或英文关键词。' },
+  { name: 'shortcut', type: 'string', description: '右侧快捷键提示（如 "⌘K"）。' },
+  { name: 'icon', type: 'React.ReactNode', description: '左侧图标。' },
   { name: 'disabled', type: 'boolean', default: 'false', description: '禁用该命令。' },
 ]
 
@@ -44,20 +43,20 @@ export function CommandPaletteDocPage() {
 
   const demoCommands: CommandItem[] = [
     {
-      id: 'cmd-s3',
-      group: '构建与发布',
-      label: '推送构建包至本地 S3 正式桶',
-      subtitle: 'scripts/push-s3.sh --env=prod',
-      keywords: 'deploy release upload s3',
-      shortcut: '⌘⇧P',
+      id: 'cmd-upload',
+      group: '常用操作',
+      label: '上传本地附件',
+      subtitle: '支持图片与 PDF 文档',
+      keywords: 'upload file attachment',
+      shortcut: '⌘U',
       icon: <UploadCloudIcon size={15} />,
-      onSelect: () => toast.success('已触发本地 S3 发布脚本'),
+      onSelect: () => toast.success('已打开文件上传向导'),
     },
     {
       id: 'cmd-theme',
-      group: '工作台外观',
-      label: '切换日间 / 夜间纸墨主题',
-      subtitle: 'View Transition 圆形扩散过渡',
+      group: '外观设置',
+      label: '切换浅色 / 深色模式',
+      subtitle: '圆形扩散换肤动画',
       keywords: 'dark light theme mode',
       shortcut: '⌘J',
       icon: <PaletteIcon size={15} />,
@@ -65,15 +64,15 @@ export function CommandPaletteDocPage() {
     },
     {
       id: 'cmd-density',
-      group: '工作台外观',
-      label: density === 'compact' ? '切换为舒展阅读密度 (42px)' : '切换为高密工程密度 (36px)',
+      group: '外观设置',
+      label: density === 'compact' ? '切换为舒展尺寸 (40px)' : '切换为紧凑尺寸 (36px)',
       keywords: 'compact comfortable density',
       onSelect: () => setDensity(density === 'compact' ? 'comfortable' : 'compact'),
     },
     {
       id: 'cmd-locked',
-      group: '构建与发布',
-      label: '强制清空线上 CDN 边缘缓存（需双人审批）',
+      group: '常用操作',
+      label: '清空历史归档（无权限）',
       disabled: true,
       onSelect: () => {},
     },
@@ -82,21 +81,18 @@ export function CommandPaletteDocPage() {
   return (
     <DocPage
       title="CommandPalette 命令面板"
-      subtitle="CommandPalette"
-      lead="全键盘驱动的 Spotlight 风格全局命令与路由调度中枢（本站右上角 ⌘K 搜索即由该组件原样驱动）。打开即聚焦搜索框，自动按 group 聚合结果并滚动跟随高亮项。"
-      importCode="import { CommandPalette, type CommandItem } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/command-palette.css"
+      lead="全键盘驱动的全局搜索与快捷命令面板（本站顶栏搜索按钮与 ⌘K 即由该组件驱动），打开即聚焦输入框并自动按分组聚合结果。"
     >
       <DocSection
-        title="多字段模糊检索与分组调度"
-        description="打开下方独立命令面板，输入『s3』、『dark』或『density』测试隐藏 keywords 别名检索。"
+        title="基础用法"
+        description="点击按钮打开独立演示面板，可输入 dark、upload 或 density 测试英文别名匹配。"
       >
         <Demo
           code={`<CommandPalette
   open={open}
   onClose={() => setOpen(false)}
   commands={commands}
-  placeholder="输入命令、英文别名或环境操作…"
+  placeholder="搜索命令或页面…"
 />`}
         >
           <Button
@@ -104,10 +100,10 @@ export function CommandPaletteDocPage() {
             leading={<SearchIcon size={14} />}
             onClick={() => setOpen(true)}
           >
-            唤起示例命令面板
+            打开示例命令面板
           </Button>
           <span className="u-muted">
-            （提示：按全局快捷键 <code>⌘K</code> / <code>Ctrl+K</code> 会打开整站 50 页导航命令框）
+            按快捷键 <code>⌘K</code> / <code>Ctrl+K</code> 可随时唤起整站搜索
           </span>
         </Demo>
 
@@ -115,11 +111,11 @@ export function CommandPaletteDocPage() {
           open={open}
           onClose={() => setOpen(false)}
           commands={demoCommands}
-          placeholder="输入 s3 / dark / density 检索演示命令…"
+          placeholder="输入 upload / dark / density 试试…"
         />
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="CommandPaletteProps"
           extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至命令面板 <div>"
@@ -128,7 +124,7 @@ export function CommandPaletteDocPage() {
         <PropsTable title="CommandItem" rows={COMMAND_ITEM_PROPS} />
         <A11yNotes
           items={[
-            <>完全接入 <code>overlayStack</code> 焦点陷阱与栈顶 <code>Escape</code> 关闭；搜索框与下方结果列表通过 <code>role=&quot;combobox&quot;</code> + <code>role=&quot;listbox&quot;</code> + <code>aria-activedescendant</code> 联动，<code>ArrowUp</code> / <code>ArrowDown</code> 自动滚动可视区并跳过禁用命令。</>,
+            <>接入 <code>overlayStack</code> 焦点陷阱与 <code>Escape</code> 关闭；输入框与候选列表通过 <code>role=&quot;combobox&quot;</code> 与 <code>aria-activedescendant</code> 联动，方向键自动跳过禁用项。</>,
           ]}
         />
       </DocSection>
@@ -137,32 +133,29 @@ export function CommandPaletteDocPage() {
 }
 
 const TOOLTIP_PROPS: PropRow[] = [
-  { name: 'content', type: 'React.ReactNode', required: true, description: '提示主文案（为空串、null 或 false 时自动旁路不渲染浮层）。' },
-  { name: 'subLabel', type: 'React.ReactNode', description: '主文案下方的次级灰字或快捷键补充行（如 "⌘B · 切换侧边栏"）。' },
-  { name: 'side / placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: '首选弹出方位（placement 为兼容别名；贴近屏幕边界时自动反向翻转）。' },
-  { name: 'sideOffset', type: 'number', default: '10', description: '浮层与触发元素边缘的像素间距。' },
-  { name: 'delay', type: 'number', default: '100', description: '首次悬停唤醒延迟（ms）；一旦唤醒，350ms Warm-group 窗口内划过相邻按钮将 0ms 瞬时切换！' },
-  { name: 'disabled', type: 'boolean', default: 'false', description: '禁用提示浮层。' },
-  { name: 'children', type: 'React.ReactElement', required: true, description: '单个触发子元素（自动合并 ref 并注入 aria-describedby）。' },
-  { name: 'className', type: 'string', description: 'Portal 提示框附加类名。' },
+  { name: 'content', type: 'React.ReactNode', required: true, description: '提示主文字（传空串、null 或 false 时不渲染提示框）。' },
+  { name: 'subLabel', type: 'React.ReactNode', description: '次行快捷键或补充说明（如 "⌘C · 复制链接"）。' },
+  { name: 'side / placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: '首选弹出方向，贴近视口边缘时自动反向翻转。' },
+  { name: 'sideOffset', type: 'number', default: '10', description: '提示框与触发元素边缘的像素间距。' },
+  { name: 'delay', type: 'number', default: '100', description: '首次悬停延迟毫秒数；唤醒后 350ms 内划过相邻按钮将 0ms 瞬时切换。' },
+  { name: 'disabled', type: 'boolean', default: 'false', description: '禁用提示。' },
+  { name: 'children', type: 'React.ReactElement', required: true, description: '单个触发子元素，自动合并 ref 并注入 aria-describedby。' },
+  { name: 'className', type: 'string', description: '提示框附加类名。' },
 ]
 
 export function TooltipDocPage() {
   return (
     <DocPage
       title="Tooltip 浮层提示"
-      subtitle="Tooltip"
-      lead="具备桌面原生软件级『350ms Warm-group 热组瞬切』手感的轻量工具提示。首次悬停微延迟 100ms 防误触；随后指针在相邻图标工具栏间横移时 0ms 无延迟瞬切，且在触屏设备上自动忽略 pointerType='touch' 绝不粘连。"
-      importCode="import { Tooltip } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/tooltip.css"
+      lead="悬停或键盘聚焦时显示的轻量文字提示。相邻按钮间连续划过时支持零延迟瞬时切换，且在触屏设备上不会点击粘连。"
     >
       <DocSection
-        title="工具栏 350ms 热组瞬切与 subLabel 快捷键副行"
-        description="将鼠标移入下方第一枚图标等待提示出现后，迅速左右横移扫过整排工具栏，体验零延迟平滑瞬切。"
+        title="工具栏连贯提示"
+        description="鼠标移入第一枚图标出现提示后，左右扫过整排图标即可体验无延迟连贯切换。"
       >
         <Demo
-          code={`<Tooltip content="复制制品摘要" subLabel="⌘C · SHA-256">
-  <Button size="icon" variant="outline" aria-label="复制制品摘要"><CopyIcon size={14} /></Button>
+          code={`<Tooltip content="复制链接" subLabel="⌘C">
+  <Button size="icon" variant="ghost" aria-label="复制链接"><CopyIcon size={15} /></Button>
 </Tooltip>`}
         >
           <div
@@ -175,28 +168,28 @@ export function TooltipDocPage() {
               backgroundColor: 'var(--vl-card)',
             }}
           >
-            <Tooltip content="全文检索组件与令牌" subLabel="⌘K">
-              <Button size="icon" variant="ghost" aria-label="全文检索">
+            <Tooltip content="搜索内容" subLabel="⌘K">
+              <Button size="icon" variant="ghost" aria-label="搜索内容">
                 <SearchIcon size={15} />
               </Button>
             </Tooltip>
-            <Tooltip content="复制构建指纹" subLabel="⌘C · SHA-256">
+            <Tooltip content="复制分享链接" subLabel="⌘C">
               <Button
                 size="icon"
                 variant="ghost"
-                aria-label="复制构建指纹"
-                onClick={() => toast.success('已复制构建指纹')}
+                aria-label="复制分享链接"
+                onClick={() => toast.success('链接已复制')}
               >
                 <CopyIcon size={15} />
               </Button>
             </Tooltip>
-            <Tooltip content="切换纸墨主题面板" subLabel="16 套内置预设">
-              <Button size="icon" variant="ghost" aria-label="纸墨主题">
+            <Tooltip content="更换主题色" subLabel="16 套配色">
+              <Button size="icon" variant="ghost" aria-label="更换主题色">
                 <PaletteIcon size={15} />
               </Button>
             </Tooltip>
-            <Tooltip content="直推本地 S3 存储桶" subLabel="⌘⇧P · 零流水线等待">
-              <Button size="icon" variant="ghost" aria-label="直推 S3">
+            <Tooltip content="上传文件" subLabel="⌘U">
+              <Button size="icon" variant="ghost" aria-label="上传文件">
                 <UploadCloudIcon size={15} />
               </Button>
             </Tooltip>
@@ -204,25 +197,32 @@ export function TooltipDocPage() {
         </Demo>
       </DocSection>
 
-      <DocSection title="四个首选方位与视口防溢出翻转">
-        <Demo>
-          <Tooltip side="top" content="上方弹出 (top)">
-            <Button size="sm" variant="secondary">Top</Button>
+      <DocSection
+        title="方向"
+        description="支持上、下、左、右四个弹出方位，遇到屏幕边界时自动翻转。"
+      >
+        <Demo
+          code={`<Tooltip side="top" content="上方提示"><Button variant="secondary">上方</Button></Tooltip>
+<Tooltip side="bottom" content="下方提示"><Button variant="secondary">下方</Button></Tooltip>
+<Tooltip side="left" content="左侧提示"><Button variant="secondary">左侧</Button></Tooltip>
+<Tooltip side="right" content="右侧提示"><Button variant="secondary">右侧</Button></Tooltip>`}
+        >
+          <Tooltip side="top" content="上方提示 (top)">
+            <Button size="sm" variant="secondary">上方 top</Button>
           </Tooltip>
-          <Tooltip side="bottom" content="下方弹出 (bottom)">
-            <Button size="sm" variant="secondary">Bottom</Button>
+          <Tooltip side="bottom" content="下方提示 (bottom)">
+            <Button size="sm" variant="secondary">下方 bottom</Button>
           </Tooltip>
-          <Tooltip side="left" content="左侧弹出 (left)">
-            <Button size="sm" variant="secondary">Left</Button>
+          <Tooltip side="left" content="左侧提示 (left)">
+            <Button size="sm" variant="secondary">左侧 left</Button>
           </Tooltip>
-          <Tooltip side="right" content="右侧弹出 (right)">
-            <Button size="sm" variant="secondary">Right</Button>
+          <Tooltip side="right" content="右侧提示 (right)">
+            <Button size="sm" variant="secondary">右侧 right</Button>
           </Tooltip>
-          <Badge variant="outline">键盘 Tab 聚焦同样即时显示</Badge>
         </Demo>
       </DocSection>
 
-      <DocSection title="API 参考">
+      <DocSection title="API">
         <PropsTable
           title="TooltipProps"
           extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'content' | 'children'>，支持 ref 转发至 Portal 提示框 <div>"
@@ -230,8 +230,7 @@ export function TooltipDocPage() {
         />
         <A11yNotes
           items={[
-            <>弹出时自动向触发元素注入 <code>aria-describedby</code> 指向 <code>role=&quot;tooltip&quot;</code> 节点；键盘 <code>:focus-visible</code> 聚焦时跳过延迟立即展示。</>,
-            <>统一接入全局 <code>overlayStack</code>（<code>useOverlayEscape</code>）：在 <code>Dialog</code> 或 <code>Drawer</code> 内悬停唤醒 <code>Tooltip</code> 时，首次按 <code>Escape</code> 严格仅收起栈顶提示框，绝不误关外层模态框。</>,
+            <>显示时自动为触发元素注入 <code>aria-describedby</code> 关联 <code>role=&quot;tooltip&quot;</code>；键盘 <code>Tab</code> 聚焦时立即显示，并接入 <code>overlayStack</code> 支持按 <code>Escape</code> 单独收起。</>,
           ]}
         />
       </DocSection>

@@ -8,7 +8,6 @@ import {
   DescriptionList,
   Group,
   Row,
-  Segmented,
   Table,
   VELLEN_THEMES,
   toast,
@@ -19,56 +18,56 @@ import { Demo, DocPage, DocSection } from '../../doc/DocKit'
 const CORE_6_TOKENS = [
   {
     token: '--vl-accent',
-    role: '品牌主强调色（驱动主按钮、焦点环、激活指示条与柔光派生源）',
-    derived: '--vl-accent-soft (11% / 16%)、--vl-accent-border (30% / 36%)、--vl-accent-hover',
+    role: '品牌强调色，用于强调按钮、焦点环与选中高亮',
+    derived: '--vl-accent-soft、--vl-accent-border、--vl-accent-hover',
   },
   {
     token: '--vl-accent-fg',
-    role: '主强调色背景上的前景色（确保高对比可读性）',
-    derived: '用于主按钮文字、选中复选框对勾与激活胶囊文字',
+    role: '品牌强调色背景上的文字与图标颜色',
+    derived: '用于强调按钮文字、复选框对勾与激活标签文字',
   },
   {
     token: '--vl-bg',
-    role: '页面一级主画布底色（浅色纯白或米纸色，暗色深炭色）',
-    derived: '浅色模式下 --vl-card 默认取 --vl-bg 并叠加微物理纸张阴影',
+    role: '页面主画布底色（浅色微灰或暖纸色，深色深炭色）',
+    derived: '与纯白卡片形成自然明度差，无需满屏灰描边',
   },
   {
     token: '--vl-surface',
-    role: '二级托盘、侧栏、演示底板与次级按钮表面',
-    derived: '--vl-surface-hover、--vl-well、--vl-well-2 及暗色下 --vl-card (72% 混合)',
+    role: '展示舞台与悬浮托盘底色',
+    derived: '派生 --vl-card、--vl-fill / --vl-well 无框凹槽底色',
   },
   {
     token: '--vl-text',
-    role: '一级高对比正文与图标墨色',
-    derived: '--vl-text-muted (72% / 74%)、--vl-text-subtle (62% / 60%)、--vl-border (13% / 15%)',
+    role: '主正文与图标墨色',
+    derived: '--vl-ink 深墨主按钮、--vl-text-muted、--vl-border 极淡发丝线',
   },
   {
     token: '--vl-code-bg',
-    role: '行内代码胶囊、快捷键 Kbd 与 CodeBlock 底色',
-    derived: '与 --vl-font-code (Maple Mono NF CN) 共同构成工程刻度层',
+    role: '行内代码、快捷键与代码块底色',
+    derived: '搭配 --vl-font-code 呈现清晰的等宽代码区域',
   },
 ]
 
 const DENSITY_SPEC = [
   {
-    metric: '四档控件基准高度 (--vl-h-xs..lg)',
-    compact: '28px / 32px / 36px / 44px',
-    comfortable: '32px / 36px / 42px / 48px',
+    metric: '控件高度 (--vl-h-xs..lg)',
+    comfortable: '28px / 32px / 40px / 48px',
+    compact: '26px / 30px / 36px / 42px',
   },
   {
-    metric: '三级几何圆角 (--vl-radius-control/card/panel)',
-    compact: '6px / 8px / 10px',
-    comfortable: '9px / 12px / 14px',
+    metric: '圆角阶梯 (--vl-radius-control/card/panel)',
+    comfortable: '12px / 18px / 22px',
+    compact: '10px / 14px / 18px',
   },
   {
-    metric: '卡片与表头内边距 (--vl-pad-card / header)',
-    compact: '16px / 13px 16px',
+    metric: '卡片与表头内边距',
     comfortable: '20px / 16px 20px',
+    compact: '16px / 13px 16px',
   },
   {
-    metric: '表格单元格与列表行 (--vl-table-cell-pad / row-pad)',
+    metric: '表格单元格与设置行内边距',
+    comfortable: '13px 20px / 14px 18px',
     compact: '9px 14px / 11px 14px',
-    comfortable: '12px 16px / 14px 18px',
   },
 ]
 
@@ -76,10 +75,10 @@ export function ThemingPage() {
   const { theme, density, setTheme, setDensity } = useVellen()
   const [accent, setAccent] = useState('#1F6E58')
   const [accentFg, setAccentFg] = useState('#FFFFFF')
-  const [bg, setBg] = useState('#F7FAF8')
-  const [surface, setSurface] = useState('#EDF4F0')
-  const [text, setText] = useState('#10211B')
-  const [codeBg, setCodeBg] = useState('#E5EFE9')
+  const [bg, setBg] = useState('#F7F9F8')
+  const [surface, setSurface] = useState('#FCFDFC')
+  const [text, setText] = useState('#13201B')
+  const [codeBg, setCodeBg] = useState('#EBF1EE')
   const [livePreview, setLivePreview] = useState(false)
 
   useEffect(() => {
@@ -113,61 +112,38 @@ export function ThemingPage() {
 
   return (
     <DocPage
-      title="主题与多项目定制"
-      subtitle="Theming & Tokens"
-      lead="多项目共享同一套组件库时，高辨识度来自『色温、字体层次与几何密度』，高稳定性来自『统一的交互骨架与无障碍状态机』。vellen-ui 只需定义 6 个基础调色板变量，即可经由 CSS color-mix() 自动推演 28+ 语义令牌。"
-      importCode="import { VELLEN_THEMES, useVellen } from 'vellen-ui'"
-      styleEntry="vellen-ui/themes.css"
+      title="主题与定制"
+      lead="每套主题只需定义 6 个基础颜色变量，其余填充凹槽、卡片明度、次级文字与极淡边线均由 CSS color-mix() 自动推演生成。"
     >
       <DocSection
-        title="1. 6 基础色 → 全套语义色阶实时调色台"
-        description="任意修改下方 6 个输入变量并点击「实时应用到整站」，观察描边深浅、柔光标签底色、表格悬浮态与卡片层次如何全自动派生。"
+        title="六色定制"
+        description="调整下方 6 项基础色并点击「应用到当前页」，即可实时预览整站派生效果。"
       >
-        <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <span className="u-label">6 项核心调色板输入（Core 6 Palette Inputs）</span>
-              <Button
-                size="xs"
-                variant={livePreview ? 'primary' : 'secondary'}
-                onClick={() => {
-                  setLivePreview((v) => !v)
-                  toast.info(livePreview ? '已恢复内置预设主题' : '已将自定义 6 色应用到当前文档站')
-                }}
-              >
-                {livePreview ? '还原预设主题' : '实时应用到整站'}
-              </Button>
-            </div>
-          }
-          code={generatedCss}
-        >
-          <div className="u-grid-2">
+        <Demo layout="col" code={generatedCss}>
+          <div className="u-grid-2" style={{ width: '100%' }}>
             {[
-              { label: '--vl-accent 主强调色', val: accent, set: setAccent },
+              { label: '--vl-accent 强调色', val: accent, set: setAccent },
               { label: '--vl-accent-fg 强调前景色', val: accentFg, set: setAccentFg },
-              { label: '--vl-bg 一级纸面画布', val: bg, set: setBg },
-              { label: '--vl-surface 二级表面托盘', val: surface, set: setSurface },
-              { label: '--vl-text 一级正文墨色', val: text, set: setText },
-              { label: '--vl-code-bg 代码与刻度底', val: codeBg, set: setCodeBg },
+              { label: '--vl-bg 画布底色', val: bg, set: setBg },
+              { label: '--vl-surface 舞台底色', val: surface, set: setSurface },
+              { label: '--vl-text 正文墨色', val: text, set: setText },
+              { label: '--vl-code-bg 代码底色', val: codeBg, set: setCodeBg },
             ].map((item) => (
               <div
                 key={item.label}
                 className="u-between"
                 style={{
-                  padding: '8px 12px',
+                  padding: '10px 14px',
                   borderRadius: 'var(--vl-radius-control)',
-                  border: '1px solid var(--vl-border)',
                   backgroundColor: 'var(--vl-card)',
+                  border: '1px solid var(--vl-border)',
                 }}
               >
                 <span className="vl-mono" style={{ fontSize: 12 }}>
                   {item.label}
                 </span>
                 <div className="u-row" style={{ gap: 8 }}>
-                  <code className="vl-mono" style={{ fontSize: 11.5, color: 'var(--vl-text-muted)' }}>
-                    {item.val}
-                  </code>
+                  <code className="vl-mono u-muted">{item.val}</code>
                   <ColorPicker
                     size="sm"
                     value={item.val}
@@ -178,32 +154,42 @@ export function ThemingPage() {
               </div>
             ))}
           </div>
+          <Button
+            size="sm"
+            variant={livePreview ? 'primary' : 'secondary'}
+            onClick={() => {
+              setLivePreview((v) => !v)
+              toast.info(livePreview ? '已恢复预设主题' : '已应用自定义配色')
+            }}
+          >
+            {livePreview ? '恢复预设主题' : '应用到当前页'}
+          </Button>
         </Demo>
 
         <Table
           rowKey={(r) => r.token}
           data={CORE_6_TOKENS}
           columns={[
-            { key: 'token', header: '输入变量', width: '22%', render: (r) => <code className="vl-mono">{r.token}</code> },
-            { key: 'role', header: '视觉角色', width: '38%', render: (r) => r.role },
-            { key: 'derived', header: 'color-mix() 自动派生链', render: (r) => <span className="u-muted">{r.derived}</span> },
+            { key: 'token', header: '基础变量', width: '22%', render: (r) => <code className="vl-mono">{r.token}</code> },
+            { key: 'role', header: '用途', width: '38%', render: (r) => r.role },
+            { key: 'derived', header: '自动派生令牌', render: (r) => <span className="u-muted">{r.derived}</span> },
           ]}
         />
       </DocSection>
 
       <DocSection
-        title="2. 三层字体秩序（UI Sans × Editorial Serif × Maple Mono）"
-        description="解耦后的三套字体令牌各司其职：界面正文清爽耐读、出版标题富有书卷呼吸感、工程数值与代码严整对齐。"
+        title="字体层次"
+        description="界面无衬线、人文衬线与等宽代码字体各自独立，可按产品气质单独替换。"
       >
         <div className="u-stack">
           <Card>
             <CardContent className="u-stack-sm">
               <div className="u-between">
-                <Badge variant="outline">--vl-font-ui</Badge>
+                <Badge variant="default">--vl-font-ui</Badge>
                 <code className="vl-mono u-muted">Inter / Geist / PingFang SC / Noto Sans SC</code>
               </div>
               <div style={{ fontSize: 15, lineHeight: 1.65 }}>
-                现代屏显无衬线承载全部控件标签、表单说明与长篇中文段落，在高分屏与紧凑字号下依然保持干脆利落的字怀清晰度。
+                清晰利落的现代无衬线字体，用于所有控件文字、表单说明与日常正文阅读。
               </div>
             </CardContent>
           </Card>
@@ -211,11 +197,11 @@ export function ThemingPage() {
           <Card>
             <CardContent className="u-stack-sm">
               <div className="u-between">
-                <Badge variant="outline">--vl-font-serif · .vl-serif</Badge>
+                <Badge variant="default">--vl-font-serif · .vl-serif</Badge>
                 <code className="vl-mono u-muted">Newsreader / Source Serif 4 / Noto Serif SC</code>
               </div>
-              <div className="vl-serif" style={{ fontSize: 21, fontWeight: 600, lineHeight: 1.4 }}>
-                纸墨有度，锋利无声 —— 专为长文导语、刊物章节与品牌主标题预留的人文衬线声部。
+              <div className="vl-serif" style={{ fontSize: 20, fontWeight: 600, lineHeight: 1.45 }}>
+                温润克制的出版级衬线字体，适合文章标题、专栏导语与阅读视图。
               </div>
             </CardContent>
           </Card>
@@ -227,7 +213,7 @@ export function ThemingPage() {
                 <code className="vl-mono u-muted">Maple Mono NF CN / JetBrains Mono / SF Mono</code>
               </div>
               <div className="vl-mono vl-tabular-nums" style={{ fontSize: 13 }}>
-                sha256:9f86d081884c · P99 = 14.8ms · ⌘K · --vl-spring-snappy
+                ¥ 42,860.00 · v0.4.2 · ⌘K · 2026-12-26 14:30
               </div>
             </CardContent>
           </Card>
@@ -235,42 +221,27 @@ export function ThemingPage() {
       </DocSection>
 
       <DocSection
-        title="3. 双密度档位（Compact vs Comfortable）"
-        description="不仅切换按钮与输入框高度，还同步伸缩卡片、表头、表格单元格与设置列表行的联动间距令牌（支持 data-vl-density 或无前缀 data-density）。"
+        title="尺寸密度"
+        description="默认采用 40px 舒展档位（comfortable），同时保留 36px 紧凑档位（compact）供高信息量后台一键切换。"
       >
         <Demo
-          layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <span className="u-label">实时切换全站密度档位</span>
-              <Segmented
-                size="sm"
-                aria-label="切换密度档位"
-                value={density}
-                onChange={setDensity}
-                options={[
-                  { value: 'compact', label: '紧凑 Compact (36px)' },
-                  { value: 'comfortable', label: '舒展 Comfortable (42px)' },
-                ]}
-              />
-            </div>
-          }
+          layout="block"
           code={`<VellenProvider defaultDensity="comfortable">
-  {/* 或在任意局部子树覆盖：<section data-density="compact">...</section> */}
+  {/* 也可在局部容器单独覆盖：<aside data-density="compact">...</aside> */}
 </VellenProvider>`}
         >
           <Group>
             <Row
-              label="紧凑工程工作台（compact · 默认）"
-              description="适合研发运维控制台、IDE 侧边面板、高密度数据表格与桌面效率工具"
-              control={<Badge variant={density === 'compact' ? 'accent' : 'outline'}>36px 基准</Badge>}
-              onClick={() => setDensity('compact')}
+              label="舒展密度（comfortable · 默认）"
+              description="40px 标准高度与更大圆角留白，适合大多数日常应用、文档站与移动端触控界面"
+              control={<Badge variant={density === 'comfortable' ? 'accent' : 'default'}>40px 基准</Badge>}
+              onClick={() => setDensity('comfortable')}
             />
             <Row
-              label="舒展内容与触控应用（comfortable）"
-              description="适合文档门户、数字出版阅读器、面向公众的表单向导与平板触屏界面"
-              control={<Badge variant={density === 'comfortable' ? 'accent' : 'outline'}>42px 基准</Badge>}
-              onClick={() => setDensity('comfortable')}
+              label="紧凑密度（compact）"
+              description="36px 标准高度与收敛内边距，适合数据密集的后台面板与侧边工具栏"
+              control={<Badge variant={density === 'compact' ? 'accent' : 'default'}>36px 基准</Badge>}
+              onClick={() => setDensity('compact')}
             />
           </Group>
         </Demo>
@@ -279,16 +250,16 @@ export function ThemingPage() {
           rowKey={(r) => r.metric}
           data={DENSITY_SPEC}
           columns={[
-            { key: 'metric', header: '几何联动维度', render: (r) => r.metric },
-            { key: 'compact', header: 'Compact 紧凑档', render: (r) => <code className="vl-mono">{r.compact}</code> },
-            { key: 'comfortable', header: 'Comfortable 舒展档', render: (r) => <code className="vl-mono">{r.comfortable}</code> },
+            { key: 'metric', header: '几何维度', render: (r) => r.metric },
+            { key: 'comfortable', header: '舒展档 (默认)', render: (r) => <code className="vl-mono">{r.comfortable}</code> },
+            { key: 'compact', header: '紧凑档', render: (r) => <code className="vl-mono">{r.compact}</code> },
           ]}
         />
       </DocSection>
 
       <DocSection
-        title="4. 内置 16 套纸墨主题速查（点击即刻圆形扩散切换）"
-        description="涵盖冷白高净度、暖白手稿纸、植物松柏绿、胶版印刷米纸及 4 款低眩光夜间主题；所有主题次级文字均通过 WCAG AA 对比度校准。"
+        title="内置主题"
+        description="内置 12 套浅色主题与 4 套深色主题，点击任意色卡即可切换全站配色。"
       >
         <div className="theme-grid">
           {VELLEN_THEMES.map((item) => (
@@ -325,8 +296,8 @@ export function ThemingPage() {
               value: 'qingxing（清行）、caogao（草稿）、lindi（林地）、yuanma（源码）、luhuo（炉火）、guidao（轨道）、ningjing（宁静）、jujiao（聚焦）、zhanfang（绽放）、xiandaipai（现代派）、yinshua（印刷）、nuanzhi（暖纸）',
             },
             {
-              label: '4 套暗色主题',
-              value: 'wuye（午夜 · 默认夜间）、wenji（文集 · 暖炭夜读）、huabu（画布 · 专业蓝灰）、tanye（碳夜代码 · 高锐极客）',
+              label: '4 套深色主题',
+              value: 'wuye（午夜）、wenji（文集）、huabu（画布）、tanye（碳夜代码）',
             },
           ]}
         />

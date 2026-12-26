@@ -21,33 +21,33 @@ import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '
 const STYLE_ENTRIES = [
   {
     entry: 'vellen-ui/styles.css',
-    scope: '全量样式（Tokens + Motion + Base + 全部组件无重复合集）',
-    note: '推荐常规项目一键接入，全包裹在 @layer components 内',
+    scope: '基础令牌、动效与全部组件样式合集',
+    note: '推荐常规项目引入，规则全部位于 @layer components',
   },
   {
     entry: 'vellen-ui/themes.css',
-    scope: '内置 16 套纸墨浅/暗色主题预设（12 浅 + 4 暗）',
-    note: '按需引入；纯自定义品牌色项目可省略',
+    scope: '内置 16 套浅色与深色主题配色（12 浅 + 4 暗）',
+    note: '使用内置主题时引入，纯自定义配色可省略',
   },
   {
     entry: 'vellen-ui/page.css',
-    scope: '可选页面画布背景、排版行高、选区高亮与细滚动条',
-    note: '严格隔离 html/body 规则，默认绝不污染宿主全局布局',
+    scope: '页面背景色、默认行高、选区高亮与细滚动条',
+    note: '独立存放 html/body 样式，默认不污染宿主全局布局',
   },
   {
     entry: 'vellen-ui/tailwind.css',
     scope: 'Tailwind CSS v4 @theme inline 语义令牌桥接',
-    note: '直接解锁 bg-bg / bg-surface / text-accent / font-mono 等工具类',
+    note: '提供 bg-bg、bg-surface、bg-fill、text-accent 等工具类',
   },
   {
     entry: 'vellen-ui/styles/base.css',
-    scope: '按需加载时的唯一前置基础包（Tokens + Motion + 焦点环）',
-    note: '搭配 vellen-ui/styles/<name>.css 实现极致体积裁剪',
+    scope: '按需引入时的前置基础包（令牌、动效与焦点环）',
+    note: '配合单组件样式实现最小体积加载',
   },
   {
     entry: 'vellen-ui/styles/<name>.css',
-    scope: '43 份自洽单组件样式（如 table.css、context-menu.css、dialog.css）',
-    note: '自动内联内部组合组件样式依赖，加载顺序 100% 由宿主掌控',
+    scope: '43 份独立单组件样式（如 button.css、table.css）',
+    note: '自动包含内部子组件样式，无需手动补齐依赖',
   },
 ]
 
@@ -56,48 +56,48 @@ const PROVIDER_PROPS: PropRow[] = [
     name: 'children',
     type: 'React.ReactNode',
     required: true,
-    description: '应用子树内容。',
+    description: '应用内容节点。',
   },
   {
     name: 'defaultTheme',
     type: 'VellenThemeId',
     default: "'qingxing'",
-    description: '初始浅色（或默认）主题 ID，支持 16 套内置预设或自定义扩展主题名。',
+    description: '初始默认主题 ID，支持 16 套内置主题或自定义主题名。',
   },
   {
     name: 'defaultDarkTheme',
     type: 'VellenThemeId',
     default: "'wuye'",
-    description: '首次调用 toggleColorMode() 切入夜间模式时采用的默认暗色主题 ID。',
+    description: '首次切换至深色模式时使用的暗色主题 ID。',
   },
   {
     name: 'defaultColorMode',
     type: "'light' | 'dark' | 'auto'",
     default: "'auto'",
-    description: '色彩模式策略；auto 会根据当前主题自动推断浅色或暗色色阶派生规则。',
+    description: '色彩模式；auto 会根据当前主题自动匹配浅色或深色派生规则。',
   },
   {
     name: 'defaultDensity',
     type: "'compact' | 'comfortable'",
     default: "'comfortable'",
-    description: '控件高度、圆角与容器内边距几何档位（默认 40px 舒展标准档 vs 36px 紧凑工程档）。',
+    description: '默认尺寸密度：comfortable（40px 标准高度）或 compact（36px 紧凑高度）。',
   },
   {
     name: 'defaultMotion',
     type: "'auto' | 'full' | 'reduced'",
     default: "'auto'",
-    description: '全局动效策略；auto 自动监听操作系统 prefers-reduced-motion 偏好。',
+    description: '动效策略；auto 会跟随系统「减弱动态效果」设置。',
   },
   {
     name: 'themeTransition',
     type: 'boolean',
     default: 'true',
-    description: '切换主题或日夜模式时，是否从最近一次指针点击坐标触发 View Transition 圆形扩散动画。',
+    description: '切换主题时是否从点击位置触发圆形扩散过渡动画。',
   },
   {
     name: 'storageKey',
     type: 'string',
-    description: '传入后自动将用户选择的主题、密度与动效偏好持久化至 localStorage。',
+    description: '传入后自动将主题、密度与动效偏好保存在 localStorage。',
   },
 ]
 
@@ -105,22 +105,18 @@ export function GettingStartedPage() {
   return (
     <DocPage
       title="快速开始"
-      subtitle="Getting Started"
-      lead="vellen-ui 是一套零第三方运行时依赖的 React 组件库。组件样式全部声明在原生 CSS @layer components 中，既可独立构建安静克制的纸墨工程界面，也可与 Tailwind CSS v4 零权重冲突协同。"
-      importCode="import { VellenProvider, Button, ToastViewport, ConfirmViewport } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles.css"
+      lead="vellen-ui 是一套零第三方运行时依赖的 React 组件库。全部组件样式位于 CSS @layer components 中，可直接搭配原生 CSS 或 Tailwind CSS v4 使用。"
     >
       <DocSection
-        title="1. 安装与多项目本地联调"
-        description="dependencies 字段始终保持为空，仅依赖宿主环境的 react >= 18 与 react-dom >= 18。"
+        title="安装"
+        description="仅依赖宿主项目的 react >= 18 与 react-dom >= 18，不包含任何第三方运行时子包。"
       >
         <CodeBlock
           filename="terminal"
           language="bash"
-          code={`# 标准 npm 安装
-npm install vellen-ui
+          code={`npm install vellen-ui
 
-# 多项目源码联调（宿主项目 package.json）
+# 本地多项目联调（package.json）
 {
   "dependencies": {
     "vellen-ui": "file:../vellen-ui"
@@ -130,16 +126,16 @@ npm install vellen-ui
       </DocSection>
 
       <DocSection
-        title="2. 应用入口配置"
-        description="组件源码不隐式 import CSS，由宿主入口显式决定样式层顺序。若使用命令式 toast() 或 confirm()，在根节点各挂载一次对应 Viewport 即可。"
+        title="入口配置"
+        description="组件源码不隐式引入 CSS，请在应用入口显式加载样式文件，并用 VellenProvider 包裹根组件。"
       >
         <CodeBlock
           filename="src/main.tsx"
           showLineNumbers
-          highlightLines={[1, 2, 16, 29, 30]}
+          highlightLines={[1, 2, 16, 28, 29]}
           code={`import 'vellen-ui/styles.css'
 import 'vellen-ui/themes.css'
-import 'vellen-ui/page.css' // 可选：设置 html/body 画布底色、平滑字体与滚动条
+import 'vellen-ui/page.css' // 可选：页面底色与滚动条
 
 import {
   Button,
@@ -156,20 +152,16 @@ export function App() {
     <VellenProvider
       defaultTheme="qingxing"
       defaultDarkTheme="wuye"
-      defaultDensity="compact"
-      storageKey="my-product-appearance"
+      storageKey="app-appearance"
     >
       <ThemeToggle />
       <Button
         onClick={async () => {
-          const ok = await confirm({
-            title: '确认归档当前构建产物？',
-            description: '归档后签名指纹将写入只读审计日志。',
-          })
-          if (ok) toast.success('构建产物已归档')
+          const ok = await confirm({ title: '确认保存更改？' })
+          if (ok) toast.success('更改已保存')
         }}
       >
-        归档产物
+        保存更改
       </Button>
       <ConfirmViewport />
       <ToastViewport />
@@ -180,8 +172,8 @@ export function App() {
       </DocSection>
 
       <DocSection
-        title="3. 样式分包与按需加载矩阵"
-        description="全量引入仅约 16 KB (gzip)；在对首屏字节极致敏感的嵌入式插件或微前端子应用中，可按单组件粒度引入 CSS。"
+        title="样式入口"
+        description="支持一次性全量引入，也支持在对首屏体积敏感的场景下按单组件拆分引入。"
       >
         <Table
           rowKey={(r) => r.entry}
@@ -189,14 +181,14 @@ export function App() {
           columns={[
             {
               key: 'entry',
-              header: '导出路径',
+              header: '路径',
               width: '28%',
               render: (r) => <code className="vl-mono">{r.entry}</code>,
             },
-            { key: 'scope', header: '覆盖范围', render: (r) => r.scope },
+            { key: 'scope', header: '包含内容', render: (r) => r.scope },
             {
               key: 'note',
-              header: '架构约束说明',
+              header: '说明',
               render: (r) => <span className="u-muted">{r.note}</span>,
             },
           ]}
@@ -204,8 +196,8 @@ export function App() {
       </DocSection>
 
       <DocSection
-        title="4. 与 Tailwind CSS v4 零冲突协同"
-        description="vellen-ui 所有组件规则均包裹在 @layer components 且全库零 !important；Tailwind CSS v4 的 @layer utilities 天然拥有更高层叠优先级。"
+        title="配合 Tailwind CSS v4"
+        description="全库零 !important，Tailwind 的 @layer utilities 优先级天然高于 @layer components，可直接用 className 覆盖任意组件样式。"
       >
         <CodeBlock
           filename="src/styles/app.css"
@@ -214,19 +206,19 @@ export function App() {
           code={`@import "tailwindcss";
 @import "vellen-ui/styles.css";
 @import "vellen-ui/themes.css";
-@import "vellen-ui/tailwind.css"; /* 将 --vl-* 映射为 bg-bg / bg-surface / text-accent 等语义类 */
+@import "vellen-ui/tailwind.css";
 
-/* 在 JSX 中直接用 Tailwind className 覆盖宽度、间距或圆角，无需 !important：
-   <Button className="w-full rounded-full px-6">自定义胶囊主按钮</Button> */`}
+/* 可直接在组件上使用工具类调整尺寸或圆角：
+   <Button className="w-full rounded-full px-6">立即开始</Button> */`}
         />
         <Alert
           tone="info"
-          title="三层独立字体秩序（UI 无衬线 × 出版衬线 × Maple Mono 等宽）"
-          description="--vl-font-ui 默认采用高清晰度系统与现代无衬线字体保障大段中文阅读；--vl-font-serif 用于编辑部风格标题点缀；--vl-font-code 优先调用 Maple Mono NF CN 渲染代码块、哈希与等宽数值刻度。"
+          title="三套字体分工"
+          description="--vl-font-ui 负责界面正文，--vl-font-serif 用于长文与刊物标题点缀，--vl-font-code 优先使用 Maple Mono 渲染代码与等宽数字。"
         />
       </DocSection>
 
-      <DocSection title="VellenProvider API">
+      <DocSection title="API">
         <PropsTable title="VellenProviderProps" rows={PROVIDER_PROPS} />
       </DocSection>
     </DocPage>
@@ -236,28 +228,28 @@ export function App() {
 const MOTION_TOKENS = [
   {
     token: '--vl-ms',
-    val: '1（减弱动效下自动置 0）',
-    usage: '全局动效时长倍率，全库每一个 transition / animation 时长均乘以该系数',
+    val: '1（减弱动效时为 0）',
+    usage: '全局动效时长倍率，所有过渡与动画时长均乘以该变量',
   },
   {
     token: '--vl-dur-1 / 2 / 3 / 4',
     val: '90 / 150 / 240 / 340ms',
-    usage: '微按压反馈、色彩过渡、浮层入场与侧滑抽屉的四档标准时长',
+    usage: '按压反馈、颜色渐变、浮层展开与抽屉滑出的四档基准时长',
   },
   {
     token: '--vl-spring-soft',
     val: 'linear(...) · 460ms',
-    usage: '0% 过冲临界阻尼弹簧，用于 Dialog、Accordion 展开与 Progress 推进',
+    usage: '无过冲柔和弹簧，用于对话框、折叠面板与进度条',
   },
   {
     token: '--vl-spring',
     val: 'linear(...) · 420ms',
-    usage: '~3% 微过冲标准物理弹簧，驱动 SlidingNav、SlidingTabs、Segmented 与 Switch',
+    usage: '带轻微回弹的标准弹簧，用于导航滑块、分段控制与开关',
   },
   {
     token: '--vl-spring-snappy',
     val: 'linear(...) · 300ms',
-    usage: '清脆短促回弹弹簧，用于 Button 按压释放、Checkbox 对勾与 Tooltip 入场',
+    usage: '轻快短促弹簧，用于按钮按压、复选框勾选与悬停提示',
   },
 ]
 
@@ -265,22 +257,22 @@ const OVERLAY_HOOKS_ROWS: PropRow[] = [
   {
     name: 'useOverlayEscape(active, onEscape, disabled?)',
     type: '(boolean, () => void, boolean?) => void',
-    description: '将浮层压入全局 LIFO 叠层栈；按下 Escape 严格只触发栈顶浮层的 onEscape 并阻止冒泡穿透。',
+    description: '注册到全局叠层栈，按下 Escape 时仅关闭最顶层浮层。',
   },
   {
     name: 'useBodyScrollLock(active)',
     type: '(boolean) => void',
-    description: '引用计数式 body 滚动锁；多层模态框嵌套打开时计数递增，最后一层卸载时精确恢复原 overflow。',
+    description: '引用计数式页面滚动锁，多层弹窗全部关闭后自动恢复滚动。',
   },
   {
     name: 'useFocusTrap(active, containerRef)',
     type: '(boolean, RefObject<HTMLElement | null>) => void',
-    description: '仅对当前最顶层模态容器拦截 Tab / Shift+Tab 循环焦点，并在关闭后将焦点无损归还至原触发按钮。',
+    description: '将 Tab 焦点约束在顶层弹窗内，并在关闭后把焦点归还给触发按钮。',
   },
   {
     name: 'getOverlayStackDepth()',
     type: '() => number',
-    description: '读取当前处于激活态的全局浮层栈深度，便于调试或编写嵌套自动化断言。',
+    description: '返回当前已打开的浮层栈层数。',
   },
 ]
 
@@ -288,84 +280,70 @@ export function MotionGuidePage() {
   const { motion, setMotion } = useVellen()
   const [pulse, setPulse] = useState(false)
   const [stackModalOpen, setStackModalOpen] = useState(false)
-  const [envVal, setEnvVal] = useState('prod-cn')
-  const [releaseDate, setReleaseDate] = useState('2026-12-28')
+  const [city, setCity] = useState('shanghai')
+  const [planDate, setPlanDate] = useState('2026-12-28')
 
   return (
     <DocPage
       title="动效与浮层栈"
-      subtitle="Motion & Overlay Stack"
-      lead="不引入任何 JS 动画引擎，完全依靠现代 CSS linear() 采样物理弹簧、View Transition API 圆形扩散与统一 LIFO 浮层栈（overlayStack），兼具克制手感与严格无障碍契约。"
-      importCode="import { useOverlayEscape, useBodyScrollLock, useFocusTrap } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/base.css"
+      lead="使用纯 CSS linear() 弹簧曲线、View Transition 圆形换肤与统一的 overlayStack 叠层管理，无需额外动画库即可获得自然的交互手感。"
     >
       <DocSection
-        title="1. 物理弹簧曲线与 --vl-ms 无障碍总闸"
-        description="切换动效模式后点击位移测试按钮或右侧日夜切换图标，观察完整弹簧过冲与零延迟无障碍降级（--vl-ms: 0）的差异。"
+        title="弹簧曲线"
+        description="点击按钮对比三档 CSS 弹簧的位移节奏；切换为「减弱动效」后所有过渡会立即归零。"
       >
         <Demo
           layout="col"
-          controls={
-            <div className="u-between" style={{ width: '100%' }}>
-              <Segmented
-                size="sm"
-                aria-label="全局动效模式"
-                value={motion}
-                onChange={setMotion}
-                options={[
-                  { value: 'auto', label: '跟随系统 (auto)' },
-                  { value: 'full', label: '完整弹簧 (full)' },
-                  { value: 'reduced', label: '减弱动效 (reduced)' },
-                ]}
-              />
-              <div className="u-row">
-                <span className="u-muted">View Transition 圆形揭幕：</span>
-                <ThemeToggle />
-              </div>
-            </div>
-          }
           code={`const { motion, setMotion } = useVellen()
-// 在 CSS 中所有自定义动画均遵循 var(--vl-ms) 乘子：
-// transition: transform var(--vl-spring-dur) var(--vl-spring);`}
+// 所有动画时长均乘以 var(--vl-ms)，自动响应系统减弱动效偏好`}
         >
           <div className="u-row" style={{ gap: 12 }}>
             <Button size="sm" variant="secondary" onClick={() => setPulse((v) => !v)}>
-              触发三档弹簧对比
+              播放弹簧对比
             </Button>
-            <Badge variant="code">--vl-ms: {motion === 'reduced' ? '0' : '1'}</Badge>
+            <Segmented
+              size="sm"
+              aria-label="动效模式"
+              value={motion}
+              onChange={setMotion}
+              options={[
+                { value: 'auto', label: '跟随系统' },
+                { value: 'full', label: '完整动效' },
+                { value: 'reduced', label: '减弱动效' },
+              ]}
+            />
+            <ThemeToggle />
           </div>
 
-          <div className="u-stack-sm">
+          <div className="u-stack-sm" style={{ width: '100%', maxWidth: 520 }}>
             {[
-              { name: 'spring-soft (0% 过冲)', curve: 'var(--vl-spring-soft)', dur: 'var(--vl-spring-soft-dur)' },
-              { name: 'spring (~3% 物理过冲)', curve: 'var(--vl-spring)', dur: 'var(--vl-spring-dur)' },
-              { name: 'spring-snappy (轻快回弹)', curve: 'var(--vl-spring-snappy)', dur: 'var(--vl-spring-snappy-dur)' },
+              { name: 'spring-soft · 柔和无过冲', curve: 'var(--vl-spring-soft)', dur: 'var(--vl-spring-soft-dur)' },
+              { name: 'spring · 标准微回弹', curve: 'var(--vl-spring)', dur: 'var(--vl-spring-dur)' },
+              { name: 'spring-snappy · 轻快短回弹', curve: 'var(--vl-spring-snappy)', dur: 'var(--vl-spring-snappy-dur)' },
             ].map((row) => (
               <div
                 key={row.name}
                 style={{
-                  height: 34,
+                  height: 36,
                   borderRadius: 'var(--vl-radius-control)',
-                  backgroundColor: 'var(--vl-card)',
-                  border: '1px solid var(--vl-border)',
-                  padding: '3px 6px',
+                  backgroundColor: 'var(--vl-fill)',
+                  padding: '4px 6px',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
                 }}
               >
                 <div
                   style={{
-                    padding: '0 10px',
-                    height: 24,
-                    borderRadius: 'var(--vl-radius-xs)',
-                    backgroundColor: 'var(--vl-accent)',
-                    color: 'var(--vl-accent-fg)',
-                    fontSize: 11.5,
+                    padding: '0 12px',
+                    height: 26,
+                    borderRadius: 'var(--vl-radius-sm)',
+                    backgroundColor: 'var(--vl-ink)',
+                    color: 'var(--vl-ink-fg)',
+                    fontSize: 12,
                     fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    transform: pulse ? 'translateX(160px)' : 'translateX(0px)',
+                    transform: pulse ? 'translateX(150px)' : 'translateX(0px)',
                     transition: `transform ${row.dur} ${row.curve}`,
                   }}
                 >
@@ -380,38 +358,34 @@ export function MotionGuidePage() {
           rowKey={(r) => r.token}
           data={MOTION_TOKENS}
           columns={[
-            { key: 'token', header: '动效令牌', width: '28%', render: (r) => <code className="vl-mono">{r.token}</code> },
-            { key: 'val', header: '曲线与基准时长', width: '24%', render: (r) => <Badge variant="code">{r.val}</Badge> },
-            { key: 'usage', header: '设计职责', render: (r) => r.usage },
+            { key: 'token', header: '令牌', width: '28%', render: (r) => <code className="vl-mono">{r.token}</code> },
+            { key: 'val', header: '默认值', width: '24%', render: (r) => <Badge variant="code">{r.val}</Badge> },
+            { key: 'usage', header: '用途', render: (r) => r.usage },
           ]}
         />
       </DocSection>
 
       <DocSection
-        title="2. 全局叠层栈（overlayStack）三层嵌套实测"
-        description="打开下方 Dialog 后，在弹窗内继续展开 Select、DatePicker 或触发 confirm()，然后连续按键盘 Escape：你会看到浮层严格按『后进先出』逐层关闭，绝不会误关外层对话框。"
+        title="嵌套弹窗"
+        description="打开对话框后，在内部继续展开下拉框、日历或二次确认框，连续按下 Escape 会按后进先出顺序逐层关闭。"
       >
         <Demo
-          code={`// Dialog 内嵌套 Select / DatePicker / confirm() 共享同一 LIFO overlayStack
-<Dialog open={open} onClose={() => setOpen(false)} title="生产变更窗口审批">
-  <Select value={env} onValueChange={setEnv} options={...} />
+          code={`<Dialog open={open} onClose={() => setOpen(false)} title="安排日程">
+  <Select value={city} onValueChange={setCity} options={...} />
   <DatePicker value={date} onChange={setDate} />
-  <Button onClick={() => confirm({ title: '确认锁定变更窗口？' })}>二次确认</Button>
+  <Button onClick={() => confirm({ title: '确认发布日程？' })}>二次确认</Button>
 </Dialog>`}
         >
           <Button variant="primary" onClick={() => setStackModalOpen(true)}>
-            打开三层嵌套浮层实验室
+            体验多层嵌套弹窗
           </Button>
-          <span className="u-muted">
-            实测路径：打开 Dialog → 展开下拉或日历 → 按 <code>Escape</code> 仅收起下拉框
-          </span>
         </Demo>
 
         <Dialog
           open={stackModalOpen}
           onClose={() => setStackModalOpen(false)}
-          title="生产变更窗口审批（第 1 层浮层）"
-          description="尝试在下方打开下拉框或二次确认框（第 2 层），然后按键盘 Escape 验证栈顶隔离。"
+          title="新建团队日程"
+          description="展开下拉菜单或二次确认框后按 Escape，只会关闭当前最上层浮层。"
           footer={
             <>
               <Button variant="ghost" onClick={() => setStackModalOpen(false)}>
@@ -421,41 +395,41 @@ export function MotionGuidePage() {
                 variant="primary"
                 onClick={async () => {
                   const ok = await confirm({
-                    title: '确认锁定生产发版窗口？（第 2 层浮层）',
-                    description: '此时按 Escape 仅关闭本确认框，外层审批弹窗将保持开启。',
+                    title: '确认发送日程邀请？',
+                    description: '此时按 Escape 仅关闭确认框，外层对话框会保持打开。',
                   })
                   if (ok) {
-                    toast.success('变更窗口已锁定')
+                    toast.success('日程邀请已发送')
                     setStackModalOpen(false)
                   }
                 }}
               >
-                触发第 2 层 confirm()
+                发送邀请
               </Button>
             </>
           }
         >
           <div className="u-stack">
             <div className="u-between">
-              <span className="u-label">当前激活栈深（含本弹窗）：</span>
+              <span className="u-label">当前浮层栈深度</span>
               <Badge variant="accent">depth = {Math.max(1, getOverlayStackDepth())}</Badge>
             </div>
             <div className="u-grid-2">
               <div className="u-stack-sm">
-                <span className="u-label">目标集群（展开后为第 2 层）</span>
+                <span className="u-label">会议地点</span>
                 <Select
-                  value={envVal}
-                  onValueChange={setEnvVal}
+                  value={city}
+                  onValueChange={setCity}
                   options={[
-                    { value: 'prod-cn', label: '华东生产集群 (prod-cn)', description: '双活网关 · 零停机滚动' },
-                    { value: 'prod-sg', label: '亚太边缘节点 (prod-sg)', description: '低延迟就近路由' },
-                    { value: 'staging', label: '预发演练环境 (staging)', description: '镜像流量回放' },
+                    { value: 'shanghai', label: '上海办公室', description: '3 楼木兰会议室' },
+                    { value: 'hangzhou', label: '杭州办公室', description: '西溪园区 B 座' },
+                    { value: 'online', label: '线上语音室', description: '自动生成会议链接' },
                   ]}
                 />
               </div>
               <div className="u-stack-sm">
-                <span className="u-label">执行日期（展开后为第 2 层）</span>
-                <DatePicker value={releaseDate} onChange={setReleaseDate} />
+                <span className="u-label">活动日期</span>
+                <DatePicker value={planDate} onChange={setPlanDate} />
               </div>
             </div>
           </div>
@@ -465,27 +439,27 @@ export function MotionGuidePage() {
           columns={3}
           items={[
             {
-              label: '已接入的 11 类浮层',
+              label: '统一管理的 11 类浮层',
               value: 'Dialog、Drawer、Confirm、CommandPalette、Select、Combobox、DatePicker、ColorPicker、DropdownMenu/ContextMenu、Popover、Tooltip',
             },
             {
-              label: '引用计数滚动锁',
-              value: 'Dialog 内再弹 Confirm 时计数由 1 增至 2，关闭 Confirm 后外层 Dialog 依旧维持页面滚动锁定。',
+              label: '滚动锁定',
+              value: '多层模态框叠加打开时按引用计数锁定页面滚动，关闭内层确认框不会提前释放外层锁定。',
             },
             {
-              label: '无蓝框突兀聚焦',
-              value: '模态框开启时默认聚焦面板容器或 [data-autofocus="true"] 元素，关闭后焦点精准退回原触发按钮。',
+              label: '焦点归还',
+              value: '弹窗打开时自动将焦点移入面板或 data-autofocus 元素，关闭后准确退回原触发按钮。',
             },
           ]}
         />
       </DocSection>
 
-      <DocSection title="底层浮层原语 API（可供宿主自定义业务弹层直接复用）">
+      <DocSection title="API">
         <PropsTable title="overlayStack Exports" rows={OVERLAY_HOOKS_ROWS} />
         <A11yNotes
           items={[
-            <>当操作系统开启 <code>prefers-reduced-motion: reduce</code>（或手动设置 <code>data-vl-motion=&quot;reduced&quot;</code>）时，<code>--vl-ms</code> 自动归零，所有过渡瞬时完成，<code>.vl-spin</code> 自动停止旋转降级为静态柔和半透明指示，View Transition 圆形裁切自动旁路。</>,
-            <>在输入法候选词组合期间（<code>KeyboardEvent.isComposing === true</code>）按下 <code>Escape</code> 仅取消输入法组词，绝不会误触浮层出栈。</>,
+            <>开启系统「减弱动态效果」或设置 <code>data-vl-motion=&quot;reduced&quot;</code> 时，<code>--vl-ms</code> 自动变为 <code>0</code>，所有动画瞬时完成，加载图标自动转为静态显示。</>,
+            <>中文输入法组词期间（<code>isComposing === true</code>）按下 <code>Escape</code> 仅取消候选词，不会误关当前弹窗。</>,
           ]}
         />
       </DocSection>
