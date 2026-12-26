@@ -1,21 +1,22 @@
 /* ==========================================================================
- * vellen-ui · Built-in Theme Presets (16 Crisp Light & Dark Palettes)
+ * vellen-ui · Built-in Theme Presets (16 Calibrated Light & Dark Palettes)
+ * Four-tier lightness separation: subtle canvas -> bright surface -> floating card.
  * ========================================================================== */
 
-/* 1. 清行 (qingxing) — 纯白高净度默认浅色 */
+/* 1. 清行 (qingxing) — 温润微灰默认浅色 */
 :root,
 [data-vl-theme="qingxing"],
 [data-theme="qingxing"] {
-  --vl-accent: #0169CC;
+  --vl-accent: #2563EB;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FFFFFF;
-  --vl-text: #0D0D0D;
-  --vl-surface: #F7F7F7;
-  --vl-code-bg: #F0F0F0;
+  --vl-bg: #F9F9FB;
+  --vl-text: #14151A;
+  --vl-surface: #FDFDFE;
+  --vl-code-bg: #F1F2F6;
   --vl-sidebar: #FFFFFF;
   --vl-verified: #0F766E;
   --vl-warning: #B45309;
-  --vl-danger: #C2410C;
+  --vl-danger: #C92A2A;
   color-scheme: light;
 }
 
@@ -24,11 +25,11 @@
 [data-theme="caogao"] {
   --vl-accent: #2B5B84;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FAF8F5;
+  --vl-bg: #F7F5F0;
   --vl-text: #1C1917;
-  --vl-surface: #F2EFE9;
-  --vl-code-bg: #EAE5DC;
-  --vl-sidebar: #F6F3EC;
+  --vl-surface: #FCFBF8;
+  --vl-code-bg: #ECE8DF;
+  --vl-sidebar: #FFFEFC;
   color-scheme: light;
 }
 
@@ -37,37 +38,37 @@
 [data-theme="lindi"] {
   --vl-accent: #1F6E58;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #F7FAF8;
-  --vl-text: #10211B;
-  --vl-surface: #EDF4F0;
-  --vl-code-bg: #E2ECE7;
-  --vl-sidebar: #F1F7F4;
+  --vl-bg: #F4F8F6;
+  --vl-text: #11201A;
+  --vl-surface: #FAFDFB;
+  --vl-code-bg: #E7EFEA;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
-/* 4. 源码 (yuanma) — 工程文档冷灰 */
+/* 4. 源码 (yuanma) — 清爽冷灰画布 */
 [data-vl-theme="yuanma"],
 [data-theme="yuanma"] {
   --vl-accent: #0969DA;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #F8FAFC;
+  --vl-bg: #F6F8FA;
   --vl-text: #0F172A;
-  --vl-surface: #F1F5F9;
-  --vl-code-bg: #E2E8F0;
-  --vl-sidebar: #F3F6FA;
+  --vl-surface: #FBFCFE;
+  --vl-code-bg: #EAEEF3;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
 /* 5. 炉火 (luhuo) — 典雅书房琥珀赭石 */
 [data-vl-theme="luhuo"],
 [data-theme="luhuo"] {
-  --vl-accent: #B45309;
+  --vl-accent: #B85814;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FDFBF7;
+  --vl-bg: #F9F6F0;
   --vl-text: #1F1814;
-  --vl-surface: #F6EFE6;
-  --vl-code-bg: #EFE5D8;
-  --vl-sidebar: #F9F4EC;
+  --vl-surface: #FEFDF9;
+  --vl-code-bg: #EFE9DF;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
@@ -76,50 +77,50 @@
 [data-theme="guidao"] {
   --vl-accent: #3B5BDB;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #F8F9FC;
-  --vl-text: #111827;
-  --vl-surface: #EEF1F7;
-  --vl-code-bg: #E4E9F2;
-  --vl-sidebar: #F3F5FA;
+  --vl-bg: #F6F7FB;
+  --vl-text: #121826;
+  --vl-surface: #FCFCFF;
+  --vl-code-bg: #EBEEF6;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
-/* 7. 宁静 (ningjing) — 实验室器皿青灰 */
+/* 7. 宁静 (ningjing) — 器皿青灰画布 */
 [data-vl-theme="ningjing"],
 [data-theme="ningjing"] {
   --vl-accent: #0E7490;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #F7FAFA;
-  --vl-text: #0F1E22;
-  --vl-surface: #ECF3F4;
-  --vl-code-bg: #E0ECEE;
-  --vl-sidebar: #F1F7F8;
+  --vl-bg: #F4F8F9;
+  --vl-text: #102024;
+  --vl-surface: #FAFDFE;
+  --vl-code-bg: #E6EFF1;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
-/* 8. 聚焦 (jujiao) — 极简黑白单色高对比 */
+/* 8. 聚焦 (jujiao) — 极简纯单色体系 */
 [data-vl-theme="jujiao"],
 [data-theme="jujiao"] {
   --vl-accent: #18181B;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FFFFFF;
-  --vl-text: #09090B;
-  --vl-surface: #F4F4F5;
-  --vl-code-bg: #E4E4E7;
-  --vl-sidebar: #FAFAFA;
+  --vl-bg: #F7F7F8;
+  --vl-text: #0A0A0C;
+  --vl-surface: #FCFCFD;
+  --vl-code-bg: #ECECEE;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
-/* 9. 绽放 (zhanfang) — 克制靛紫调性 */
+/* 9. 绽放 (zhanfang) — 淡紫雾温润调性 */
 [data-vl-theme="zhanfang"],
 [data-theme="zhanfang"] {
   --vl-accent: #6D28D9;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FCFBFD;
+  --vl-bg: #F9F7FC;
   --vl-text: #1A1423;
-  --vl-surface: #F4F1F8;
-  --vl-code-bg: #EBE5F3;
-  --vl-sidebar: #F8F5FB;
+  --vl-surface: #FDFCFF;
+  --vl-code-bg: #EFEBF6;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
@@ -128,11 +129,11 @@
 [data-theme="xiandaipai"] {
   --vl-accent: #C83E2B;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FAFAFA;
-  --vl-text: #121212;
-  --vl-surface: #F0F0EE;
-  --vl-code-bg: #E7E6E2;
-  --vl-sidebar: #F5F5F3;
+  --vl-bg: #F7F7F6;
+  --vl-text: #141414;
+  --vl-surface: #FCFCFB;
+  --vl-code-bg: #ECECE9;
+  --vl-sidebar: #FFFFFF;
   color-scheme: light;
 }
 
@@ -141,11 +142,11 @@
 [data-theme="yinshua"] {
   --vl-accent: #1D4E89;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #F6F4EE;
-  --vl-text: #1A1A1A;
-  --vl-surface: #ECE8DF;
-  --vl-code-bg: #E3DDD1;
-  --vl-sidebar: #F1EEE6;
+  --vl-bg: #F4F1EA;
+  --vl-text: #1A1917;
+  --vl-surface: #FAF8F3;
+  --vl-code-bg: #E8E3D8;
+  --vl-sidebar: #FEFDFB;
   color-scheme: light;
 }
 
@@ -154,11 +155,11 @@
 [data-theme="nuanzhi"] {
   --vl-accent: #B8522E;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FAF7F2;
+  --vl-bg: #F7F3EC;
   --vl-text: #1F1D1A;
-  --vl-surface: #F4EFE6;
-  --vl-code-bg: #ECE4D7;
-  --vl-sidebar: #F6F1E9;
+  --vl-surface: #FCF9F4;
+  --vl-code-bg: #ECE5D9;
+  --vl-sidebar: #FFFEFB;
   --vl-verified: #2A6B52;
   --vl-warning: #A36417;
   --vl-danger: #B42318;
@@ -168,13 +169,13 @@
 /* 13. 午夜 (wuye) — 深邃天文蓝暗色 */
 [data-vl-theme="wuye"],
 [data-theme="wuye"] {
-  --vl-accent: #4DA3FF;
+  --vl-accent: #58A6FF;
   --vl-accent-fg: #071320;
-  --vl-bg: #0D1117;
+  --vl-bg: #0E1116;
   --vl-text: #E6EDF3;
-  --vl-surface: #161B22;
-  --vl-code-bg: #21262D;
-  --vl-sidebar: #0B0F14;
+  --vl-surface: #141920;
+  --vl-code-bg: #1C222D;
+  --vl-sidebar: #141920;
   --vl-verified: #34D399;
   --vl-warning: #FBBF24;
   --vl-danger: #FB7185;
@@ -184,13 +185,13 @@
 /* 14. 文集 (wenji) — 夜间暖炭精读 */
 [data-vl-theme="wenji"],
 [data-theme="wenji"] {
-  --vl-accent: #D99B52;
+  --vl-accent: #DDA15E;
   --vl-accent-fg: #18120B;
-  --vl-bg: #171513;
+  --vl-bg: #151311;
   --vl-text: #EAE4DC;
-  --vl-surface: #211E1B;
-  --vl-code-bg: #2B2723;
-  --vl-sidebar: #131110;
+  --vl-surface: #1C1917;
+  --vl-code-bg: #26221F;
+  --vl-sidebar: #1C1917;
   --vl-verified: #4ADE80;
   --vl-warning: #FBBF24;
   --vl-danger: #F87171;
@@ -200,29 +201,29 @@
 /* 15. 画布 (huabu) — 暗室蓝灰专业画板 */
 [data-vl-theme="huabu"],
 [data-theme="huabu"] {
-  --vl-accent: #5B8DEF;
+  --vl-accent: #6895F2;
   --vl-accent-fg: #0B1220;
-  --vl-bg: #12151C;
+  --vl-bg: #11141B;
   --vl-text: #E5E9F0;
-  --vl-surface: #1B202B;
-  --vl-code-bg: #252C3B;
-  --vl-sidebar: #0F1218;
+  --vl-surface: #171C25;
+  --vl-code-bg: #202734;
+  --vl-sidebar: #171C25;
   --vl-verified: #34D399;
   --vl-warning: #FBBF24;
   --vl-danger: #FB7185;
   color-scheme: dark;
 }
 
-/* 16. 碳夜代码 (tanye) — 极客高锐度碳黑 */
+/* 16. 碳夜代码 (tanye) — 极客高净度碳黑 */
 [data-vl-theme="tanye"],
 [data-theme="tanye"] {
   --vl-accent: #38BDF8;
   --vl-accent-fg: #06131A;
   --vl-bg: #0B0C0E;
   --vl-text: #F1F5F9;
-  --vl-surface: #14161A;
-  --vl-code-bg: #1E2128;
-  --vl-sidebar: #090A0C;
+  --vl-surface: #121418;
+  --vl-code-bg: #1A1E24;
+  --vl-sidebar: #121418;
   --vl-verified: #34D399;
   --vl-warning: #FBBF24;
   --vl-danger: #FB7185;

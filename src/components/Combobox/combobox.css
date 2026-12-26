@@ -4,43 +4,55 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     min-height: var(--vl-h-md);
-    padding: 4px 30px 4px 8px;
+    padding: 5px 32px 5px 10px;
     border-radius: var(--vl-radius-control);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     cursor: text;
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
-      box-shadow var(--vl-dur-2) var(--vl-ease-out);
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-combobox[data-clearable="true"] {
-    padding-right: 52px;
+    padding-right: 54px;
   }
 
   .vl-combobox--sm {
     min-height: var(--vl-h-sm);
-    padding-top: 2px;
-    padding-bottom: 2px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  @media (hover: hover) {
+    .vl-combobox:hover:not(.vl-combobox--disabled):not([data-open="true"]):not(:focus-within):not(.vl-combobox--error) {
+      background-color: var(--vl-fill-hover);
+    }
   }
 
   .vl-combobox[data-open="true"],
   .vl-combobox:focus-within {
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-combobox--error {
-    border-color: var(--vl-danger);
+    background-color: color-mix(in srgb, var(--vl-danger) 7%, var(--vl-fill));
+    border-color: var(--vl-danger-border);
   }
 
   .vl-combobox--error[data-open="true"],
   .vl-combobox--error:focus-within {
+    background-color: var(--vl-card);
     border-color: var(--vl-danger);
-    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+    box-shadow: 0 0 0 3px var(--vl-danger-soft);
   }
 
   .vl-combobox--disabled {
@@ -53,23 +65,22 @@
     align-items: center;
     gap: 4px;
     height: 24px;
-    padding: 0 6px;
+    padding: 0 8px;
     border-radius: var(--vl-radius-xs);
     background-color: var(--vl-accent-soft);
-    border: 1px solid var(--vl-accent-border);
+    border: 0;
     color: var(--vl-accent);
     font-size: 12px;
     font-weight: 500;
   }
 
   .vl-combobox--sm .vl-combobox__chip {
-    height: 20px;
+    height: 21px;
     font-size: 11.5px;
   }
 
   .vl-combobox__chip--more {
-    background-color: var(--vl-surface);
-    border-color: var(--vl-border);
+    background-color: color-mix(in srgb, var(--vl-text) 7%, var(--vl-card));
     color: var(--vl-text-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -94,18 +105,19 @@
   .vl-combobox__input {
     flex: 1 1 80px;
     min-width: 60px;
-    height: 24px;
+    height: 26px;
+    padding: 0 2px;
     border: 0;
     background: transparent;
     color: var(--vl-text);
     font-family: var(--vl-font-ui);
-    font-size: var(--vl-font-size-sm);
+    font-size: var(--vl-font-size-md);
     outline: none;
   }
 
   .vl-combobox--sm .vl-combobox__input {
     height: 22px;
-    font-size: var(--vl-font-size-xs);
+    font-size: var(--vl-font-size-sm);
   }
 
   .vl-combobox__input::placeholder {
@@ -114,17 +126,17 @@
 
   .vl-combobox__clear {
     position: absolute;
-    right: 26px;
+    right: 28px;
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     padding: 0;
     border: 0;
-    border-radius: var(--vl-radius-xs);
+    border-radius: var(--vl-radius-pill);
     background: transparent;
     color: var(--vl-text-subtle);
     cursor: pointer;
@@ -136,13 +148,13 @@
   @media (hover: hover) {
     .vl-combobox__clear:hover {
       color: var(--vl-text);
-      background-color: var(--vl-surface);
+      background-color: var(--vl-hover);
     }
   }
 
   .vl-combobox__caret {
     position: absolute;
-    right: 8px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
@@ -156,7 +168,7 @@
   }
 
   .vl-combobox__empty {
-    padding: 12px 10px;
+    padding: 14px 10px;
     text-align: center;
     font-size: var(--vl-font-size-xs);
     color: var(--vl-text-muted);
@@ -165,10 +177,10 @@
   .vl-combobox__menu {
     position: fixed;
     z-index: var(--vl-z-popover);
-    padding: 4px;
+    padding: 6px;
     overflow-y: auto;
     border-radius: var(--vl-radius-card);
-    border: 1px solid var(--vl-border-strong);
+    border: 1px solid var(--vl-border);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     box-shadow: var(--vl-shadow-popover);
@@ -182,7 +194,7 @@
   }
 
   .vl-combobox__group-label {
-    padding: 6px 8px 4px;
+    padding: 6px 10px 4px;
     font-size: 11px;
     font-weight: 600;
     color: var(--vl-text-subtle);
@@ -195,7 +207,7 @@
     justify-content: space-between;
     gap: 8px;
     width: 100%;
-    padding: 6px 8px;
+    padding: 7px 10px;
     border: 0;
     border-radius: var(--vl-radius-sm);
     background: transparent;

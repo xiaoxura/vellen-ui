@@ -7,8 +7,8 @@
     font-family: var(--vl-font-ui);
     font-variant-numeric: tabular-nums;
     color: var(--vl-text);
-    background-color: var(--vl-bg);
-    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-fill);
+    border: 1px solid transparent;
     cursor: pointer;
     user-select: none;
     text-align: left;
@@ -20,7 +20,7 @@
 
   .vl-date-trigger--xs {
     height: var(--vl-h-xs);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--vl-font-size-xs);
     border-radius: var(--vl-radius-sm);
     gap: 6px;
@@ -28,41 +28,46 @@
 
   .vl-date-trigger--sm {
     height: var(--vl-h-sm);
-    padding: 0 10px;
-    font-size: var(--vl-font-size-xs);
+    padding: 0 11px;
+    font-size: var(--vl-font-size-sm);
     border-radius: var(--vl-radius-control);
     gap: 6px;
   }
 
   .vl-date-trigger--md {
     height: var(--vl-h-md);
-    padding: 0 10px;
-    font-size: var(--vl-font-size-sm);
+    padding: 0 14px;
+    font-size: var(--vl-font-size-md);
     border-radius: var(--vl-radius-control);
     gap: 8px;
   }
 
   @media (hover: hover) {
-    .vl-date-trigger:hover:not(:disabled) {
-      background-color: var(--vl-surface);
+    .vl-date-trigger:hover:not(:disabled):not([aria-expanded="true"]):not(:focus-visible):not(.vl-date-trigger--error) {
+      background-color: var(--vl-fill-hover);
     }
   }
 
   .vl-date-trigger[aria-expanded="true"],
   .vl-date-trigger:focus-visible {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-date-trigger--error {
-    border-color: var(--vl-danger);
+    background-color: color-mix(in srgb, var(--vl-danger) 7%, var(--vl-fill));
+    border-color: var(--vl-danger-border);
   }
 
   .vl-date-trigger--error[aria-expanded="true"],
   .vl-date-trigger--error:focus-visible {
+    background-color: var(--vl-card);
     border-color: var(--vl-danger);
-    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+    box-shadow: 0 0 0 3px var(--vl-danger-soft);
   }
 
   .vl-date-trigger:disabled {
@@ -94,25 +99,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--vl-radius-pill);
     color: var(--vl-text-subtle);
   }
 
   @media (hover: hover) {
     .vl-date-clear:hover {
       color: var(--vl-text);
-      background-color: var(--vl-surface-hover);
+      background-color: var(--vl-hover);
     }
   }
 
   .vl-date-popover {
     position: fixed;
     z-index: var(--vl-z-popover);
-    padding: 10px;
+    padding: 12px;
     border-radius: var(--vl-radius-card);
-    border: 1px solid var(--vl-border-strong);
+    border: 1px solid var(--vl-border);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     box-shadow: var(--vl-shadow-popover);
@@ -145,8 +150,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border: 0;
     border-radius: var(--vl-radius-sm);
@@ -164,7 +169,7 @@
   }
 
   .vl-date-title-btn {
-    padding: 3px 8px;
+    padding: 4px 10px;
     border: 0;
     border-radius: var(--vl-radius-sm);
     background: transparent;
@@ -183,7 +188,7 @@
 
   .vl-date-weekdays {
     display: grid;
-    grid-template-columns: repeat(7, 32px);
+    grid-template-columns: repeat(7, 34px);
     gap: 2px;
     margin-bottom: 4px;
   }
@@ -199,12 +204,12 @@
 
   .vl-date-grid {
     display: grid;
-    grid-template-columns: repeat(7, 32px);
+    grid-template-columns: repeat(7, 34px);
     gap: 2px;
   }
 
   .vl-date-cell {
-    height: 30px;
+    height: 32px;
     border: 1px solid transparent;
     border-radius: var(--vl-radius-sm);
     background: transparent;
@@ -223,7 +228,7 @@
   }
 
   .vl-date-cell--today {
-    border-color: var(--vl-accent-border);
+    background-color: var(--vl-accent-soft);
     color: var(--vl-accent);
     font-weight: 600;
   }
@@ -249,13 +254,13 @@
 
   .vl-month-grid {
     display: grid;
-    grid-template-columns: repeat(3, 72px);
+    grid-template-columns: repeat(3, 76px);
     gap: 6px;
     padding: 4px 0;
   }
 
   .vl-month-cell {
-    height: 34px;
+    height: 36px;
     border: 1px solid transparent;
     border-radius: var(--vl-radius-sm);
     background: transparent;
@@ -283,7 +288,7 @@
   }
 
   .vl-time-panel {
-    width: 212px;
+    width: 216px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -291,21 +296,26 @@
 
   .vl-time-input {
     width: 100%;
-    height: 30px;
-    padding: 0 8px;
+    height: 34px;
+    padding: 0 10px;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     font-family: var(--vl-font-code);
     font-size: 13px;
     text-align: center;
+    transition:
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-time-input:focus {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow: 0 0 0 3px var(--vl-accent-soft);
   }
 
   .vl-time-cols {
@@ -325,7 +335,7 @@
   }
 
   .vl-time-opt {
-    height: 26px;
+    height: 28px;
     border: 0;
     border-radius: var(--vl-radius-xs);
     background: transparent;
@@ -358,7 +368,7 @@
   }
 
   .vl-date-foot-btn {
-    padding: 3px 8px;
+    padding: 4px 10px;
     border: 0;
     border-radius: var(--vl-radius-xs);
     background: transparent;

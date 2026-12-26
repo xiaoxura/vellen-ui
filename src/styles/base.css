@@ -6,8 +6,8 @@
   .vl-focusable:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 1px var(--vl-bg),
-      0 0 0 3px var(--vl-accent);
+      0 0 0 1.5px var(--vl-bg),
+      0 0 0 3.5px var(--vl-accent);
   }
 
   .vl-sr-only {
@@ -50,5 +50,46 @@
 
   .vl-tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Continuous curvature superellipse progressive enhancement for non-pill rounded rectangles */
+  @supports (corner-shape: superellipse(1.75)) {
+    .vl-btn:not(.vl-btn--pill),
+    .vl-input:not(.vl-input--grouped),
+    .vl-textarea,
+    .vl-input-group,
+    .vl-select,
+    .vl-combobox,
+    .vl-number,
+    .vl-pin__cell,
+    .vl-date-trigger,
+    .vl-color-trigger,
+    .vl-color-trigger__swatch,
+    .vl-segmented,
+    .vl-segmented__pill,
+    .vl-segmented__item,
+    .vl-card,
+    .vl-table-wrap,
+    .vl-group,
+    .vl-accordion:not(.vl-accordion--plain),
+    .vl-alert,
+    .vl-codeblock,
+    .vl-dl:not(.vl-dl--plain),
+    .vl-empty,
+    .vl-filedrop__zone,
+    .vl-filedrop__item,
+    .vl-radio-card,
+    .vl-popover,
+    .vl-select-menu,
+    .vl-combobox__menu,
+    .vl-date-popover,
+    .vl-color-popover,
+    .vl-menu,
+    .vl-dialog-panel,
+    .vl-cmd-panel,
+    .vl-toast,
+    .vl-tooltip {
+      corner-shape: superellipse(1.75);
+    }
   }
 }

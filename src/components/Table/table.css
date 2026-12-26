@@ -54,17 +54,17 @@
 
   .vl-table--dense th,
   .vl-table--dense td {
-    padding: 6px 12px;
+    padding: 8px 14px;
     font-size: var(--vl-font-size-xs);
   }
 
   .vl-table thead th {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 500;
     color: var(--vl-text-subtle);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     white-space: nowrap;
-    background-color: color-mix(in srgb, var(--vl-surface) 58%, var(--vl-card));
+    background-color: transparent;
     border-bottom: 1px solid var(--vl-border);
   }
 
@@ -72,7 +72,7 @@
     position: sticky;
     top: 0;
     z-index: 2;
-    background-color: color-mix(in srgb, var(--vl-surface) 78%, var(--vl-card));
+    background-color: var(--vl-card);
     box-shadow: 0 1px 0 var(--vl-border);
   }
 
@@ -86,7 +86,7 @@
   }
 
   .vl-table--striped tbody tr:nth-child(even) {
-    background-color: color-mix(in srgb, var(--vl-surface) 45%, transparent);
+    background-color: color-mix(in srgb, var(--vl-fill) 42%, transparent);
   }
 
   .vl-table tbody tr[data-selected="true"] {
@@ -125,7 +125,7 @@
 
   .vl-table th.vl-table__check-col,
   .vl-table td.vl-table__check-col {
-    width: 40px;
+    width: 44px;
     padding-right: 4px;
     text-align: center;
   }
@@ -178,7 +178,7 @@
 
   /* —— Structured Empty State —— */
   .vl-table td.vl-table__empty {
-    padding: 32px 16px;
+    padding: 36px 20px;
     text-align: center;
     color: var(--vl-text-muted);
     font-size: var(--vl-font-size-xs);

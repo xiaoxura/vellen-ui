@@ -1,25 +1,25 @@
 /* ==========================================================================
  * vellen-ui · Semantic Design Tokens
- * Crisp paper-and-ink engineering aesthetic: pure canvas, subtle surfaces,
- * sharp disciplined radii, three-tier typography, color-mix() derivation.
+ * Warm flat paper-and-ink aesthetic: soft four-tier lightness hierarchy,
+ * borderless Filled Well controls, generous superellipse radii, color-mix() derivation.
  * ========================================================================== */
 
 :root {
   color-scheme: light;
 
   /* —— Core 6 Palette Inputs (default: Qingxing 清行) —— */
-  --vl-accent: #0169CC;
+  --vl-accent: #2563EB;
   --vl-accent-fg: #FFFFFF;
-  --vl-bg: #FFFFFF;
-  --vl-text: #0D0D0D;
-  --vl-surface: #F7F7F7;
-  --vl-code-bg: #F0F0F0;
+  --vl-bg: #F9F9FB;
+  --vl-text: #14151A;
+  --vl-surface: #FDFDFE;
+  --vl-code-bg: #F1F2F6;
   --vl-sidebar: #FFFFFF;
 
   /* —— Status Palette —— */
   --vl-verified: #0F766E;
   --vl-warning: #B45309;
-  --vl-danger: #C2410C;
+  --vl-danger: #C92A2A;
   --vl-status-fg: #FFFFFF;
 
   /* —— Three-Tier Typography (UI Sans × Editorial Serif × Maple Mono Code) —— */
@@ -40,34 +40,34 @@
   --vl-leading-ui: 1.5;
   --vl-leading-prose: 1.65;
 
-  /* —— Density & Sharp Engineering Geometry (default: compact) —— */
+  /* —— Density & Warm Geometry (default: comfortable) —— */
   --vl-h-xs: 28px;
   --vl-h-sm: 32px;
-  --vl-h-md: 36px;
-  --vl-h-lg: 44px;
+  --vl-h-md: 40px;
+  --vl-h-lg: 48px;
 
-  --vl-pad-card: 16px;
-  --vl-pad-card-header: 13px 16px;
-  --vl-table-cell-pad: 9px 14px;
-  --vl-row-pad: 11px 14px;
+  --vl-pad-card: 20px;
+  --vl-pad-card-header: 16px 20px;
+  --vl-table-cell-pad: 13px 20px;
+  --vl-row-pad: 14px 18px;
 
-  --vl-radius-xs: 4px;
-  --vl-radius-sm: 5px;
-  --vl-radius-control: 6px;
-  --vl-radius-card: 8px;
-  --vl-radius-panel: 10px;
-  --vl-radius-stage: 12px;
+  --vl-radius-xs: 6px;
+  --vl-radius-sm: 9px;
+  --vl-radius-control: 12px;
+  --vl-radius-card: 18px;
+  --vl-radius-panel: 22px;
+  --vl-radius-stage: 26px;
   --vl-radius-pill: 9999px;
 
-  /* —— Restraint Paper Elevation & Hairlines —— */
-  --vl-hi: rgb(255 255 255 / 0.7);
-  --vl-shadow-control: 0 1px 2px rgb(0 0 0 / 0.06);
-  --vl-shadow-card: 0 1px 2px rgb(0 0 0 / 0.03), 0 1px 1px rgb(0 0 0 / 0.02);
-  --vl-shadow-card-hover: 0 4px 14px -6px rgb(0 0 0 / 0.12);
-  --vl-shadow-popover: 0 10px 28px -10px rgb(0 0 0 / 0.20), 0 2px 6px -2px rgb(0 0 0 / 0.08);
-  --vl-shadow-dialog: 0 24px 48px -12px rgb(0 0 0 / 0.28), 0 4px 12px -4px rgb(0 0 0 / 0.10);
-  --vl-shadow-toast: 0 12px 32px -12px rgb(0 0 0 / 0.32), 0 2px 8px -2px rgb(0 0 0 / 0.08);
-  --vl-scrim: rgb(0 0 0 / 0.45);
+  /* —— Diffuse Paper Elevation & Hairlines —— */
+  --vl-hi: rgb(255 255 255 / 0.78);
+  --vl-shadow-control: 0 1px 2px rgb(15 18 28 / 0.04);
+  --vl-shadow-card: 0 2px 10px -4px rgb(15 18 28 / 0.04), 0 1px 2px rgb(15 18 28 / 0.02);
+  --vl-shadow-card-hover: 0 8px 22px -8px rgb(15 18 28 / 0.09), 0 2px 6px -2px rgb(15 18 28 / 0.04);
+  --vl-shadow-popover: 0 14px 36px -10px rgb(15 18 28 / 0.12), 0 3px 10px -3px rgb(15 18 28 / 0.05);
+  --vl-shadow-dialog: 0 24px 54px -14px rgb(15 18 28 / 0.18), 0 6px 16px -6px rgb(15 18 28 / 0.07);
+  --vl-shadow-toast: 0 14px 36px -10px rgb(15 18 28 / 0.14), 0 3px 10px -3px rgb(15 18 28 / 0.06);
+  --vl-scrim: rgb(15 18 28 / 0.36);
 
   /* —— Z-Index Layers —— */
   --vl-z-popover: 100;
@@ -77,80 +77,127 @@
 
   /* —— Derived Semantic Tokens (Light Mode · WCAG AA >= 4.5:1 Verified) —— */
   --vl-text-muted: color-mix(in srgb, var(--vl-text) 72%, var(--vl-bg));
-  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 62%, var(--vl-bg));
-  --vl-border: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
-  --vl-border-strong: color-mix(in srgb, var(--vl-text) 22%, var(--vl-bg));
-  --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 11%, var(--vl-bg));
-  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 30%, var(--vl-bg));
+  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 63%, var(--vl-bg));
+  --vl-border: color-mix(in srgb, var(--vl-text) 6.5%, var(--vl-bg));
+  --vl-border-strong: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
+  --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 10%, var(--vl-bg));
+  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 26%, var(--vl-bg));
   --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, var(--vl-text));
-  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 5%, var(--vl-surface));
-  --vl-hover: color-mix(in srgb, var(--vl-text) 5%, transparent);
-  --vl-card: var(--vl-bg);
-  --vl-card-elevated: color-mix(in srgb, var(--vl-bg) 94%, var(--vl-surface));
-  --vl-well: var(--vl-surface);
-  --vl-well-2: color-mix(in srgb, var(--vl-text) 13%, var(--vl-surface));
+  --vl-card: var(--vl-card-bg, color-mix(in srgb, var(--vl-bg) 16%, #FFFFFF));
+  --vl-card-elevated: #FFFFFF;
+  --vl-fill: color-mix(in srgb, var(--vl-text) 5.5%, var(--vl-bg));
+  --vl-fill-hover: color-mix(in srgb, var(--vl-text) 8.5%, var(--vl-bg));
+  --vl-well: var(--vl-fill);
+  --vl-well-hover: var(--vl-fill-hover);
+  --vl-well-2: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
+  --vl-ink: color-mix(in srgb, var(--vl-text) 96%, var(--vl-bg));
+  --vl-ink-fg: #FFFFFF;
+  --vl-ink-hover: color-mix(in srgb, var(--vl-text) 84%, var(--vl-bg));
+  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 5%, var(--vl-card-elevated));
+  --vl-hover: color-mix(in srgb, var(--vl-text) 4.5%, transparent);
 
-  --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 11%, var(--vl-bg));
-  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 28%, var(--vl-bg));
-  --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 11%, var(--vl-bg));
-  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 28%, var(--vl-bg));
-  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 12%, var(--vl-bg));
-  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 34%, var(--vl-bg));
+  --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 10%, var(--vl-bg));
+  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 24%, var(--vl-bg));
+  --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 10%, var(--vl-bg));
+  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 24%, var(--vl-bg));
+  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 10%, var(--vl-bg));
+  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 28%, var(--vl-bg));
 
-  --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 8%, var(--vl-bg));
+  --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 7%, var(--vl-bg));
   --vl-skeleton-shine: color-mix(in srgb, var(--vl-text) 2%, var(--vl-bg));
 }
 
-/* —— Comfortable Density Preset (spacious editorial / touch apps) —— */
+/* —— Comfortable Density Preset (explicit subtree override) —— */
 [data-vl-density="comfortable"],
 [data-density="comfortable"] {
-  --vl-h-xs: 32px;
-  --vl-h-sm: 36px;
-  --vl-h-md: 42px;
+  --vl-h-xs: 28px;
+  --vl-h-sm: 32px;
+  --vl-h-md: 40px;
   --vl-h-lg: 48px;
 
   --vl-pad-card: 20px;
   --vl-pad-card-header: 16px 20px;
-  --vl-table-cell-pad: 12px 16px;
+  --vl-table-cell-pad: 13px 20px;
   --vl-row-pad: 14px 18px;
+
+  --vl-radius-xs: 6px;
+  --vl-radius-sm: 9px;
+  --vl-radius-control: 12px;
+  --vl-radius-card: 18px;
+  --vl-radius-panel: 22px;
+  --vl-radius-stage: 26px;
+}
+
+/* —— Compact Density Preset (high-density engineering / inspector panels) —— */
+[data-vl-density="compact"],
+[data-density="compact"] {
+  --vl-h-xs: 26px;
+  --vl-h-sm: 30px;
+  --vl-h-md: 36px;
+  --vl-h-lg: 42px;
+
+  --vl-pad-card: 16px;
+  --vl-pad-card-header: 13px 16px;
+  --vl-table-cell-pad: 9px 14px;
+  --vl-row-pad: 11px 14px;
 
   --vl-radius-xs: 5px;
   --vl-radius-sm: 7px;
-  --vl-radius-control: 9px;
-  --vl-radius-card: 12px;
-  --vl-radius-panel: 14px;
-  --vl-radius-stage: 16px;
+  --vl-radius-control: 10px;
+  --vl-radius-card: 14px;
+  --vl-radius-panel: 18px;
+  --vl-radius-stage: 20px;
 }
 
 /* —— Derived Semantic Tokens (Dark Mode) —— */
 [data-color-mode="dark"],
-[data-vl-color-mode="dark"] {
+[data-vl-color-mode="dark"],
+:is(
+  [data-vl-theme="wuye"],
+  [data-theme="wuye"],
+  [data-vl-theme="wenji"],
+  [data-theme="wenji"],
+  [data-vl-theme="huabu"],
+  [data-theme="huabu"],
+  [data-vl-theme="tanye"],
+  [data-theme="tanye"]
+):not([data-color-mode="light"]):not([data-vl-color-mode="light"]) {
   color-scheme: dark;
-  --vl-hi: rgb(255 255 255 / 0.06);
-  --vl-shadow-card: 0 1px 3px rgb(0 0 0 / 0.28);
+  --vl-hi: rgb(255 255 255 / 0.05);
+  --vl-shadow-card: 0 4px 16px -6px rgb(0 0 0 / 0.32);
+  --vl-shadow-card-hover: 0 10px 26px -8px rgb(0 0 0 / 0.45);
+  --vl-shadow-popover: 0 16px 40px -10px rgb(0 0 0 / 0.52);
+  --vl-shadow-dialog: 0 28px 60px -14px rgb(0 0 0 / 0.62);
+  --vl-shadow-toast: 0 16px 40px -10px rgb(0 0 0 / 0.55);
+  --vl-scrim: rgb(0 0 0 / 0.60);
+
   --vl-text-muted: color-mix(in srgb, var(--vl-text) 74%, var(--vl-bg));
   --vl-text-subtle: color-mix(in srgb, var(--vl-text) 60%, var(--vl-bg));
-  --vl-border: color-mix(in srgb, var(--vl-text) 15%, var(--vl-bg));
-  --vl-border-strong: color-mix(in srgb, var(--vl-text) 26%, var(--vl-bg));
+  --vl-border: color-mix(in srgb, var(--vl-text) 10%, var(--vl-bg));
+  --vl-border-strong: color-mix(in srgb, var(--vl-text) 18%, var(--vl-bg));
   --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
-  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 36%, var(--vl-bg));
+  --vl-accent-border: color-mix(in srgb, var(--vl-accent) 34%, var(--vl-bg));
   --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, #FFFFFF);
-  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 8%, var(--vl-surface));
+  --vl-card: var(--vl-card-bg, color-mix(in srgb, var(--vl-text) 5%, var(--vl-surface)));
+  --vl-card-elevated: color-mix(in srgb, var(--vl-text) 9%, var(--vl-surface));
+  --vl-fill: color-mix(in srgb, var(--vl-text) 8%, var(--vl-surface));
+  --vl-fill-hover: color-mix(in srgb, var(--vl-text) 12%, var(--vl-surface));
+  --vl-well: var(--vl-fill);
+  --vl-well-hover: var(--vl-fill-hover);
+  --vl-well-2: color-mix(in srgb, var(--vl-text) 18%, var(--vl-surface));
+  --vl-ink: var(--vl-text);
+  --vl-ink-fg: var(--vl-bg);
+  --vl-ink-hover: color-mix(in srgb, var(--vl-text) 86%, var(--vl-bg));
+  --vl-surface-hover: color-mix(in srgb, var(--vl-text) 8%, var(--vl-card-elevated));
   --vl-hover: color-mix(in srgb, var(--vl-text) 6%, transparent);
-  --vl-card: color-mix(in srgb, var(--vl-surface) 72%, var(--vl-bg));
-  --vl-card-elevated: var(--vl-surface);
-  --vl-well: var(--vl-surface);
-  --vl-well-2: color-mix(in srgb, var(--vl-text) 16%, var(--vl-surface));
 
   --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 16%, var(--vl-bg));
-  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 34%, var(--vl-bg));
+  --vl-verified-border: color-mix(in srgb, var(--vl-verified) 32%, var(--vl-bg));
   --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 16%, var(--vl-bg));
-  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 34%, var(--vl-bg));
-  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 17%, var(--vl-bg));
-  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 38%, var(--vl-bg));
+  --vl-warning-border: color-mix(in srgb, var(--vl-warning) 32%, var(--vl-bg));
+  --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 16%, var(--vl-bg));
+  --vl-danger-border: color-mix(in srgb, var(--vl-danger) 36%, var(--vl-bg));
 
   --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 9%, var(--vl-bg));
   --vl-skeleton-shine: color-mix(in srgb, var(--vl-text) 17%, var(--vl-bg));
-  --vl-shadow-card-hover: 0 8px 24px -8px rgb(0 0 0 / 0.45);
-  --vl-scrim: rgb(0 0 0 / 0.62);
 }

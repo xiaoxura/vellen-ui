@@ -27,9 +27,9 @@ export interface ColorPickerProps
 }
 
 export const DEFAULT_COLOR_PRESETS: readonly string[] = [
-  '#0169CC', '#0969DA', '#2B5B84', '#3B5BDB', '#5B8DEF', '#38BDF8', '#0E7490', '#1F6E58',
-  '#0F766E', '#6D28D9', '#B45309', '#C83E2B', '#C2410C', '#E11D48', '#18181B', '#475569',
-  '#FFFFFF', '#FAF8F5', '#F7F7F7', '#F0F0F0', '#1E2128', '#161B22', '#12151C', '#0D0D0D',
+  '#2563EB', '#0969DA', '#2B5B84', '#3B5BDB', '#58A6FF', '#38BDF8', '#0E7490', '#1F6E58',
+  '#0F766E', '#6D28D9', '#B85814', '#C83E2B', '#B8522E', '#C92A2A', '#1B1C22', '#475569',
+  '#FFFFFF', '#F9F9FB', '#F7F5F0', '#ECECEF', '#1E2430', '#141920', '#0E1116', '#0B0C0E',
 ] as const
 
 const POPOVER_WIDTH = 244

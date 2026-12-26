@@ -271,3 +271,15 @@ export function InboxIcon({ size = 22, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function DensityIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <path d="M4 4h16" />
+      <path d="M4 20h16" />
+      <path d="m9 9 3-3 3 3" />
+      <path d="m9 15 3 3 3-3" />
+      <path d="M12 6v12" />
+    </svg>
+  )
+}

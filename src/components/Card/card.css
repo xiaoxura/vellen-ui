@@ -16,7 +16,7 @@
 
   .vl-card--elevated {
     background-color: var(--vl-card-elevated);
-    border-color: var(--vl-border-strong);
+    border-color: var(--vl-border);
     box-shadow: inset 0 1px 0 var(--vl-hi), var(--vl-shadow-card-hover);
   }
 
@@ -52,24 +52,24 @@
   }
 
   .vl-card__footer {
-    padding: 11px var(--vl-pad-card);
+    padding: 13px var(--vl-pad-card);
     border-top: 1px solid var(--vl-border);
-    background-color: color-mix(in srgb, var(--vl-surface) 55%, var(--vl-card));
+    background-color: transparent;
     border-bottom-left-radius: calc(var(--vl-radius-card) - 1px);
     border-bottom-right-radius: calc(var(--vl-radius-card) - 1px);
   }
 
   /* —— Padding Modifiers —— */
   .vl-card--pad-sm > .vl-card__header {
-    padding: 10px 14px;
+    padding: 12px 16px;
   }
 
   .vl-card--pad-sm > .vl-card__content {
-    padding: 12px 14px;
+    padding: 14px 16px;
   }
 
   .vl-card--pad-sm > .vl-card__footer {
-    padding: 9px 14px;
+    padding: 10px 16px;
   }
 
   .vl-card--pad-none {

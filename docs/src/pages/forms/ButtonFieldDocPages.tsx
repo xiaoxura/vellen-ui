@@ -23,15 +23,21 @@ import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '
 const BUTTON_PROPS: PropRow[] = [
   {
     name: 'variant',
-    type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'subtle' | 'danger'",
+    type: "'primary' | 'accent' | 'secondary' | 'outline' | 'ghost' | 'subtle' | 'danger'",
     default: "'primary'",
-    description: '视觉层级变体：主强调、次级表面、描边、幽灵无底、柔强调与危险警示。',
+    description: '视觉层级变体：深墨主按钮、品牌色强调、无框浅灰次按钮、描边、幽灵无底、柔强调与危险警示。',
   },
   {
     name: 'size',
     type: "'xs' | 'sm' | 'md' | 'lg' | 'icon'",
     default: "'md'",
-    description: '按钮尺寸档位（随全局 compact / comfortable 密度自动同步高度与圆角）；icon 为正方图标按钮。',
+    description: '按钮尺寸档位（随全局 comfortable / compact 密度自动同步高度与圆角）；icon 为正方图标按钮。',
+  },
+  {
+    name: 'pill',
+    type: 'boolean',
+    default: 'false',
+    description: '是否渲染为全圆角胶囊按钮（9999px）。',
   },
   {
     name: 'loading',

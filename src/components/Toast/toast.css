@@ -22,9 +22,9 @@
     width: fit-content;
     max-width: 100%;
     min-width: min(240px, 100%);
-    padding: 10px 14px;
-    border-radius: var(--vl-radius-panel);
-    border: 1px solid var(--vl-border-strong);
+    padding: 11px 16px;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     font-family: var(--vl-font-ui);
@@ -43,23 +43,23 @@
   }
 
   .vl-toast--success {
-    border-color: color-mix(in srgb, var(--vl-verified) 36%, var(--vl-border-strong));
-    background-color: color-mix(in srgb, var(--vl-verified) 9%, var(--vl-card-elevated));
+    border-color: color-mix(in srgb, var(--vl-verified) 20%, var(--vl-border));
+    background-color: color-mix(in srgb, var(--vl-verified) 6%, var(--vl-card-elevated));
   }
 
   .vl-toast--info {
-    border-color: color-mix(in srgb, var(--vl-accent) 36%, var(--vl-border-strong));
-    background-color: color-mix(in srgb, var(--vl-accent) 9%, var(--vl-card-elevated));
+    border-color: color-mix(in srgb, var(--vl-accent) 20%, var(--vl-border));
+    background-color: color-mix(in srgb, var(--vl-accent) 6%, var(--vl-card-elevated));
   }
 
   .vl-toast--warning {
-    border-color: color-mix(in srgb, var(--vl-warning) 40%, var(--vl-border-strong));
-    background-color: color-mix(in srgb, var(--vl-warning) 10%, var(--vl-card-elevated));
+    border-color: color-mix(in srgb, var(--vl-warning) 22%, var(--vl-border));
+    background-color: color-mix(in srgb, var(--vl-warning) 7%, var(--vl-card-elevated));
   }
 
   .vl-toast--error {
-    border-color: color-mix(in srgb, var(--vl-danger) 38%, var(--vl-border-strong));
-    background-color: color-mix(in srgb, var(--vl-danger) 9%, var(--vl-card-elevated));
+    border-color: color-mix(in srgb, var(--vl-danger) 22%, var(--vl-border));
+    background-color: color-mix(in srgb, var(--vl-danger) 6%, var(--vl-card-elevated));
   }
 
   .vl-toast__icon {
@@ -111,7 +111,7 @@
     margin-right: -4px;
     padding: 0;
     border: 0;
-    border-radius: var(--vl-radius-sm);
+    border-radius: var(--vl-radius-pill);
     background: transparent;
     color: var(--vl-text-muted);
     cursor: pointer;
@@ -123,7 +123,7 @@
   @media (hover: hover) {
     .vl-toast__close:hover {
       color: var(--vl-text);
-      background-color: var(--vl-surface);
+      background-color: var(--vl-hover);
     }
   }
 }

@@ -2,13 +2,22 @@ import React from 'react'
 import { cx } from '../../core/cx'
 import { CloseIcon, SpinnerIcon } from '../../core/icons'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'subtle' | 'danger'
+export type ButtonVariant =
+  | 'primary'
+  | 'accent'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'subtle'
+  | 'danger'
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon'
 export type ButtonStatus = 'idle' | 'loading' | 'success' | 'error'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
+  /** Render with full capsule pill corners (9999px). Default: false. */
+  pill?: boolean
   /** Shorthand for loading state (sets aria-busy and prevents clicks). */
   loading?: boolean
   /** Explicit state-morph transition: idle label slides up while status enters. */
@@ -30,6 +39,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       className,
       variant = 'primary',
       size = 'md',
+      pill = false,
       type = 'button',
       loading = false,
       status,
@@ -58,6 +68,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       'vl-btn vl-focusable',
       `vl-btn--${variant}`,
       `vl-btn--${size}`,
+      pill && 'vl-btn--pill',
       block && 'vl-btn--block',
       className,
     )

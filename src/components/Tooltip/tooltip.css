@@ -3,14 +3,14 @@
     position: fixed;
     z-index: var(--vl-z-tooltip);
     pointer-events: none;
-    padding: 5px 9px;
-    border-radius: var(--vl-radius-control);
-    background-color: color-mix(in srgb, var(--vl-text) 95%, var(--vl-bg));
-    color: var(--vl-bg);
-    border: 1px solid color-mix(in srgb, var(--vl-bg) 12%, transparent);
+    padding: 6px 11px;
+    border-radius: var(--vl-radius-sm);
+    background-color: var(--vl-ink);
+    color: var(--vl-ink-fg);
+    border: 0;
     box-shadow:
-      0 8px 22px -6px rgb(0 0 0 / 0.28),
-      0 2px 6px -2px rgb(0 0 0 / 0.14);
+      0 8px 22px -6px rgb(15 18 28 / 0.22),
+      0 2px 6px -2px rgb(15 18 28 / 0.10);
     font-family: var(--vl-font-ui);
     font-size: 12px;
     line-height: 1.35;
@@ -19,23 +19,25 @@
     max-width: min(280px, calc(100vw - 16px));
   }
 
-  [data-vl-color-mode="dark"] .vl-tooltip {
-    background-color: color-mix(in srgb, var(--vl-code-bg) 90%, var(--vl-text) 10%);
+  [data-vl-color-mode="dark"] .vl-tooltip,
+  [data-color-mode="dark"] .vl-tooltip {
+    background-color: var(--vl-card-elevated);
     color: var(--vl-text);
-    border-color: color-mix(in srgb, var(--vl-text) 20%, var(--vl-bg));
+    border: 1px solid var(--vl-border);
     box-shadow:
-      0 10px 26px -6px rgb(0 0 0 / 0.65),
-      0 2px 8px -2px rgb(0 0 0 / 0.42);
+      0 12px 28px -6px rgb(0 0 0 / 0.58),
+      0 2px 8px -2px rgb(0 0 0 / 0.36);
   }
 
   .vl-tooltip__sub {
     margin-top: 1px;
     font-size: 11px;
     font-weight: 400;
-    color: color-mix(in srgb, var(--vl-bg) 68%, transparent);
+    color: color-mix(in srgb, var(--vl-ink-fg) 68%, transparent);
   }
 
-  [data-vl-color-mode="dark"] .vl-tooltip__sub {
+  [data-vl-color-mode="dark"] .vl-tooltip__sub,
+  [data-color-mode="dark"] .vl-tooltip__sub {
     color: var(--vl-text-muted);
   }
 

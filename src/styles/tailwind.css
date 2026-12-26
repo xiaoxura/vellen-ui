@@ -14,11 +14,17 @@
   --color-subtle: var(--vl-text-subtle);
   --color-surface: var(--vl-surface);
   --color-surface-hover: var(--vl-surface-hover);
+  --color-fill: var(--vl-fill);
+  --color-fill-hover: var(--vl-fill-hover);
+  --color-well: var(--vl-well);
+  --color-ink: var(--vl-ink);
+  --color-ink-fg: var(--vl-ink-fg);
   --color-code: var(--vl-code-bg);
   --color-sidebar: var(--vl-sidebar);
   --color-border: var(--vl-border);
   --color-border-strong: var(--vl-border-strong);
   --color-card: var(--vl-card);
+  --color-card-elevated: var(--vl-card-elevated);
   --color-verified: var(--vl-verified);
   --color-warning: var(--vl-warning);
   --color-danger: var(--vl-danger);

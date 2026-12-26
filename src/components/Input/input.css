@@ -6,8 +6,8 @@
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-md);
     color: var(--vl-text);
-    background-color: var(--vl-bg);
-    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-fill);
+    border: 1px solid transparent;
     border-radius: var(--vl-radius-control);
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
@@ -17,18 +17,18 @@
 
   .vl-input {
     height: var(--vl-h-md);
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
   .vl-input--sm {
     height: var(--vl-h-sm);
-    padding: 0 10px;
+    padding: 0 11px;
     font-size: var(--vl-font-size-sm);
   }
 
   .vl-input--lg {
     height: var(--vl-h-lg);
-    padding: 0 14px;
+    padding: 0 16px;
     font-size: var(--vl-font-size-lg);
   }
 
@@ -38,19 +38,19 @@
   }
 
   .vl-textarea {
-    min-height: 88px;
-    padding: 10px 12px;
+    min-height: 92px;
+    padding: 11px 14px;
     line-height: var(--vl-leading-ui, 1.5);
     resize: vertical;
   }
 
   .vl-textarea--autoresize {
     resize: none;
-    min-height: 64px;
+    min-height: 68px;
   }
 
   .vl-textarea--with-count {
-    padding-bottom: 26px;
+    padding-bottom: 28px;
   }
 
   .vl-input::placeholder,
@@ -58,11 +58,21 @@
     color: var(--vl-text-subtle);
   }
 
+  @media (hover: hover) {
+    .vl-input:hover:not(:disabled):not(:focus):not(.vl-input--error):not(.vl-input--grouped),
+    .vl-textarea:hover:not(:disabled):not(:focus):not(.vl-textarea--error) {
+      background-color: var(--vl-fill-hover);
+    }
+  }
+
   .vl-input:focus,
   .vl-textarea:focus {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-input:disabled,
@@ -73,26 +83,28 @@
 
   .vl-input--error,
   .vl-textarea--error {
-    border-color: var(--vl-danger);
+    background-color: color-mix(in srgb, var(--vl-danger) 7%, var(--vl-fill));
+    border-color: var(--vl-danger-border);
   }
 
   .vl-input--error:focus,
   .vl-textarea--error:focus {
+    background-color: var(--vl-card);
     border-color: var(--vl-danger);
-    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+    box-shadow: 0 0 0 3px var(--vl-danger-soft);
   }
 
   /* —— Composite Input Group (leading / trailing / clearable) —— */
   .vl-input-group {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     width: 100%;
     height: var(--vl-h-md);
-    padding: 0 10px;
+    padding: 0 12px;
     border-radius: var(--vl-radius-control);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     cursor: text;
     transition:
@@ -103,28 +115,39 @@
 
   .vl-input-group--sm {
     height: var(--vl-h-sm);
-    padding: 0 8px;
-    gap: 5px;
+    padding: 0 10px;
+    gap: 6px;
   }
 
   .vl-input-group--lg {
     height: var(--vl-h-lg);
-    padding: 0 12px;
-    gap: 8px;
+    padding: 0 14px;
+    gap: 9px;
+  }
+
+  @media (hover: hover) {
+    .vl-input-group:hover:not(.vl-input-group--disabled):not(:focus-within):not(.vl-input-group--error) {
+      background-color: var(--vl-fill-hover);
+    }
   }
 
   .vl-input-group:focus-within {
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-input-group--error {
-    border-color: var(--vl-danger);
+    background-color: color-mix(in srgb, var(--vl-danger) 7%, var(--vl-fill));
+    border-color: var(--vl-danger-border);
   }
 
   .vl-input-group--error:focus-within {
+    background-color: var(--vl-card);
     border-color: var(--vl-danger);
-    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+    box-shadow: 0 0 0 3px var(--vl-danger-soft);
   }
 
   .vl-input-group--disabled {
@@ -144,6 +167,7 @@
   }
 
   .vl-input.vl-input--grouped:focus {
+    background: transparent;
     border-color: transparent;
     box-shadow: none;
   }
@@ -167,11 +191,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     padding: 0;
     border: 0;
-    border-radius: var(--vl-radius-xs);
+    border-radius: var(--vl-radius-pill);
     background: transparent;
     color: var(--vl-text-subtle);
     cursor: pointer;
@@ -184,7 +208,7 @@
   @media (hover: hover) {
     .vl-input-group__clear:hover {
       color: var(--vl-text);
-      background-color: var(--vl-surface);
+      background-color: var(--vl-hover);
     }
   }
 
@@ -196,8 +220,8 @@
 
   .vl-textarea__count {
     position: absolute;
-    right: 10px;
-    bottom: 7px;
+    right: 12px;
+    bottom: 8px;
     font-family: var(--vl-font-code);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
@@ -218,7 +242,7 @@
   }
 
   .vl-secret-input {
-    padding-right: 36px;
+    padding-right: 40px;
   }
 
   .vl-secret-input--masked {
@@ -227,14 +251,14 @@
 
   .vl-secret-toggle {
     position: absolute;
-    right: 6px;
+    right: 7px;
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border: 0;
     border-radius: var(--vl-radius-xs);
@@ -249,7 +273,7 @@
   @media (hover: hover) {
     .vl-secret-toggle:hover:not(:disabled) {
       color: var(--vl-text);
-      background-color: var(--vl-surface);
+      background-color: var(--vl-hover);
     }
   }
 

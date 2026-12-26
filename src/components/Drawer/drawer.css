@@ -5,7 +5,7 @@
     z-index: var(--vl-z-dialog);
     display: flex;
     background-color: var(--vl-scrim);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(5px);
     animation: vl-backdrop-in var(--vl-dur-3) var(--vl-ease-out) both;
   }
 
@@ -23,19 +23,19 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    background-color: var(--vl-bg);
+    background-color: var(--vl-card);
     color: var(--vl-text);
     box-shadow: var(--vl-shadow-dialog);
     outline: none;
   }
 
   .vl-drawer-panel--right {
-    border-left: 1px solid var(--vl-border-strong);
+    border-left: 1px solid var(--vl-border);
     animation: vl-drawer-in-right var(--vl-dur-4) var(--vl-ease-out) both;
   }
 
   .vl-drawer-panel--left {
-    border-right: 1px solid var(--vl-border-strong);
+    border-right: 1px solid var(--vl-border);
     animation: vl-drawer-in-left var(--vl-dur-4) var(--vl-ease-out) both;
   }
 
@@ -50,22 +50,22 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 14px;
-    padding: 16px 20px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--vl-border);
   }
 
   .vl-drawer__title {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--vl-text);
   }
 
   .vl-drawer__description {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
     font-size: var(--vl-font-size-xs);
     color: var(--vl-text-muted);
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .vl-drawer__actions {
@@ -79,11 +79,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border: 0;
-    border-radius: var(--vl-radius-sm);
+    border-radius: var(--vl-radius-pill);
     background: transparent;
     color: var(--vl-text-muted);
     cursor: pointer;
@@ -95,7 +95,7 @@
   @media (hover: hover) {
     .vl-drawer__close:hover:not(:disabled) {
       color: var(--vl-text);
-      background-color: var(--vl-surface);
+      background-color: var(--vl-fill);
     }
   }
 
@@ -107,7 +107,7 @@
   .vl-drawer__body {
     flex: 1 1 auto;
     min-height: 0;
-    padding: 20px;
+    padding: 20px 22px;
     overflow-y: auto;
   }
 
@@ -116,10 +116,10 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
-    padding: 12px 20px;
+    gap: 10px;
+    padding: 14px 22px 18px;
     border-top: 1px solid var(--vl-border);
-    background-color: color-mix(in srgb, var(--vl-surface) 80%, var(--vl-bg));
+    background-color: transparent;
   }
 }
 

@@ -3,11 +3,11 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 26px;
-    padding: 0 9px;
+    height: 28px;
+    padding: 0 11px;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border);
-    background-color: var(--vl-surface);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-xs);
@@ -22,8 +22,8 @@
   }
 
   .vl-tag--sm {
-    height: 22px;
-    padding: 0 7px;
+    height: 24px;
+    padding: 0 8px;
     gap: 4px;
     font-size: 11px;
     border-radius: var(--vl-radius-xs);
@@ -36,7 +36,7 @@
   }
 
   .vl-tag--clickable.vl-tag--closable {
-    padding-right: 6px;
+    padding-right: 7px;
   }
 
   .vl-tag--sm.vl-tag--clickable.vl-tag--closable {
@@ -48,7 +48,7 @@
     align-items: center;
     gap: 5px;
     height: 100%;
-    padding: 0 9px;
+    padding: 0 11px;
     border: 0;
     border-radius: inherit;
     background: transparent;
@@ -61,7 +61,7 @@
 
   .vl-tag--sm .vl-tag__action {
     gap: 4px;
-    padding: 0 7px;
+    padding: 0 8px;
   }
 
   .vl-tag--closable .vl-tag__action {
@@ -83,8 +83,8 @@
 
   @media (hover: hover) {
     .vl-tag--clickable:hover {
-      background-color: var(--vl-surface-hover);
-      border-color: var(--vl-border-strong);
+      background-color: var(--vl-fill-hover);
+      border-color: transparent;
     }
   }
 
@@ -92,25 +92,33 @@
   .vl-tag[aria-pressed="true"],
   .vl-tag[data-selected="true"] {
     background-color: var(--vl-accent-soft);
-    border-color: var(--vl-accent-border);
+    border-color: transparent;
     color: var(--vl-accent);
+  }
+
+  @media (hover: hover) {
+    .vl-tag--clickable.vl-tag--accent:hover,
+    .vl-tag--clickable[aria-pressed="true"]:hover,
+    .vl-tag--clickable[data-selected="true"]:hover {
+      background-color: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+    }
   }
 
   .vl-tag--verified {
     background-color: var(--vl-verified-soft);
-    border-color: var(--vl-verified-border);
+    border-color: transparent;
     color: var(--vl-verified);
   }
 
   .vl-tag--warning {
     background-color: var(--vl-warning-soft);
-    border-color: var(--vl-warning-border);
+    border-color: transparent;
     color: var(--vl-warning);
   }
 
   .vl-tag--danger {
     background-color: var(--vl-danger-soft);
-    border-color: var(--vl-danger-border);
+    border-color: transparent;
     color: var(--vl-danger);
   }
 
@@ -123,7 +131,7 @@
     margin-right: -3px;
     padding: 0;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--vl-radius-pill);
     background: transparent;
     color: currentColor;
     opacity: 0.65;

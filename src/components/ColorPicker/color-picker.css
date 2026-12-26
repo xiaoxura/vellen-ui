@@ -4,21 +4,22 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 3px;
+    padding: 4px;
     border-radius: var(--vl-radius-control);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     cursor: pointer;
     flex-shrink: 0;
     transition:
+      background-color var(--vl-dur-2) var(--vl-ease-out),
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
       transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
   }
 
   .vl-color-trigger--sm {
-    width: var(--vl-h-xs);
-    height: var(--vl-h-xs);
+    width: var(--vl-h-sm);
+    height: var(--vl-h-sm);
   }
 
   .vl-color-trigger--md {
@@ -26,14 +27,25 @@
     height: var(--vl-h-md);
   }
 
+  @media (hover: hover) {
+    .vl-color-trigger:hover:not(:disabled):not([aria-expanded="true"]):not(:focus-visible) {
+      background-color: var(--vl-fill-hover);
+    }
+  }
+
   .vl-color-trigger:active:not(:disabled) {
     transform: scale(0.94);
     transition-duration: var(--vl-dur-1);
   }
 
-  .vl-color-trigger[aria-expanded="true"] {
+  .vl-color-trigger[aria-expanded="true"],
+  .vl-color-trigger:focus-visible {
+    outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-color-trigger:disabled {
@@ -44,17 +56,17 @@
   .vl-color-trigger__swatch {
     width: 100%;
     height: 100%;
-    border-radius: calc(var(--vl-radius-control) - 2px);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    border-radius: calc(var(--vl-radius-control) - 3px);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
   }
 
   .vl-color-popover {
     position: fixed;
     z-index: var(--vl-z-popover);
-    width: 244px;
-    padding: 12px;
+    width: 248px;
+    padding: 14px;
     border-radius: var(--vl-radius-card);
-    border: 1px solid var(--vl-border-strong);
+    border: 1px solid var(--vl-border);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     box-shadow: var(--vl-shadow-popover);
@@ -84,7 +96,7 @@
     aspect-ratio: 1;
     padding: 0;
     border-radius: var(--vl-radius-xs);
-    border: 1px solid rgb(128 128 128 / 0.28);
+    border: 1px solid rgb(128 128 128 / 0.18);
     cursor: pointer;
     transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
   }
@@ -97,7 +109,7 @@
 
   .vl-color-swatch[aria-pressed="true"] {
     box-shadow:
-      0 0 0 1.5px var(--vl-bg),
+      0 0 0 1.5px var(--vl-card-elevated),
       0 0 0 3px var(--vl-accent);
   }
 
@@ -112,21 +124,26 @@
   .vl-color-hex {
     flex: 1 1 auto;
     min-width: 0;
-    height: 28px;
-    padding: 0 8px;
+    height: 30px;
+    padding: 0 10px;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     font-family: var(--vl-font-code);
     font-size: 12px;
     text-transform: uppercase;
+    transition:
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-color-hex:focus {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow: 0 0 0 3px var(--vl-accent-soft);
   }
 
   .vl-color-native-btn {
@@ -134,11 +151,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-surface);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text-muted);
     cursor: pointer;
     flex-shrink: 0;
@@ -148,7 +165,7 @@
   @media (hover: hover) {
     .vl-color-native-btn:hover {
       color: var(--vl-text);
-      background-color: var(--vl-surface-hover);
+      background-color: var(--vl-fill-hover);
     }
   }
 

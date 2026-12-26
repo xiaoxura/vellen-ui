@@ -79,8 +79,8 @@ const PROVIDER_PROPS: PropRow[] = [
   {
     name: 'defaultDensity',
     type: "'compact' | 'comfortable'",
-    default: "'compact'",
-    description: '控件高度、圆角与容器内边距几何档位（36px 紧凑工程台 vs 42px 舒展阅读应用）。',
+    default: "'comfortable'",
+    description: '控件高度、圆角与容器内边距几何档位（默认 40px 舒展标准档 vs 36px 紧凑工程档）。',
   },
   {
     name: 'defaultMotion',

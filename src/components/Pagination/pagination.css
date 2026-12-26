@@ -48,13 +48,13 @@
   }
 
   .vl-pagination__page {
-    min-width: 28px;
-    height: 28px;
-    padding: 0 6px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border);
-    background-color: var(--vl-bg);
-    color: var(--vl-text);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--vl-text-muted);
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-xs);
     font-weight: 500;
@@ -63,28 +63,25 @@
     user-select: none;
     transition:
       background-color var(--vl-dur-1) var(--vl-ease-out),
-      border-color var(--vl-dur-1) var(--vl-ease-out),
       color var(--vl-dur-1) var(--vl-ease-out);
   }
 
   @media (hover: hover) {
     .vl-pagination__page:hover:not([aria-current="page"]) {
-      background-color: var(--vl-surface-hover);
-      border-color: var(--vl-border-strong);
+      background-color: var(--vl-fill);
+      color: var(--vl-text);
     }
   }
 
   .vl-pagination__page[aria-current="page"] {
-    background-color: var(--vl-accent);
-    color: var(--vl-accent-fg);
-    border-color: var(--vl-accent);
+    background-color: var(--vl-ink);
+    color: var(--vl-ink-fg);
     font-weight: 600;
-    box-shadow: var(--vl-shadow-control);
   }
 
   .vl-pagination__ellipsis {
     min-width: 22px;
-    height: 28px;
+    height: 30px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -102,23 +99,28 @@
   }
 
   .vl-pagination__jump-input {
-    width: 44px;
-    height: 28px;
+    width: 46px;
+    height: 30px;
     padding: 0 6px;
     text-align: center;
     border-radius: var(--vl-radius-sm);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-xs);
     font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-pagination__jump-input:focus {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow: 0 0 0 3px var(--vl-accent-soft);
   }
 
   .vl-pagination__compact-indicator {
@@ -134,7 +136,7 @@
       display: inline-flex;
       align-items: center;
       padding: 0 6px;
-      height: 28px;
+      height: 30px;
     }
     .vl-pagination__jump {
       margin-left: 0;

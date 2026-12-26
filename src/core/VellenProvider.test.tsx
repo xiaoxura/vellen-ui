@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { VELLEN_THEMES } from './themes'
 import { VellenProvider, useVellen } from './VellenProvider'
 
 function Probe() {
@@ -31,6 +32,25 @@ describe('VellenProvider', () => {
     document.documentElement.removeAttribute('data-vl-color-mode')
     document.documentElement.removeAttribute('data-vl-density')
     document.documentElement.removeAttribute('data-vl-motion')
+  })
+
+  it('defaults to comfortable density and qingxing light theme when unspecified', () => {
+    render(
+      <VellenProvider themeTransition={false}>
+        <Probe />
+      </VellenProvider>,
+    )
+
+    expect(screen.getByTestId('state')).toHaveTextContent('qingxing|light|comfortable|auto')
+    expect(document.documentElement).toHaveAttribute('data-vl-density', 'comfortable')
+
+    expect(VELLEN_THEMES).toHaveLength(16)
+    for (const preset of VELLEN_THEMES) {
+      expect(preset.swatches.bg.toLowerCase()).not.toBe(preset.swatches.surface.toLowerCase())
+      if (preset.colorMode === 'light') {
+        expect(preset.swatches.bg.toUpperCase()).not.toBe('#FFFFFF')
+      }
+    }
   })
 
   it('syncs data attributes to documentElement and infers dark mode for dark themes', async () => {

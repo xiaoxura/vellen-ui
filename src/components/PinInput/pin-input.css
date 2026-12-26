@@ -2,24 +2,24 @@
   .vl-pin {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  .vl-pin--sm {
-    gap: 6px;
-  }
-
-  .vl-pin--lg {
     gap: 10px;
   }
 
+  .vl-pin--sm {
+    gap: 7px;
+  }
+
+  .vl-pin--lg {
+    gap: 12px;
+  }
+
   .vl-pin__cell {
-    width: 40px;
-    height: 44px;
+    width: 44px;
+    height: var(--vl-h-lg);
     padding: 0;
     border-radius: var(--vl-radius-control);
-    border: 1px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 1px solid transparent;
+    background-color: var(--vl-fill);
     color: var(--vl-text);
     font-family: var(--vl-font-code);
     font-size: 18px;
@@ -29,34 +29,46 @@
     caret-color: var(--vl-accent);
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
-      box-shadow var(--vl-dur-2) var(--vl-ease-out);
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-pin--sm .vl-pin__cell {
-    width: 34px;
-    height: 36px;
+    width: 36px;
+    height: var(--vl-h-md);
     font-size: 15px;
   }
 
   .vl-pin--lg .vl-pin__cell {
-    width: 46px;
-    height: 52px;
+    width: 50px;
+    height: 54px;
     font-size: 21px;
+  }
+
+  @media (hover: hover) {
+    .vl-pin:not(.vl-pin--error) .vl-pin__cell:hover:not(:disabled):not(:focus) {
+      background-color: var(--vl-fill-hover);
+    }
   }
 
   .vl-pin__cell:focus {
     outline: none;
+    background-color: var(--vl-card);
     border-color: var(--vl-accent);
-    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+    box-shadow:
+      0 0 0 3px var(--vl-accent-soft),
+      0 1px 3px rgb(15 18 28 / 0.05);
   }
 
   .vl-pin--error .vl-pin__cell {
-    border-color: var(--vl-danger);
+    background-color: color-mix(in srgb, var(--vl-danger) 7%, var(--vl-fill));
+    border-color: var(--vl-danger-border);
   }
 
   .vl-pin--error .vl-pin__cell:focus {
+    background-color: var(--vl-card);
     border-color: var(--vl-danger);
-    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+    box-shadow: 0 0 0 3px var(--vl-danger-soft);
   }
 
   .vl-pin__cell:disabled {

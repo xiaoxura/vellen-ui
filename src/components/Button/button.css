@@ -27,7 +27,7 @@
   }
 
   .vl-btn:active:not(:disabled):not([aria-disabled="true"]) {
-    transform: scale(0.955);
+    transform: scale(0.96);
     transition-duration: var(--vl-dur-1);
     transition-timing-function: var(--vl-ease-out);
   }
@@ -77,10 +77,10 @@
     animation: vl-check-draw calc(280ms * var(--vl-ms)) var(--vl-ease-out) calc(40ms * var(--vl-ms)) forwards;
   }
 
-  /* —— Sizes —— */
+  /* —— Sizes & Pill —— */
   .vl-btn--xs {
     height: var(--vl-h-xs);
-    padding: 0 10px;
+    padding: 0 11px;
     font-size: var(--vl-font-size-xs);
     gap: 4px;
     border-radius: var(--vl-radius-sm);
@@ -88,7 +88,7 @@
 
   .vl-btn--sm {
     height: var(--vl-h-sm);
-    padding: 0 12px;
+    padding: 0 14px;
     font-size: var(--vl-font-size-sm);
     gap: 6px;
     border-radius: var(--vl-radius-control);
@@ -96,7 +96,7 @@
 
   .vl-btn--md {
     height: var(--vl-h-md);
-    padding: 0 15px;
+    padding: 0 18px;
     font-size: var(--vl-font-size-md);
     gap: 7px;
     border-radius: var(--vl-radius-control);
@@ -104,7 +104,7 @@
 
   .vl-btn--lg {
     height: var(--vl-h-lg);
-    padding: 0 20px;
+    padding: 0 22px;
     font-size: var(--vl-font-size-lg);
     gap: 8px;
     border-radius: calc(var(--vl-radius-control) + 2px);
@@ -117,34 +117,51 @@
     border-radius: var(--vl-radius-control);
   }
 
+  .vl-btn--pill {
+    border-radius: var(--vl-radius-pill);
+  }
+
   .vl-btn--block {
     width: 100%;
   }
 
   /* —— Variants —— */
   .vl-btn--primary {
-    background-color: var(--vl-accent);
-    color: var(--vl-accent-fg);
+    background-color: var(--vl-ink);
+    color: var(--vl-ink-fg);
     border-color: transparent;
-    box-shadow: var(--vl-shadow-control);
+    box-shadow: none;
   }
 
   @media (hover: hover) {
-    .vl-btn--primary:hover:not(:disabled) {
+    .vl-btn--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--vl-ink-hover);
+    }
+  }
+
+  .vl-btn--accent {
+    background-color: var(--vl-accent);
+    color: var(--vl-accent-fg);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .vl-btn--accent:hover:not(:disabled):not([aria-disabled="true"]) {
       background-color: var(--vl-accent-hover);
     }
   }
 
   .vl-btn--secondary {
-    background-color: var(--vl-card);
+    background-color: var(--vl-fill);
     color: var(--vl-text);
-    border-color: var(--vl-border-strong);
-    box-shadow: var(--vl-shadow-control);
+    border-color: transparent;
+    box-shadow: none;
   }
 
   @media (hover: hover) {
-    .vl-btn--secondary:hover:not(:disabled) {
-      background-color: var(--vl-surface);
+    .vl-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--vl-fill-hover);
     }
   }
 
@@ -155,7 +172,7 @@
   }
 
   @media (hover: hover) {
-    .vl-btn--outline:hover:not(:disabled) {
+    .vl-btn--outline:hover:not(:disabled):not([aria-disabled="true"]) {
       background-color: var(--vl-hover);
     }
   }
@@ -167,8 +184,8 @@
   }
 
   @media (hover: hover) {
-    .vl-btn--ghost:hover:not(:disabled) {
-      background-color: var(--vl-hover);
+    .vl-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--vl-fill);
       color: var(--vl-text);
     }
   }
@@ -176,24 +193,24 @@
   .vl-btn--subtle {
     background-color: var(--vl-accent-soft);
     color: var(--vl-accent);
-    border-color: var(--vl-accent-border);
+    border-color: transparent;
   }
 
   @media (hover: hover) {
-    .vl-btn--subtle:hover:not(:disabled) {
+    .vl-btn--subtle:hover:not(:disabled):not([aria-disabled="true"]) {
       background-color: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
     }
   }
 
   .vl-btn--danger {
-    background-color: transparent;
+    background-color: var(--vl-danger-soft);
     color: var(--vl-danger);
-    border-color: var(--vl-danger-border);
+    border-color: transparent;
   }
 
   @media (hover: hover) {
-    .vl-btn--danger:hover:not(:disabled) {
-      background-color: var(--vl-danger-soft);
+    .vl-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: color-mix(in srgb, var(--vl-danger) 17%, var(--vl-bg));
     }
   }
 

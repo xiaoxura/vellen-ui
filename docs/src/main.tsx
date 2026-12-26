@@ -60,8 +60,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <VellenProvider
       defaultTheme="qingxing"
-      defaultDensity="compact"
-      storageKey="vellen-docs-prefs"
+      defaultDensity="comfortable"
+      storageKey="vellen-docs-prefs-v2"
     >
       <App />
     </VellenProvider>

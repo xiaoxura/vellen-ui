@@ -39,14 +39,22 @@
     justify-content: center;
     width: 18px;
     height: 18px;
-    border-radius: 5px;
+    border-radius: var(--vl-radius-xs);
     border: 1.5px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    background-color: var(--vl-card);
     color: var(--vl-accent-fg);
     transition:
       background-color var(--vl-dur-2) var(--vl-ease-out),
       border-color var(--vl-dur-2) var(--vl-ease-out),
       transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  @media (hover: hover) {
+    .vl-check-field:hover:not(.vl-check-field--disabled) .vl-check-native:not(:checked):not(:indeterminate) + .vl-checkbox-box,
+    .vl-check-field:hover:not(.vl-check-field--disabled) .vl-check-native:not(:checked) + .vl-radio-circle {
+      border-color: color-mix(in srgb, var(--vl-text) 24%, var(--vl-bg));
+      background-color: var(--vl-fill);
+    }
   }
 
   .vl-check-native:checked + .vl-checkbox-box,
@@ -59,8 +67,8 @@
   .vl-check-native:focus-visible + .vl-checkbox-box,
   .vl-check-native:focus-visible + .vl-radio-circle {
     box-shadow:
-      0 0 0 1px var(--vl-bg),
-      0 0 0 3px var(--vl-accent);
+      0 0 0 1.5px var(--vl-bg),
+      0 0 0 3.5px var(--vl-accent);
   }
 
   .vl-check-field:active:not(.vl-check-field--disabled) .vl-checkbox-box,
@@ -92,7 +100,7 @@
     height: 18px;
     border-radius: 9999px;
     border: 1.5px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    background-color: var(--vl-card);
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       background-color var(--vl-dur-2) var(--vl-ease-out),
@@ -159,7 +167,7 @@
   }
 
   .vl-radio-card {
-    padding: 12px 14px;
+    padding: 14px 16px;
     border-radius: var(--vl-radius-card);
     border: 1px solid var(--vl-border);
     background-color: var(--vl-card);
@@ -173,13 +181,13 @@
   @media (hover: hover) {
     .vl-radio-card:hover:not(.vl-check-field--disabled) {
       border-color: var(--vl-border-strong);
-      background-color: color-mix(in srgb, var(--vl-surface) 40%, var(--vl-card));
+      background-color: color-mix(in srgb, var(--vl-fill) 35%, var(--vl-card));
     }
   }
 
   .vl-radio-card[data-checked="true"] {
     border-color: var(--vl-accent);
     background-color: color-mix(in srgb, var(--vl-accent-soft) 55%, var(--vl-card));
-    box-shadow: inset 0 0 0 0.5px var(--vl-accent-border);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
   }
 }

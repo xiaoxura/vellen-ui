@@ -90,7 +90,7 @@
     }
 
     .vl-step--clickable[data-status="wait"] .vl-step__trigger:hover .vl-step__badge {
-      border-color: var(--vl-accent-border);
+      background-color: var(--vl-fill-hover);
       color: var(--vl-accent);
     }
   }
@@ -102,8 +102,8 @@
     width: 26px;
     height: 26px;
     border-radius: 9999px;
-    border: 1.5px solid var(--vl-border-strong);
-    background-color: var(--vl-bg);
+    border: 0;
+    background-color: var(--vl-fill);
     color: var(--vl-text-muted);
     font-size: 12px;
     font-weight: 600;
@@ -111,25 +111,21 @@
     flex-shrink: 0;
     transition:
       background-color var(--vl-dur-2) var(--vl-ease-out),
-      border-color var(--vl-dur-2) var(--vl-ease-out),
       color var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-step[data-status="current"] .vl-step__badge {
-    border-color: var(--vl-accent);
     background-color: var(--vl-accent);
     color: var(--vl-accent-fg);
     box-shadow: 0 0 0 3px var(--vl-accent-soft);
   }
 
   .vl-step[data-status="done"] .vl-step__badge {
-    border-color: var(--vl-verified);
     background-color: var(--vl-verified-soft);
     color: var(--vl-verified);
   }
 
   .vl-step[data-status="error"] .vl-step__badge {
-    border-color: var(--vl-danger);
     background-color: var(--vl-danger-soft);
     color: var(--vl-danger);
   }
@@ -162,7 +158,7 @@
   .vl-step__line {
     flex: 1 1 auto;
     height: 1px;
-    background-color: var(--vl-border-strong);
+    background-color: var(--vl-border);
   }
 
   .vl-step[data-status="done"] .vl-step__line {

@@ -2,9 +2,9 @@
   .vl-popover {
     position: fixed;
     z-index: var(--vl-z-popover);
-    padding: 14px;
+    padding: 16px;
     border-radius: var(--vl-radius-card);
-    border: 1px solid var(--vl-border-strong);
+    border: 1px solid var(--vl-border);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     box-shadow: var(--vl-shadow-popover);

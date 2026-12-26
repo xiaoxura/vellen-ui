@@ -6,10 +6,10 @@
     justify-content: center;
     text-align: center;
     gap: 10px;
-    padding: 36px 24px;
+    padding: 38px 24px;
     border-radius: var(--vl-radius-card);
     border: 1px dashed var(--vl-border-strong);
-    background-color: color-mix(in srgb, var(--vl-surface) 55%, var(--vl-bg));
+    background-color: var(--vl-surface);
     color: var(--vl-text);
   }
 
@@ -22,11 +22,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: var(--vl-radius-panel);
-    background-color: var(--vl-surface);
-    border: 1px solid var(--vl-border);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--vl-radius-control);
+    background-color: var(--vl-fill);
+    border: 0;
     color: var(--vl-text-muted);
   }
 

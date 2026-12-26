@@ -3,10 +3,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 3px;
+    padding: 4px;
     border-radius: calc(var(--vl-radius-control) + 2px);
-    background-color: var(--vl-well);
-    border: 1px solid var(--vl-border);
+    background-color: var(--vl-fill);
+    border: 0;
     isolation: isolate;
     min-width: 0;
     max-width: 100%;
@@ -27,14 +27,16 @@
 
   .vl-segmented__pill {
     position: absolute;
-    top: 3px;
-    bottom: 3px;
+    top: 4px;
+    bottom: 4px;
     left: 0;
     z-index: 0;
-    border-radius: calc(var(--vl-radius-control) - 1px);
+    border-radius: calc(var(--vl-radius-control) - 2px);
     background-color: var(--vl-card);
-    border: 1px solid var(--vl-border);
-    box-shadow: var(--vl-shadow-control);
+    border: 0;
+    box-shadow:
+      0 1px 3px rgb(15 18 28 / 0.07),
+      0 1px 2px rgb(15 18 28 / 0.04);
     pointer-events: none;
     transform: translate3d(var(--vl-seg-x, 0px), 0, 0);
     width: var(--vl-seg-w, 0px);
@@ -57,10 +59,10 @@
     justify-content: center;
     gap: 6px;
     flex-shrink: 0;
-    height: calc(var(--vl-h-sm) - 2px);
-    padding: 0 12px;
+    height: var(--vl-h-sm);
+    padding: 0 14px;
     border: 0;
-    border-radius: calc(var(--vl-radius-control) - 1px);
+    border-radius: calc(var(--vl-radius-control) - 2px);
     background: transparent;
     color: var(--vl-text-muted);
     font-family: var(--vl-font-ui);
@@ -73,8 +75,8 @@
   }
 
   .vl-segmented--sm .vl-segmented__item {
-    height: calc(var(--vl-h-xs) - 2px);
-    padding: 0 10px;
+    height: calc(var(--vl-h-xs) - 4px);
+    padding: 0 11px;
     font-size: var(--vl-font-size-xs);
   }
 

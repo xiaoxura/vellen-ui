@@ -13,9 +13,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 7px 12px;
+    padding: 8px 14px;
     border-bottom: 1px solid var(--vl-border);
-    background-color: color-mix(in srgb, var(--vl-card) 60%, var(--vl-code-bg));
+    background-color: color-mix(in srgb, var(--vl-card) 55%, var(--vl-code-bg));
   }
 
   .vl-codeblock__meta {
@@ -32,9 +32,9 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 24px;
-    padding: 0 8px;
-    border: 1px solid var(--vl-border);
+    height: 26px;
+    padding: 0 10px;
+    border: 0;
     border-radius: var(--vl-radius-xs);
     background-color: var(--vl-card);
     color: var(--vl-text-muted);
@@ -44,34 +44,34 @@
     cursor: pointer;
     transition:
       color var(--vl-dur-2) var(--vl-ease-out),
-      border-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out);
   }
 
   @media (hover: hover) {
     .vl-codeblock__copy:hover {
       color: var(--vl-text);
-      border-color: var(--vl-border-strong);
+      background-color: var(--vl-fill-hover);
     }
   }
 
   .vl-codeblock__copy[data-copied="true"] {
     color: var(--vl-verified);
-    border-color: var(--vl-verified-border);
+    background-color: var(--vl-verified-soft);
   }
 
   .vl-codeblock__pre {
     margin: 0;
-    padding: 14px 16px;
+    padding: 16px 18px;
     overflow-x: auto;
     font-family: var(--vl-font-code);
     font-size: var(--vl-font-size-code);
-    line-height: 1.62;
+    line-height: 1.65;
     color: var(--vl-text);
     tab-size: 2;
   }
 
   .vl-codeblock__pre--lines {
-    padding: 10px 0;
+    padding: 12px 0;
   }
 
   .vl-codeblock__pre--lines > code {
@@ -82,12 +82,12 @@
   .vl-codeblock__line {
     display: flex;
     align-items: baseline;
-    padding: 0 16px;
+    padding: 0 18px;
     border-left: 2px solid transparent;
   }
 
   .vl-codeblock__line[data-highlighted="true"] {
-    background-color: color-mix(in srgb, var(--vl-accent) 12%, transparent);
+    background-color: color-mix(in srgb, var(--vl-accent) 11%, transparent);
     border-left-color: var(--vl-accent);
   }
 

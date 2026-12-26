@@ -3,34 +3,34 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 2px 8px;
+    padding: 3px 10px;
     font-family: var(--vl-font-ui);
     font-size: 11.5px;
     line-height: 16px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    border-radius: var(--vl-radius-xs);
-    border: 1px solid var(--vl-border);
+    border-radius: var(--vl-radius-pill);
+    border: 1px solid transparent;
     white-space: nowrap;
   }
 
   .vl-badge--sm {
     gap: 4px;
-    padding: 1px 6px;
+    padding: 1.5px 7.5px;
     font-size: 10.5px;
     line-height: 14px;
   }
 
   .vl-badge--default {
-    background-color: var(--vl-surface);
+    background-color: var(--vl-fill);
     color: var(--vl-text-muted);
-    border-color: var(--vl-border);
+    border-color: transparent;
   }
 
   .vl-badge--accent {
     background-color: var(--vl-accent-soft);
     color: var(--vl-accent);
-    border-color: var(--vl-accent-border);
+    border-color: transparent;
   }
 
   .vl-badge--outline {
@@ -42,26 +42,32 @@
   .vl-badge--verified {
     background-color: var(--vl-verified-soft);
     color: var(--vl-verified);
-    border-color: var(--vl-verified-border);
+    border-color: transparent;
   }
 
   .vl-badge--warning {
     background-color: var(--vl-warning-soft);
     color: var(--vl-warning);
-    border-color: var(--vl-warning-border);
+    border-color: transparent;
   }
 
   .vl-badge--danger {
     background-color: var(--vl-danger-soft);
     color: var(--vl-danger);
-    border-color: var(--vl-danger-border);
+    border-color: transparent;
   }
 
   .vl-badge--code {
-    background-color: var(--vl-code-bg);
+    background-color: var(--vl-fill);
     color: var(--vl-text);
-    border-color: var(--vl-border);
+    border-color: transparent;
+    border-radius: var(--vl-radius-xs);
+    padding: 2px 7.5px;
     font-family: var(--vl-font-code);
+  }
+
+  .vl-badge--sm.vl-badge--code {
+    padding: 1px 6px;
   }
 
   /* —— LiveDot —— */

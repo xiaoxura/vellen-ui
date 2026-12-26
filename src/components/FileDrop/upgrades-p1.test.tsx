@@ -314,4 +314,77 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
     expect(tableCss).toMatch(/\.vl-table-wrap\s*\{[^}]*min-width:\s*0/)
     expect(tableCss).toMatch(/\.vl-table-wrap\s*\{[^}]*max-width:\s*100%/)
   })
+
+  it('verifies four-tier lightness, Filled Well controls, superellipse geometry & 16-theme ink/accent WCAG AA contrast', () => {
+    const srcRoot = resolve(__dirname, '../..')
+    const tokensCss = readFileSync(join(srcRoot, 'styles/tokens.css'), 'utf8')
+    const baseCss = readFileSync(join(srcRoot, 'styles/base.css'), 'utf8')
+    const themesCss = readFileSync(join(srcRoot, 'styles/themes.css'), 'utf8')
+    const tailwindCss = readFileSync(join(srcRoot, 'styles/tailwind.css'), 'utf8')
+
+    expect(tokensCss).toContain('--vl-fill:')
+    expect(tokensCss).toContain('--vl-fill-hover:')
+    expect(tokensCss).toContain('--vl-ink:')
+    expect(tokensCss).toContain('--vl-ink-fg:')
+    expect(tokensCss).toContain('--vl-h-md: 40px;')
+    expect(tokensCss).toContain('--vl-radius-control: 12px;')
+    expect(tokensCss).toContain('--vl-radius-card: 18px;')
+    expect(tokensCss).toContain('--vl-radius-panel: 22px;')
+    expect(tokensCss).toContain('--vl-radius-stage: 26px;')
+    expect(tokensCss).toContain('[data-vl-density="compact"]')
+
+    expect(baseCss).toContain('@supports (corner-shape: superellipse(1.75))')
+    expect(tailwindCss).toContain('--color-fill: var(--vl-fill);')
+    expect(tailwindCss).toContain('--color-ink: var(--vl-ink);')
+    expect(tailwindCss).toContain('--color-ink-fg: var(--vl-ink-fg);')
+
+    // Filled Well form controls use borderless --vl-fill at rest and lift to --vl-card on focus/open
+    for (const rel of [
+      'components/Input/input.css',
+      'components/Select/select.css',
+      'components/Combobox/combobox.css',
+      'components/NumberInput/number-input.css',
+      'components/PinInput/pin-input.css',
+      'components/DatePicker/date-picker.css',
+      'components/ColorPicker/color-picker.css',
+    ]) {
+      const css = readFileSync(join(srcRoot, rel), 'utf8')
+      expect(css, `${rel} should use --vl-fill`).toContain('background-color: var(--vl-fill);')
+      expect(css, `${rel} should lift to --vl-card on focus/open`).toContain(
+        'background-color: var(--vl-card);',
+      )
+    }
+
+    const blockRe = /\[data-vl-theme="([a-z]+)"\][^{]*\{([^}]+)\}/g
+    let verified = 0
+    for (const match of themesCss.matchAll(blockRe)) {
+      const themeId = match[1]!
+      const body = match[2]!
+      const bg = parseHexRgb(/--vl-bg:\s*(#[0-9a-fA-F]{6})/.exec(body)![1]!)
+      const surface = parseHexRgb(/--vl-surface:\s*(#[0-9a-fA-F]{6})/.exec(body)![1]!)
+      const text = parseHexRgb(/--vl-text:\s*(#[0-9a-fA-F]{6})/.exec(body)![1]!)
+      const accent = parseHexRgb(/--vl-accent:\s*(#[0-9a-fA-F]{6})/.exec(body)![1]!)
+      const accentFg = parseHexRgb(/--vl-accent-fg:\s*(#[0-9a-fA-F]{6})/.exec(body)![1]!)
+      const scheme = /color-scheme:\s*(light|dark)/.exec(body)?.[1] ?? 'light'
+
+      const ink = scheme === 'dark' ? text : mixSrgb(text, 96, bg)
+      const inkFg: [number, number, number] = scheme === 'dark' ? bg : [255, 255, 255]
+      const fill = scheme === 'dark' ? mixSrgb(text, 8, surface) : mixSrgb(text, 5.5, bg)
+
+      expect(
+        wcagContrast(ink, inkFg),
+        `theme "${themeId}" primary ink button contrast`,
+      ).toBeGreaterThanOrEqual(11)
+      expect(
+        wcagContrast(accent, accentFg),
+        `theme "${themeId}" accent button contrast`,
+      ).toBeGreaterThanOrEqual(4.5)
+      expect(
+        wcagContrast(text, fill),
+        `theme "${themeId}" text on Filled Well contrast`,
+      ).toBeGreaterThanOrEqual(10)
+      verified += 1
+    }
+    expect(verified).toBe(16)
+  })
 })

@@ -85,7 +85,7 @@ export function VellenProvider({
   defaultTheme = 'qingxing',
   defaultDarkTheme = 'wuye',
   defaultColorMode = 'auto',
-  defaultDensity = 'compact',
+  defaultDensity = 'comfortable',
   defaultMotion = 'auto',
   themeTransition = true,
   storageKey,
