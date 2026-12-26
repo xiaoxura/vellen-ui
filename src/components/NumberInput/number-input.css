@@ -21,8 +21,18 @@
     box-shadow: 0 0 0 2px var(--vl-accent-soft);
   }
 
+  .vl-number--error {
+    border-color: var(--vl-danger);
+  }
+
+  .vl-number--error:focus-within {
+    border-color: var(--vl-danger);
+    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+  }
+
   .vl-number--disabled {
     opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .vl-number__btn {
@@ -38,6 +48,7 @@
     font-size: 15px;
     cursor: pointer;
     user-select: none;
+    flex-shrink: 0;
     transition:
       background-color var(--vl-dur-1) var(--vl-ease-out),
       color var(--vl-dur-1) var(--vl-ease-out);
@@ -63,9 +74,28 @@
     cursor: not-allowed;
   }
 
-  .vl-number__input {
-    width: 64px;
+  .vl-number__field {
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
     padding: 0 8px;
+    gap: 3px;
+    cursor: text;
+  }
+
+  .vl-number__affix {
+    font-family: var(--vl-font-code);
+    font-size: 11.5px;
+    color: var(--vl-text-subtle);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .vl-number__input {
+    width: 56px;
+    flex: 1 1 auto;
+    padding: 0;
     border: 0;
     background: transparent;
     color: var(--vl-text);
@@ -74,5 +104,9 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
+  }
+
+  .vl-number__input::placeholder {
+    color: var(--vl-text-subtle);
   }
 }

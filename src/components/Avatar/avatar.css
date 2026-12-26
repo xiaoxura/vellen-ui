@@ -22,6 +22,19 @@
   .vl-avatar--lg { width: 46px; height: 46px; font-size: 17px; }
   .vl-avatar--xl { width: 58px; height: 58px; font-size: 21px; }
 
+  .vl-avatar--overflow {
+    background-color: var(--vl-surface);
+    color: var(--vl-text-muted);
+    border-color: var(--vl-border-strong);
+    font-family: var(--vl-font-code);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-avatar--sm.vl-avatar--overflow {
+    font-size: 10.5px;
+  }
+
   .vl-avatar__initials {
     display: inline-flex;
     align-items: center;

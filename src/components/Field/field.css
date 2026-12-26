@@ -6,6 +6,41 @@
     width: 100%;
   }
 
+  .vl-field--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .vl-field__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1 1 42%;
+    padding-top: 6px;
+  }
+
+  .vl-field__control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1 1 58%;
+  }
+
+  @media (max-width: 560px) {
+    .vl-field--horizontal {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vl-field__meta {
+      padding-top: 0;
+    }
+  }
+
   .vl-field__head {
     display: flex;
     align-items: baseline;

@@ -55,6 +55,16 @@
     box-shadow: 0 0 0 2px var(--vl-accent-soft);
   }
 
+  .vl-date-trigger--error {
+    border-color: var(--vl-danger);
+  }
+
+  .vl-date-trigger--error[aria-expanded="true"],
+  .vl-date-trigger--error:focus-visible {
+    border-color: var(--vl-danger);
+    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+  }
+
   .vl-date-trigger:disabled {
     opacity: 0.5;
     cursor: not-allowed;

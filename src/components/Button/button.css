@@ -74,7 +74,7 @@
   .vl-btn__check-path {
     stroke-dasharray: 28;
     stroke-dashoffset: 28;
-    animation: vl-check-draw calc(280ms * var(--vl-ms)) var(--vl-ease-out) 40ms forwards;
+    animation: vl-check-draw calc(280ms * var(--vl-ms)) var(--vl-ease-out) calc(40ms * var(--vl-ms)) forwards;
   }
 
   /* —— Sizes —— */

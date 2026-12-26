@@ -1,10 +1,32 @@
 @layer components {
+  .vl-tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--vl-border);
+  }
+
   .vl-tabs-list {
     position: relative;
     display: flex;
     align-items: center;
     gap: 2px;
     border-bottom: 1px solid var(--vl-border);
+  }
+
+  .vl-tabs-list--in-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-bottom: 0;
+  }
+
+  .vl-tabs-extra {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    flex-shrink: 0;
   }
 
   .vl-tabs-indicator {

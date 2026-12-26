@@ -43,7 +43,8 @@
   }
 }
 
-[data-vl-motion="reduced"] {
+[data-vl-motion="reduced"],
+[data-motion="reduced"] {
   --vl-ms: 0;
 }
 
@@ -63,7 +64,7 @@ html[data-vl-theme-transition="circle"]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-vl-motion="full"]) {
+  :root:not([data-vl-motion="full"]):not([data-motion="full"]) {
     --vl-ms: 0;
   }
 }

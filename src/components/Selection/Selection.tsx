@@ -1,42 +1,91 @@
-import React, { useId, useState } from 'react'
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { cx } from '../../core/cx'
-import { CheckIcon } from '../../core/icons'
+import { CheckIcon, MinusIcon } from '../../core/icons'
 
 export interface CheckboxProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   label?: React.ReactNode
   description?: React.ReactNode
+  /** 半选态（同步原生 input.indeterminate 与 aria-checked="mixed"） */
+  indeterminate?: boolean
   onCheckedChange?: (checked: boolean) => void
   onChange?: React.ChangeEventHandler<HTMLInputElement>
 }
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ label, description, onCheckedChange, onChange, disabled, className, ...props }, ref) => (
-    <label className={cx('vl-check-field', disabled && 'vl-check-field--disabled', className)}>
-      <span className="vl-check-control">
-        <input
-          ref={ref}
-          type="checkbox"
-          disabled={disabled}
-          className="vl-check-native"
-          onChange={(e) => {
-            onCheckedChange?.(e.target.checked)
-            onChange?.(e)
-          }}
-          {...props}
-        />
-        <span className="vl-checkbox-box" aria-hidden="true">
-          <CheckIcon size={12} strokeWidth={2.8} className="vl-checkbox-mark" />
+  (
+    {
+      label,
+      description,
+      indeterminate = false,
+      onCheckedChange,
+      onChange,
+      disabled,
+      className,
+      'aria-checked': ariaChecked,
+      ...props
+    },
+    forwardedRef,
+  ) => {
+    const innerRef = useRef<HTMLInputElement | null>(null)
+
+    const setMergedRef = useCallback(
+      (node: HTMLInputElement | null) => {
+        innerRef.current = node
+        if (node) {
+          node.indeterminate = Boolean(indeterminate)
+        }
+        if (typeof forwardedRef === 'function') {
+          forwardedRef(node)
+        } else if (forwardedRef) {
+          forwardedRef.current = node
+        }
+      },
+      [forwardedRef, indeterminate],
+    )
+
+    useEffect(() => {
+      if (innerRef.current) {
+        innerRef.current.indeterminate = Boolean(indeterminate)
+      }
+    }, [indeterminate, props.checked])
+
+    return (
+      <label className={cx('vl-check-field', disabled && 'vl-check-field--disabled', className)}>
+        <span className="vl-check-control">
+          <input
+            ref={setMergedRef}
+            type="checkbox"
+            disabled={disabled}
+            aria-checked={indeterminate ? 'mixed' : ariaChecked}
+            className="vl-check-native"
+            onChange={(e) => {
+              onCheckedChange?.(e.target.checked)
+              onChange?.(e)
+            }}
+            {...props}
+          />
+          <span
+            className="vl-checkbox-box"
+            data-indeterminate={indeterminate ? 'true' : undefined}
+            aria-hidden="true"
+          >
+            {indeterminate ? (
+              <MinusIcon size={12} strokeWidth={2.8} className="vl-checkbox-mark" />
+            ) : (
+              <CheckIcon size={12} strokeWidth={2.8} className="vl-checkbox-mark" />
+            )}
+          </span>
         </span>
-      </span>
-      {(label || description) && (
-        <span className="vl-check-text">
-          {label && <span className="vl-check-label">{label}</span>}
-          {description && <span className="vl-check-desc">{description}</span>}
-        </span>
-      )}
-    </label>
-  ),
+        {(label || description) && (
+          <span className="vl-check-text">
+            {label && <span className="vl-check-label">{label}</span>}
+            {description && <span className="vl-check-desc">{description}</span>}
+          </span>
+        )}
+      </label>
+    )
+  },
 )
 Checkbox.displayName = 'Checkbox'
 
@@ -47,6 +96,8 @@ export interface RadioOption<T extends string = string> {
   disabled?: boolean
 }
 
+export type RadioGroupVariant = 'default' | 'card'
+
 export interface RadioGroupProps<T extends string = string> {
   options: ReadonlyArray<RadioOption<T>>
   value?: T
@@ -54,8 +105,11 @@ export interface RadioGroupProps<T extends string = string> {
   onValueChange?: (value: T) => void
   name?: string
   orientation?: 'column' | 'row'
+  variant?: RadioGroupVariant
+  disabled?: boolean
   className?: string
   'aria-label'?: string
+  'aria-labelledby'?: string
 }
 
 export function RadioGroup<T extends string = string>({
@@ -65,8 +119,11 @@ export function RadioGroup<T extends string = string>({
   onValueChange,
   name,
   orientation = 'column',
+  variant = 'default',
+  disabled = false,
   className,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: RadioGroupProps<T>) {
   const autoName = useId()
   const groupName = name ?? autoName
@@ -80,14 +137,27 @@ export function RadioGroup<T extends string = string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cx('vl-radio-group', orientation === 'row' && 'vl-radio-group--row', className)}
+      aria-labelledby={ariaLabelledBy}
+      aria-disabled={disabled || undefined}
+      className={cx(
+        'vl-radio-group',
+        orientation === 'row' && 'vl-radio-group--row',
+        variant === 'card' && 'vl-radio-group--card',
+        className,
+      )}
     >
       {options.map((opt) => {
         const checked = opt.value === current
+        const itemDisabled = Boolean(disabled || opt.disabled)
         return (
           <label
             key={opt.value}
-            className={cx('vl-check-field', opt.disabled && 'vl-check-field--disabled')}
+            data-checked={checked ? 'true' : undefined}
+            className={cx(
+              'vl-check-field',
+              variant === 'card' && 'vl-radio-card',
+              itemDisabled && 'vl-check-field--disabled',
+            )}
           >
             <span className="vl-check-control">
               <input
@@ -95,9 +165,10 @@ export function RadioGroup<T extends string = string>({
                 name={groupName}
                 value={opt.value}
                 checked={checked}
-                disabled={opt.disabled}
+                disabled={itemDisabled}
                 className="vl-check-native"
                 onChange={() => {
+                  if (itemDisabled) return
                   if (!isControlled) setInternal(opt.value)
                   onValueChange?.(opt.value)
                 }}

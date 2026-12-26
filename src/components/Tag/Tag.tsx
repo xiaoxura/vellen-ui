@@ -3,9 +3,12 @@ import { cx } from '../../core/cx'
 import { CloseIcon } from '../../core/icons'
 
 export type TagTone = 'default' | 'accent' | 'verified' | 'warning' | 'danger'
+export type TagSize = 'sm' | 'md'
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   tone?: TagTone
+  size?: TagSize
+  icon?: React.ReactNode
   selected?: boolean
   onSelect?: () => void
   onClose?: () => void
@@ -14,6 +17,8 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Tag({
   tone = 'default',
+  size = 'md',
+  icon,
   selected,
   onSelect,
   onClose,
@@ -41,12 +46,18 @@ export function Tag({
       }
       className={cx(
         'vl-tag',
+        size === 'sm' && 'vl-tag--sm',
         tone !== 'default' && `vl-tag--${tone}`,
         interactive && 'vl-tag--clickable vl-focusable',
         className,
       )}
       {...props}
     >
+      {icon && (
+        <span className="vl-tag__icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <span>{children}</span>
       {onClose && (
         <button
@@ -58,7 +69,7 @@ export function Tag({
             onClose()
           }}
         >
-          <CloseIcon size={11} />
+          <CloseIcon size={size === 'sm' ? 10 : 11} />
         </button>
       )}
     </span>

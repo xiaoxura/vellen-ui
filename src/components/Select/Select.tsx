@@ -9,7 +9,7 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
-import { CheckIcon, ChevronDownIcon } from '../../core/icons'
+import { CheckIcon, ChevronDownIcon, CloseIcon } from '../../core/icons'
 import { useOverlayEscape } from '../../core/overlayStack'
 import {
   computeSelectMenuPosition,
@@ -49,6 +49,9 @@ export interface SelectProps {
   placeholder?: string
   size?: SelectSize
   disabled?: boolean
+  clearable?: boolean
+  error?: boolean | string
+  leading?: React.ReactNode
   id?: string
   name?: string
   title?: string
@@ -61,6 +64,7 @@ export interface SelectProps {
 }
 
 const OPTION_ROW_ESTIMATE = 32
+const OPTION_DESC_ROW_ESTIMATE = 48
 const GROUP_HEADER_ESTIMATE = 26
 const MENU_PADDING_ESTIMATE = 10
 
@@ -76,6 +80,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       placeholder = '请选择',
       size = 'md',
       disabled = false,
+      clearable = false,
+      error,
+      leading,
       id,
       name = '',
       title,
@@ -90,6 +97,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
   ) => {
     const reactId = useId()
     const listboxId = `${id ?? reactId}-listbox`
+    const hasError = Boolean(error)
 
     const parsed = useMemo(
       () => (options !== undefined ? normalizeSelectOptions(options) : parseSelectChildren(children)),
@@ -132,12 +140,12 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
 
     const estimatedHeight = useMemo(() => {
       const groupCount = renderNodes.filter((n) => n.kind === 'group').length
-      return (
-        flatOptions.length * OPTION_ROW_ESTIMATE +
-        groupCount * GROUP_HEADER_ESTIMATE +
-        MENU_PADDING_ESTIMATE
+      const rowsHeight = flatOptions.reduce(
+        (sum, opt) => sum + (opt.description ? OPTION_DESC_ROW_ESTIMATE : OPTION_ROW_ESTIMATE),
+        0,
       )
-    }, [flatOptions.length, renderNodes])
+      return rowsHeight + groupCount * GROUP_HEADER_ESTIMATE + MENU_PADDING_ESTIMATE
+    }, [flatOptions, renderNodes])
 
     const updatePosition = useCallback(() => {
       const trigger = triggerRef.current
@@ -176,20 +184,27 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       [disabled, flatOptions, selectedIndex],
     )
 
+    const emitValue = useCallback(
+      (nextVal: string) => {
+        if (!isControlled) {
+          setUncontrolledValue(nextVal)
+        }
+        onValueChange?.(nextVal)
+        onChange?.({
+          target: { value: nextVal, name },
+          currentTarget: { value: nextVal, name },
+        })
+      },
+      [isControlled, onValueChange, onChange, name],
+    )
+
     const selectOption = useCallback(
       (opt: FlatSelectOption) => {
         if (opt.disabled) return
-        if (!isControlled) {
-          setUncontrolledValue(opt.value)
-        }
-        onValueChange?.(opt.value)
-        onChange?.({
-          target: { value: opt.value, name },
-          currentTarget: { value: opt.value, name },
-        })
+        emitValue(opt.value)
         closeMenu(true)
       },
-      [isControlled, onValueChange, onChange, name, closeMenu],
+      [emitValue, closeMenu],
     )
 
     useOverlayEscape(open, () => closeMenu(true))
@@ -271,6 +286,11 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
         }
         return
       }
+      if ((e.key === 'Backspace' || e.key === 'Delete') && !open && clearable && selectedOption) {
+        e.preventDefault()
+        emitValue('')
+        return
+      }
       if (e.key === 'Tab' && open) {
         closeMenu(false)
         return
@@ -319,7 +339,12 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => selectOption(opt)}
         >
-          <span className="vl-select-option__text">{opt.label}</span>
+          <span className="vl-select-option__body">
+            <span className="vl-select-option__text">{opt.label}</span>
+            {opt.description && (
+              <span className="vl-select-option__desc">{opt.description}</span>
+            )}
+          </span>
           {isSelected && (
             <span className="vl-select-option__check">
               <CheckIcon size={14} />
@@ -375,6 +400,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
           role="combobox"
           disabled={disabled}
           title={title}
+          aria-invalid={hasError || undefined}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listboxId : undefined}
@@ -385,10 +411,16 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
           aria-labelledby={ariaLabelledBy}
           aria-describedby={ariaDescribedBy}
           data-testid={dataTestId}
-          className={cx('vl-select', `vl-select--${size}`, className)}
+          className={cx(
+            'vl-select',
+            `vl-select--${size}`,
+            hasError && 'vl-select--error',
+            className,
+          )}
           onClick={() => (open ? closeMenu(false) : openMenu())}
           onKeyDown={handleKeyDown}
         >
+          {leading && <span className="vl-select__leading">{leading}</span>}
           <span
             className={cx(
               'vl-select__label',
@@ -397,8 +429,26 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
           >
             {selectedOption ? selectedOption.label : placeholder}
           </span>
-          <span className="vl-select__chevron">
-            <ChevronDownIcon size={14} />
+          <span className="vl-select__right">
+            {clearable && selectedOption && !disabled && (
+              <span
+                role="button"
+                tabIndex={-1}
+                aria-label="清空"
+                className="vl-select__clear"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  emitValue('')
+                  triggerRef.current?.focus()
+                }}
+              >
+                <CloseIcon size={12} />
+              </span>
+            )}
+            <span className="vl-select__chevron">
+              <ChevronDownIcon size={14} />
+            </span>
           </span>
         </button>
         {menuNode}

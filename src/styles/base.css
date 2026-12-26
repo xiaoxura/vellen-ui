@@ -23,7 +23,20 @@
   }
 
   .vl-spin {
-    animation: vl-spin 700ms linear infinite;
+    animation: vl-spin calc(700ms * var(--vl-ms)) linear infinite;
+  }
+
+  [data-vl-motion="reduced"] .vl-spin,
+  [data-motion="reduced"] .vl-spin {
+    animation: none;
+    opacity: 0.72;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-vl-motion="full"]):not([data-motion="full"]) .vl-spin {
+      animation: none;
+      opacity: 0.72;
+    }
   }
 
   .vl-mono {

@@ -32,9 +32,11 @@ import {
   parseDateValue,
   parseMonthValue,
   parseTimeValue,
+  resolveCalendarArrowDelta,
   resolveTimeDraftChange,
   resolveTimeDraftCommit,
   resolveTimePickerBase,
+  shiftDateValue,
   shiftMonth,
   type DatePickerMode,
 } from './datePickerUtils'
@@ -53,6 +55,7 @@ export interface DatePickerProps {
   placeholder?: string
   disabled?: boolean
   clearable?: boolean
+  error?: boolean | string
   id?: string
   title?: string
   className?: string
@@ -91,6 +94,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       placeholder,
       disabled = false,
       clearable = true,
+      error,
       id,
       title,
       className,
@@ -103,6 +107,8 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
   ) => {
     const reactId = useId()
     const popoverId = `${id ?? reactId}-picker`
+    const hasError = Boolean(error)
+    const pendingFocusDateRef = useRef<string | null>(null)
 
     const [open, setOpen] = useState(false)
     const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
@@ -172,14 +178,22 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     useLayoutEffect(() => {
       if (!open) {
         setCoords(null)
+        pendingFocusDateRef.current = null
         return
       }
       updatePosition()
+      if (pendingFocusDateRef.current) {
+        const targetEl = popoverRef.current?.querySelector<HTMLButtonElement>(
+          `[data-date="${pendingFocusDateRef.current}"]`,
+        )
+        pendingFocusDateRef.current = null
+        targetEl?.focus()
+      }
       if (mode === 'time') {
         hourColRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView?.({ block: 'center' })
         minuteColRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView?.({ block: 'center' })
       }
-    }, [open, updatePosition, subView, mode])
+    }, [open, updatePosition, subView, mode, viewYear, viewMonth])
 
     useEffect(() => {
       if (!open) return
@@ -236,12 +250,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 <>
                   <div className="vl-date-header">
                     <div className="vl-date-nav-group">
-                      <button
-                        type="button"
-                        aria-label="上一年"
-                        className="vl-date-nav-btn"
-                        onClick={() => setViewYear((y) => y - 1)}
-                      >
+                      <button type="button" aria-label="上一年" className="vl-date-nav-btn" onClick={() => setViewYear((y) => y - 1)}>
                         <ChevronsLeftIcon size={14} />
                       </button>
                       <button
@@ -257,15 +266,9 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                         <ChevronLeftIcon size={14} />
                       </button>
                     </div>
-
-                    <button
-                      type="button"
-                      className="vl-date-title-btn"
-                      onClick={() => setSubView('months')}
-                    >
+                    <button type="button" className="vl-date-title-btn" onClick={() => setSubView('months')}>
                       {viewYear} 年 {viewMonth} 月
                     </button>
-
                     <div className="vl-date-nav-group">
                       <button
                         type="button"
@@ -279,12 +282,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                       >
                         <ChevronRightIcon size={14} />
                       </button>
-                      <button
-                        type="button"
-                        aria-label="下一年"
-                        className="vl-date-nav-btn"
-                        onClick={() => setViewYear((y) => y + 1)}
-                      >
+                      <button type="button" aria-label="下一年" className="vl-date-nav-btn" onClick={() => setViewYear((y) => y + 1)}>
                         <ChevronsRightIcon size={14} />
                       </button>
                     </div>
@@ -307,6 +305,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                         <button
                           key={cell.dateStr}
                           type="button"
+                          data-date={cell.dateStr}
                           disabled={!inRange}
                           aria-selected={selected}
                           className={cx(
@@ -317,6 +316,20 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                           onClick={() => {
                             onChange(cell.dateStr)
                             closePopover(true)
+                          }}
+                          onKeyDown={(e) => {
+                            const delta = resolveCalendarArrowDelta(e.key)
+                            if (!delta) return
+                            e.preventDefault()
+                            const next = shiftDateValue(cell.dateStr, delta)
+                            if (!next || !isDateInRange(next.dateStr, min, max)) return
+                            if (next.year !== viewYear || next.month !== viewMonth) {
+                              pendingFocusDateRef.current = next.dateStr
+                              setViewYear(next.year)
+                              setViewMonth(next.month)
+                            } else {
+                              popoverRef.current?.querySelector<HTMLButtonElement>(`[data-date="${next.dateStr}"]`)?.focus()
+                            }
                           }}
                         >
                           {cell.day}
@@ -357,21 +370,11 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
               {(mode === 'month' || (mode === 'date' && subView === 'months')) && (
                 <>
                   <div className="vl-date-header">
-                    <button
-                      type="button"
-                      aria-label="上一年"
-                      className="vl-date-nav-btn"
-                      onClick={() => setViewYear((y) => y - 1)}
-                    >
+                    <button type="button" aria-label="上一年" className="vl-date-nav-btn" onClick={() => setViewYear((y) => y - 1)}>
                       <ChevronsLeftIcon size={14} />
                     </button>
                     <span className="vl-date-title-btn">{viewYear} 年</span>
-                    <button
-                      type="button"
-                      aria-label="下一年"
-                      className="vl-date-nav-btn"
-                      onClick={() => setViewYear((y) => y + 1)}
-                    >
+                    <button type="button" aria-label="下一年" className="vl-date-nav-btn" onClick={() => setViewYear((y) => y + 1)}>
                       <ChevronsRightIcon size={14} />
                     </button>
                   </div>
@@ -531,11 +534,17 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
           title={title}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
+          aria-invalid={hasError || undefined}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popoverId : undefined}
           data-testid={dataTestId}
-          className={cx('vl-date-trigger', `vl-date-trigger--${size}`, className)}
+          className={cx(
+            'vl-date-trigger',
+            `vl-date-trigger--${size}`,
+            hasError && 'vl-date-trigger--error',
+            className,
+          )}
           onClick={() => !disabled && setOpen((v) => !v)}
         >
           <span className={cx('vl-date-trigger__text', !value && 'vl-date-trigger__text--placeholder')}>

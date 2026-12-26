@@ -1,10 +1,24 @@
 import React, { useRef, useState } from 'react'
 import { cx } from '../../core/cx'
-import { CloseIcon } from '../../core/icons'
+import { CloseIcon, UploadCloudIcon } from '../../core/icons'
+
+export type FileDropRejectReason = 'file-too-large' | 'too-many-files' | 'invalid-type'
+
+export interface FileDropRejection {
+  file: File
+  reason: FileDropRejectReason
+}
 
 export interface FileDropProps {
   accept?: string
   multiple?: boolean
+  /** 单文件最大字节数（超出时触发 onReject 并拦截） */
+  maxSize?: number
+  /** 最多允许保留的文件总数（超出时触发 onReject 并拦截） */
+  maxFiles?: number
+  onReject?: (rejected: FileDropRejection[]) => void
+  compact?: boolean
+  error?: boolean | string
   disabled?: boolean
   files?: File[]
   onFilesChange?: (files: File[]) => void
@@ -19,9 +33,35 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 }
 
+function matchesAccept(file: File, accept?: string): boolean {
+  if (!accept || !accept.trim() || accept.trim() === '*' || accept.trim() === '*/*') return true
+  const tokens = accept
+    .split(',')
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean)
+  if (tokens.length === 0) return true
+  const name = file.name.toLowerCase()
+  const mime = (file.type || '').toLowerCase()
+
+  return tokens.some((token) => {
+    if (token === '*' || token === '*/*') return true
+    if (token.startsWith('.')) return name.endsWith(token)
+    if (token.endsWith('/*')) {
+      const prefix = token.slice(0, -1)
+      return mime.startsWith(prefix)
+    }
+    return mime === token
+  })
+}
+
 export function FileDrop({
   accept,
   multiple = true,
+  maxSize,
+  maxFiles,
+  onReject,
+  compact = false,
+  error,
   disabled = false,
   files: controlledFiles,
   onFilesChange,
@@ -29,16 +69,44 @@ export function FileDrop({
   hint = '支持本地文件上传',
   className,
 }: FileDropProps) {
+  const hasError = Boolean(error)
   const isControlled = controlledFiles !== undefined
   const [internal, setInternal] = useState<File[]>([])
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const files = isControlled ? controlledFiles : internal
 
-  const emitFiles = (incoming: FileList | null) => {
+  const emitFiles = (incoming: FileList | File[] | null) => {
     if (!incoming || incoming.length === 0) return
     const list = Array.from(incoming)
-    const next = multiple ? [...files, ...list] : list.slice(0, 1)
+    const rejected: FileDropRejection[] = []
+    const valid: File[] = []
+
+    const effectiveCap = !multiple ? 1 : maxFiles
+    const existingCount = multiple ? files.length : 0
+
+    for (const file of list) {
+      if (!matchesAccept(file, accept)) {
+        rejected.push({ file, reason: 'invalid-type' })
+        continue
+      }
+      if (maxSize !== undefined && file.size > maxSize) {
+        rejected.push({ file, reason: 'file-too-large' })
+        continue
+      }
+      if (effectiveCap !== undefined && existingCount + valid.length >= effectiveCap) {
+        rejected.push({ file, reason: 'too-many-files' })
+        continue
+      }
+      valid.push(file)
+    }
+
+    if (rejected.length > 0) {
+      onReject?.(rejected)
+    }
+    if (valid.length === 0) return
+
+    const next = multiple ? [...files, ...valid] : valid.slice(0, 1)
     if (!isControlled) setInternal(next)
     onFilesChange?.(next)
   }
@@ -50,13 +118,18 @@ export function FileDrop({
   }
 
   return (
-    <div className={cx('vl-filedrop', className)}>
+    <div className={cx('vl-filedrop', compact && 'vl-filedrop--compact', className)}>
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled || undefined}
+        aria-invalid={hasError || undefined}
         data-dragging={dragging ? 'true' : undefined}
-        className="vl-filedrop__zone vl-focusable"
+        className={cx(
+          'vl-filedrop__zone',
+          'vl-focusable',
+          hasError && 'vl-filedrop__zone--error',
+        )}
         onClick={() => !disabled && inputRef.current?.click()}
         onKeyDown={(e) => {
           if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
@@ -87,8 +160,13 @@ export function FileDrop({
             e.target.value = ''
           }}
         />
-        <span className="vl-filedrop__title">{title}</span>
-        {hint && <span className="vl-filedrop__hint">{hint}</span>}
+        <span className="vl-filedrop__icon" aria-hidden="true">
+          <UploadCloudIcon size={compact ? 18 : 22} />
+        </span>
+        <div className="vl-filedrop__copy">
+          <span className="vl-filedrop__title">{title}</span>
+          {hint && <span className="vl-filedrop__hint">{hint}</span>}
+        </div>
       </div>
 
       {files.length > 0 && (
@@ -96,10 +174,11 @@ export function FileDrop({
           {files.map((f, idx) => (
             <div key={`${f.name}-${idx}`} className="vl-filedrop__item">
               <span className="vl-filedrop__name">{f.name}</span>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <div className="vl-filedrop__meta">
                 <span className="vl-filedrop__size">{formatBytes(f.size)}</span>
                 <button
                   type="button"
+                  disabled={disabled}
                   aria-label={`移除 ${f.name}`}
                   className="vl-filedrop__remove vl-focusable"
                   onClick={() => removeAt(idx)}

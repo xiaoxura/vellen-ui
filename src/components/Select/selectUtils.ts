@@ -1,6 +1,9 @@
+import type React from 'react'
+
 export interface SelectOptionItem {
   value: string
   label: string
+  description?: React.ReactNode
   disabled?: boolean
 }
 
@@ -90,6 +93,7 @@ export function normalizeSelectOptions(entries: readonly SelectOptionEntry[]): P
         const flatOpt: FlatSelectOption = {
           value: String(opt.value),
           label: opt.label,
+          description: opt.description,
           disabled: groupDisabled || Boolean(opt.disabled),
           flatIndex: flatOptions.length,
           groupLabel: entry.label,
@@ -109,6 +113,7 @@ export function normalizeSelectOptions(entries: readonly SelectOptionEntry[]): P
       const flatOpt: FlatSelectOption = {
         value: String(entry.value),
         label: entry.label,
+        description: entry.description,
         disabled: Boolean(entry.disabled),
         flatIndex: flatOptions.length,
       }

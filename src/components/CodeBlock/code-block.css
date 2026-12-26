@@ -59,8 +59,44 @@
     overflow-x: auto;
     font-family: var(--vl-font-code);
     font-size: var(--vl-font-size-code);
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--vl-text);
     tab-size: 2;
+  }
+
+  .vl-codeblock__pre--lines {
+    padding: 10px 0;
+  }
+
+  .vl-codeblock__pre--lines > code {
+    display: block;
+    min-width: fit-content;
+  }
+
+  .vl-codeblock__line {
+    display: flex;
+    align-items: baseline;
+    padding: 0 16px;
+    border-left: 2px solid transparent;
+  }
+
+  .vl-codeblock__line[data-highlighted="true"] {
+    background-color: color-mix(in srgb, var(--vl-accent) 12%, transparent);
+    border-left-color: var(--vl-accent);
+  }
+
+  .vl-codeblock__ln {
+    display: inline-block;
+    min-width: 28px;
+    padding-right: 14px;
+    text-align: right;
+    color: var(--vl-text-subtle);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .vl-codeblock__text {
+    white-space: pre;
   }
 }

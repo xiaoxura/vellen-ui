@@ -222,3 +222,52 @@ export function PipetteIcon({ size = 14, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function MinusIcon({ size = 12, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <path d="M5 12h14" />
+    </svg>
+  )
+}
+
+export interface SortIconProps extends Omit<IconProps, 'order'> {
+  order?: 'asc' | 'desc' | null
+}
+
+export function SortIcon({ size = 13, order = null, ...props }: SortIconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <path d="m8 9 4-4 4 4" opacity={order === 'desc' ? 0.32 : order === 'asc' ? 1 : 0.55} />
+      <path d="m16 15-4 4-4-4" opacity={order === 'asc' ? 0.32 : order === 'desc' ? 1 : 0.55} />
+    </svg>
+  )
+}
+
+export function CopyIcon({ size = 13, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <rect width="14" height="14" x="8" y="8" rx="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  )
+}
+
+export function UploadCloudIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2" />
+      <path d="M12 12v9" />
+      <path d="m16 16-4-4-4 4" />
+    </svg>
+  )
+}
+
+export function InboxIcon({ size = 22, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} {...props}>
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+    </svg>
+  )
+}

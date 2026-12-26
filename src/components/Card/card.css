@@ -7,6 +7,17 @@
     box-shadow: inset 0 1px 0 var(--vl-hi), var(--vl-shadow-card);
   }
 
+  .vl-card--surface {
+    background-color: var(--vl-surface);
+    box-shadow: none;
+  }
+
+  .vl-card--elevated {
+    background-color: var(--vl-card-elevated);
+    border-color: var(--vl-border-strong);
+    box-shadow: inset 0 1px 0 var(--vl-hi), var(--vl-shadow-card-hover);
+  }
+
   .vl-card--interactive {
     cursor: pointer;
     transition:
@@ -30,19 +41,49 @@
   }
 
   .vl-card__header {
-    padding: 15px 18px;
+    padding: var(--vl-pad-card-header);
     border-bottom: 1px solid var(--vl-border);
   }
 
   .vl-card__content {
-    padding: 18px;
+    padding: var(--vl-pad-card);
   }
 
   .vl-card__footer {
-    padding: 12px 18px;
+    padding: 11px var(--vl-pad-card);
     border-top: 1px solid var(--vl-border);
     background-color: color-mix(in srgb, var(--vl-surface) 55%, var(--vl-card));
     border-bottom-left-radius: calc(var(--vl-radius-card) - 1px);
     border-bottom-right-radius: calc(var(--vl-radius-card) - 1px);
+  }
+
+  /* —— Padding Modifiers —— */
+  .vl-card--pad-sm > .vl-card__header {
+    padding: 10px 14px;
+  }
+
+  .vl-card--pad-sm > .vl-card__content {
+    padding: 12px 14px;
+  }
+
+  .vl-card--pad-sm > .vl-card__footer {
+    padding: 9px 14px;
+  }
+
+  .vl-card--pad-none {
+    overflow: hidden;
+  }
+
+  .vl-card--pad-none > .vl-card__content {
+    padding: 0;
+  }
+
+  .vl-card--pad-none > .vl-table-wrap,
+  .vl-card--pad-none > .vl-group,
+  .vl-card--pad-none > .vl-card__content > .vl-table-wrap,
+  .vl-card--pad-none > .vl-card__content > .vl-group {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 }

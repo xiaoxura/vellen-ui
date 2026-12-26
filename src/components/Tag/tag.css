@@ -21,6 +21,21 @@
       color var(--vl-dur-1) var(--vl-ease-out);
   }
 
+  .vl-tag--sm {
+    height: 22px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11px;
+    border-radius: var(--vl-radius-xs);
+  }
+
+  .vl-tag__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   .vl-tag--clickable {
     cursor: pointer;
   }

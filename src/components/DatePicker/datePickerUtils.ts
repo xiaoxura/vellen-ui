@@ -110,6 +110,24 @@ export function shiftMonth(year: number, month: number, delta: number): ParsedMo
   return { year: Math.floor(zeroBased / 12), month: ((zeroBased % 12) + 12) % 12 + 1 }
 }
 
+export function shiftDateValue(dateStr: string, deltaDays: number): ParsedDate & { dateStr: string } | null {
+  const parsed = parseDateValue(dateStr)
+  if (!parsed) return null
+  const d = new Date(parsed.year, parsed.month - 1, parsed.day + deltaDays)
+  const year = d.getFullYear()
+  const month = d.getMonth() + 1
+  const day = d.getDate()
+  return { year, month, day, dateStr: formatDateValue(year, month, day) }
+}
+
+export function resolveCalendarArrowDelta(key: string): number {
+  if (key === 'ArrowLeft') return -1
+  if (key === 'ArrowRight') return 1
+  if (key === 'ArrowUp') return -7
+  if (key === 'ArrowDown') return 7
+  return 0
+}
+
 export function buildCalendarGrid(year: number, month: number): CalendarCell[] {
   const firstDow = new Date(year, month - 1, 1).getDay()
   const leadingCount = (firstDow + 6) % 7

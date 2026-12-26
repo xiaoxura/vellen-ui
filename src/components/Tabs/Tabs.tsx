@@ -13,6 +13,8 @@ export interface TabsProps<T extends string = string> {
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
+  /** 标签栏右侧附加操作区域（如筛选按钮、链接或徽标） */
+  extra?: React.ReactNode
   className?: string
   listClassName?: string
   panelClassName?: string
@@ -23,6 +25,7 @@ export function Tabs<T extends string = string>({
   value,
   defaultValue,
   onValueChange,
+  extra,
   className,
   listClassName,
   panelClassName,
@@ -83,45 +86,56 @@ export function Tabs<T extends string = string>({
 
   const activeItem = items.find((i) => i.value === activeValue)
 
+  const listNode = (
+    <div
+      ref={listRef}
+      role="tablist"
+      data-ready={bar.ready ? 'true' : undefined}
+      className={cx('vl-tabs-list', extra !== undefined && 'vl-tabs-list--in-bar', listClassName)}
+      style={
+        {
+          '--vl-tab-x': `${bar.x}px`,
+          '--vl-tab-w': `${bar.w}px`,
+        } as React.CSSProperties
+      }
+      onKeyDown={handleKeyDown}
+    >
+      <span className="vl-tabs-indicator" aria-hidden="true" />
+      {items.map((item, idx) => {
+        const selected = item.value === activeValue
+        return (
+          <button
+            key={item.value}
+            ref={(el) => {
+              btnRefs.current[idx] = el
+            }}
+            id={`${baseId}-tab-${item.value}`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
+            aria-controls={`${baseId}-panel-${item.value}`}
+            disabled={item.disabled}
+            className="vl-tabs-trigger vl-focusable"
+            onClick={() => !item.disabled && select(item.value)}
+          >
+            {item.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+
   return (
     <div className={className}>
-      <div
-        ref={listRef}
-        role="tablist"
-        data-ready={bar.ready ? 'true' : undefined}
-        className={cx('vl-tabs-list', listClassName)}
-        style={
-          {
-            '--vl-tab-x': `${bar.x}px`,
-            '--vl-tab-w': `${bar.w}px`,
-          } as React.CSSProperties
-        }
-        onKeyDown={handleKeyDown}
-      >
-        <span className="vl-tabs-indicator" aria-hidden="true" />
-        {items.map((item, idx) => {
-          const selected = item.value === activeValue
-          return (
-            <button
-              key={item.value}
-              ref={(el) => {
-                btnRefs.current[idx] = el
-              }}
-              id={`${baseId}-tab-${item.value}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
-              aria-controls={`${baseId}-panel-${item.value}`}
-              disabled={item.disabled}
-              className="vl-tabs-trigger vl-focusable"
-              onClick={() => !item.disabled && select(item.value)}
-            >
-              {item.label}
-            </button>
-          )
-        })}
-      </div>
+      {extra !== undefined ? (
+        <div className="vl-tabs-bar">
+          {listNode}
+          <div className="vl-tabs-extra">{extra}</div>
+        </div>
+      ) : (
+        listNode
+      )}
 
       {activeItem && activeItem.content !== undefined && (
         <div

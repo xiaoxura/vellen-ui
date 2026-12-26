@@ -49,7 +49,9 @@
       transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
   }
 
-  .vl-check-native:checked + .vl-checkbox-box {
+  .vl-check-native:checked + .vl-checkbox-box,
+  .vl-check-native:indeterminate + .vl-checkbox-box,
+  .vl-checkbox-box[data-indeterminate="true"] {
     background-color: var(--vl-accent);
     border-color: var(--vl-accent);
   }
@@ -75,7 +77,9 @@
       transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
   }
 
-  .vl-check-native:checked + .vl-checkbox-box .vl-checkbox-mark {
+  .vl-check-native:checked + .vl-checkbox-box .vl-checkbox-mark,
+  .vl-check-native:indeterminate + .vl-checkbox-box .vl-checkbox-mark,
+  .vl-checkbox-box[data-indeterminate="true"] .vl-checkbox-mark {
     opacity: 1;
     transform: scale(1);
   }
@@ -116,6 +120,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
   }
 
   .vl-check-label {
@@ -140,5 +145,41 @@
     flex-direction: row;
     flex-wrap: wrap;
     gap: 16px;
+  }
+
+  /* —— Card Variant —— */
+  .vl-radio-group--card {
+    gap: 8px;
+  }
+
+  .vl-radio-group--card.vl-radio-group--row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+
+  .vl-radio-card {
+    padding: 12px 14px;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-border);
+    background-color: var(--vl-card);
+    box-shadow: inset 0 1px 0 var(--vl-hi), var(--vl-shadow-card);
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-radio-card:hover:not(.vl-check-field--disabled) {
+      border-color: var(--vl-border-strong);
+      background-color: color-mix(in srgb, var(--vl-surface) 40%, var(--vl-card));
+    }
+  }
+
+  .vl-radio-card[data-checked="true"] {
+    border-color: var(--vl-accent);
+    background-color: color-mix(in srgb, var(--vl-accent-soft) 55%, var(--vl-card));
+    box-shadow: inset 0 0 0 0.5px var(--vl-accent-border);
   }
 }

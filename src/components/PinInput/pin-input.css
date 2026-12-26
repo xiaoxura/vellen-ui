@@ -5,6 +5,14 @@
     gap: 8px;
   }
 
+  .vl-pin--sm {
+    gap: 6px;
+  }
+
+  .vl-pin--lg {
+    gap: 10px;
+  }
+
   .vl-pin__cell {
     width: 40px;
     height: 44px;
@@ -16,6 +24,7 @@
     font-family: var(--vl-font-code);
     font-size: 18px;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     text-align: center;
     caret-color: var(--vl-accent);
     transition:
@@ -23,10 +32,31 @@
       box-shadow var(--vl-dur-2) var(--vl-ease-out);
   }
 
+  .vl-pin--sm .vl-pin__cell {
+    width: 34px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .vl-pin--lg .vl-pin__cell {
+    width: 46px;
+    height: 52px;
+    font-size: 21px;
+  }
+
   .vl-pin__cell:focus {
     outline: none;
     border-color: var(--vl-accent);
     box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-pin--error .vl-pin__cell {
+    border-color: var(--vl-danger);
+  }
+
+  .vl-pin--error .vl-pin__cell:focus {
+    border-color: var(--vl-danger);
+    box-shadow: 0 0 0 2px var(--vl-danger-soft);
   }
 
   .vl-pin__cell:disabled {

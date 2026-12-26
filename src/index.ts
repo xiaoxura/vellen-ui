@@ -14,6 +14,7 @@ export {
   Textarea,
   type InputProps,
   type InputSize,
+  type TextareaAutoResizeOptions,
   type TextareaProps,
 } from './components/Input/Input'
 
@@ -47,6 +48,7 @@ export {
   RadioGroup,
   type CheckboxProps,
   type RadioGroupProps,
+  type RadioGroupVariant,
   type RadioOption,
 } from './components/Selection/Selection'
 
@@ -62,7 +64,14 @@ export { ThemeToggle, type ThemeToggleProps } from './components/SlidingNav/Them
 
 export { Group, Row, type RowProps } from './components/Group/Group'
 
-export { Avatar, AvatarGroup, type AvatarProps, type AvatarSize } from './components/Avatar/Avatar'
+export {
+  Avatar,
+  AvatarGroup,
+  getAvatarInitials,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+} from './components/Avatar/Avatar'
 
 export {
   Progress,
@@ -72,7 +81,12 @@ export {
   type SkeletonProps,
 } from './components/Progress/Progress'
 
-export { Table, type TableColumn, type TableProps } from './components/Table/Table'
+export {
+  Table,
+  type TableColumn,
+  type TableProps,
+  type TableSortOrder,
+} from './components/Table/Table'
 
 export { CodeBlock, type CodeBlockProps } from './components/CodeBlock/CodeBlock'
 
@@ -124,7 +138,7 @@ export {
   type CommandPaletteProps,
 } from './components/CommandPalette/CommandPalette'
 
-export { Field, type FieldProps } from './components/Field/Field'
+export { Field, type FieldOrientation, type FieldProps } from './components/Field/Field'
 export { Alert, type AlertProps, type AlertTone } from './components/Alert/Alert'
 export { EmptyState, type EmptyStateProps } from './components/EmptyState/EmptyState'
 export { Popover, type PopoverProps } from './components/Popover/Popover'
@@ -133,16 +147,22 @@ export {
   confirm,
   type ConfirmOptions,
 } from './components/Confirm/Confirm'
-export { Tag, type TagProps, type TagTone } from './components/Tag/Tag'
+export { Tag, type TagProps, type TagSize, type TagTone } from './components/Tag/Tag'
 
 export {
   Combobox,
   type ComboboxOption,
   type ComboboxProps,
+  type ComboboxSize,
 } from './components/Combobox/Combobox'
 export { NumberInput, type NumberInputProps } from './components/NumberInput/NumberInput'
-export { PinInput, type PinInputProps } from './components/PinInput/PinInput'
-export { FileDrop, type FileDropProps } from './components/FileDrop/FileDrop'
+export { PinInput, type PinInputProps, type PinInputSize } from './components/PinInput/PinInput'
+export {
+  FileDrop,
+  type FileDropProps,
+  type FileDropRejection,
+  type FileDropRejectReason,
+} from './components/FileDrop/FileDrop'
 export { Spinner, type SpinnerProps, type SpinnerSize } from './components/Spinner/Spinner'
 
 export {
@@ -169,6 +189,7 @@ export {
   Badge,
   LiveDot,
   type BadgeProps,
+  type BadgeSize,
   type BadgeVariant,
   type LiveDotProps,
 } from './components/Badge/Badge'
@@ -178,7 +199,9 @@ export {
   CardContent,
   CardFooter,
   CardHeader,
+  type CardPadding,
   type CardProps,
+  type CardVariant,
 } from './components/Card/Card'
 
 export { Dialog, type DialogProps, type DialogSize } from './components/Dialog/Dialog'

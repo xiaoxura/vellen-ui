@@ -29,7 +29,7 @@
     height: 100%;
     border-radius: var(--vl-radius-pill);
     background-color: var(--vl-accent);
-    transition: width 75ms var(--vl-ease-out);
+    transition: width calc(75ms * var(--vl-ms)) var(--vl-ease-out);
   }
 
   .vl-slider__thumb {
@@ -44,9 +44,9 @@
     transform: translateY(-50%);
     pointer-events: none;
     transition:
-      transform 110ms var(--vl-spring-snappy),
-      box-shadow 110ms var(--vl-ease-out),
-      left 75ms var(--vl-ease-out);
+      transform calc(110ms * var(--vl-ms)) var(--vl-spring-snappy),
+      box-shadow calc(110ms * var(--vl-ms)) var(--vl-ease-out),
+      left calc(75ms * var(--vl-ms)) var(--vl-ease-out);
   }
 
   @media (hover: hover) {

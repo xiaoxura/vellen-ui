@@ -1,11 +1,38 @@
 @layer components {
   .vl-table-wrap {
+    position: relative;
     width: 100%;
     overflow-x: auto;
     border-radius: var(--vl-radius-card);
     border: 1px solid var(--vl-border);
     background-color: var(--vl-card);
     box-shadow: inset 0 1px 0 var(--vl-hi), var(--vl-shadow-card);
+  }
+
+  .vl-table-wrap[data-loading="true"] tbody {
+    opacity: 0.56;
+    pointer-events: none;
+    transition: opacity var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-table-wrap[data-loading="true"]::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-bottom: -2px;
+    z-index: 3;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--vl-accent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: vl-table-progress calc(1200ms * var(--vl-ms)) ease-in-out infinite;
   }
 
   .vl-table {
@@ -18,9 +45,15 @@
 
   .vl-table th,
   .vl-table td {
-    padding: 10px 14px;
+    padding: var(--vl-table-cell-pad);
     text-align: left;
     vertical-align: middle;
+  }
+
+  .vl-table--dense th,
+  .vl-table--dense td {
+    padding: 6px 12px;
+    font-size: var(--vl-font-size-xs);
   }
 
   .vl-table thead th {
@@ -29,8 +62,16 @@
     color: var(--vl-text-subtle);
     letter-spacing: 0.02em;
     white-space: nowrap;
-    background-color: color-mix(in srgb, var(--vl-surface) 55%, var(--vl-card));
+    background-color: color-mix(in srgb, var(--vl-surface) 58%, var(--vl-card));
     border-bottom: 1px solid var(--vl-border);
+  }
+
+  .vl-table--sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: color-mix(in srgb, var(--vl-surface) 78%, var(--vl-card));
+    box-shadow: 0 1px 0 var(--vl-border);
   }
 
   .vl-table tbody tr {
@@ -42,21 +83,147 @@
     border-bottom: 0;
   }
 
+  .vl-table--striped tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--vl-surface) 45%, transparent);
+  }
+
+  .vl-table tbody tr[data-selected="true"] {
+    background-color: color-mix(in srgb, var(--vl-accent-soft) 52%, transparent);
+  }
+
   @media (hover: hover) {
     .vl-table tbody tr:hover {
       background-color: var(--vl-hover);
     }
+
+    .vl-table tbody tr[data-selected="true"]:hover {
+      background-color: color-mix(in srgb, var(--vl-accent-soft) 72%, transparent);
+    }
   }
 
-  .vl-table__num {
-    text-align: right !important;
+  .vl-table__row--clickable {
+    cursor: pointer;
+  }
+
+  .vl-table__row--clickable.vl-focusable:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--vl-accent);
+  }
+
+  /* —— Alignment & Check Column —— */
+  .vl-table th.vl-table__num,
+  .vl-table td.vl-table__num {
+    text-align: right;
     font-variant-numeric: tabular-nums;
   }
 
-  .vl-table__empty {
-    padding: 28px 16px !important;
-    text-align: center !important;
+  .vl-table th.vl-table__align-center,
+  .vl-table td.vl-table__align-center {
+    text-align: center;
+  }
+
+  .vl-table th.vl-table__check-col,
+  .vl-table td.vl-table__check-col {
+    width: 40px;
+    padding-right: 4px;
+    text-align: center;
+  }
+
+  /* —— Sortable Header Button —— */
+  .vl-table__sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: -4px -6px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-table__sort-btn:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-hover);
+    }
+  }
+
+  .vl-table__sort-btn[data-sorted] {
+    color: var(--vl-accent);
+  }
+
+  .vl-table__sort-icon {
+    flex-shrink: 0;
+  }
+
+  /* —— Ellipsis —— */
+  .vl-table td.vl-table__cell-ellipsis {
+    max-width: 260px;
+  }
+
+  .vl-table__ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* —— Structured Empty State —— */
+  .vl-table td.vl-table__empty {
+    padding: 32px 16px;
+    text-align: center;
     color: var(--vl-text-muted);
     font-size: var(--vl-font-size-xs);
   }
+
+  .vl-table__empty-inner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vl-table__empty-icon {
+    color: var(--vl-text-subtle);
+    opacity: 0.72;
+  }
+
+  /* —— Loading Skeleton —— */
+  .vl-table__skeleton {
+    display: inline-block;
+    height: 13px;
+    min-width: 36px;
+    vertical-align: middle;
+    border-radius: var(--vl-radius-xs);
+    background: linear-gradient(
+      90deg,
+      var(--vl-skeleton-base) 25%,
+      var(--vl-skeleton-shine) 50%,
+      var(--vl-skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: vl-table-shimmer calc(1500ms * var(--vl-ms)) ease-in-out infinite;
+  }
+
+  .vl-table__skeleton--box {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+  }
+}
+
+@keyframes vl-table-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes vl-table-progress {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }

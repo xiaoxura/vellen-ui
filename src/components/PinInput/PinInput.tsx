@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react'
 import { cx } from '../../core/cx'
 
+export type PinInputSize = 'sm' | 'md' | 'lg'
+
 export interface PinInputProps {
   length?: number
   value?: string
@@ -8,6 +10,10 @@ export interface PinInputProps {
   onChange?: (value: string) => void
   onComplete?: (value: string) => void
   mask?: boolean
+  /** 允许输入字母与数字（如邀请码/激活码）；默认仅允许数字 */
+  alphanumeric?: boolean
+  size?: PinInputSize
+  error?: boolean | string
   disabled?: boolean
   className?: string
   'aria-label'?: string
@@ -20,26 +26,43 @@ export function PinInput({
   onChange,
   onComplete,
   mask = false,
+  alphanumeric = false,
+  size = 'md',
+  error,
   disabled = false,
   className,
   'aria-label': ariaLabel = '验证码输入',
 }: PinInputProps) {
+  const hasError = Boolean(error)
   const isControlled = value !== undefined
   const [internal, setInternal] = useState(defaultValue.slice(0, length))
   const current = (isControlled ? value : internal).slice(0, length)
   const inputsRef = useRef<Array<HTMLInputElement | null>>([])
 
   const chars = Array.from({ length }, (_, i) => current[i] ?? '')
+  const sanitize = (raw: string) =>
+    alphanumeric ? raw.replace(/[^0-9a-zA-Z]/g, '') : raw.replace(/[^0-9]/g, '')
 
   const update = (nextChars: string[]) => {
     const next = nextChars.join('').slice(0, length)
     if (!isControlled) setInternal(next)
     onChange?.(next)
-    if (next.length === length) onComplete?.(next)
+    if (next.length === length && nextChars.every((c) => c.length === 1)) {
+      onComplete?.(next)
+    }
   }
 
   return (
-    <div role="group" aria-label={ariaLabel} className={cx('vl-pin', className)}>
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cx(
+        'vl-pin',
+        size !== 'md' && `vl-pin--${size}`,
+        hasError && 'vl-pin--error',
+        className,
+      )}
+    >
       {chars.map((ch, idx) => (
         <input
           key={idx}
@@ -47,21 +70,25 @@ export function PinInput({
             inputsRef.current[idx] = el
           }}
           type={mask ? 'password' : 'text'}
-          inputMode="numeric"
+          inputMode={alphanumeric ? 'text' : 'numeric'}
+          autoComplete="one-time-code"
           disabled={disabled}
+          aria-invalid={hasError || undefined}
           aria-label={`第 ${idx + 1} 位`}
           value={ch}
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => {
-            const raw = e.target.value.replace(/\s+/g, '')
-            if (!raw) {
+            const rawSpaceTrimmed = e.target.value.replace(/\s+/g, '')
+            if (!rawSpaceTrimmed) {
               const next = [...chars]
               next[idx] = ''
               update(next)
               return
             }
+            const clean = sanitize(rawSpaceTrimmed)
+            if (!clean) return
             const next = [...chars]
-            next[idx] = raw.slice(-1)
+            next[idx] = clean.slice(-1)
             update(next)
             if (idx < length - 1) inputsRef.current[idx + 1]?.focus()
           }}
@@ -79,7 +106,7 @@ export function PinInput({
             }
           }}
           onPaste={(e) => {
-            const pasted = e.clipboardData.getData('text').replace(/\s+/g, '')
+            const pasted = sanitize(e.clipboardData.getData('text'))
             if (!pasted) return
             e.preventDefault()
             const next = Array.from({ length }, (_, i) => pasted[i] ?? '')

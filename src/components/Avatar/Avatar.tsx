@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { cx } from '../../core/cx'
 
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -14,7 +14,7 @@ const CJK_RE = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/
 export function getAvatarInitials(name: string): string {
   const clean = name.trim()
   if (!clean) return '?'
-  if (/^[+-]?\d+$/.test(clean)) return clean.slice(0, 3)
+  if (/^[+-]?\d+$/.test(clean)) return clean.slice(0, 4)
   if (CJK_RE.test(clean)) {
     const chars = Array.from(clean.replace(/\s+/g, ''))
     return chars[0] ?? '?'
@@ -27,6 +27,14 @@ export function getAvatarInitials(name: string): string {
 }
 
 export function Avatar({ name, src, size = 'md', className, ...props }: AvatarProps) {
+  const [imgFailed, setImgFailed] = useState(false)
+
+  useEffect(() => {
+    setImgFailed(false)
+  }, [src])
+
+  const showImg = Boolean(src && !imgFailed)
+
   return (
     <span
       role="img"
@@ -34,8 +42,13 @@ export function Avatar({ name, src, size = 'md', className, ...props }: AvatarPr
       className={cx('vl-avatar', `vl-avatar--${size}`, className)}
       {...props}
     >
-      {src ? (
-        <img src={src} alt={name} className="vl-avatar__img" />
+      {showImg ? (
+        <img
+          src={src}
+          alt={name}
+          className="vl-avatar__img"
+          onError={() => setImgFailed(true)}
+        />
       ) : (
         <span className="vl-avatar__initials">{getAvatarInitials(name)}</span>
       )}
@@ -43,9 +56,45 @@ export function Avatar({ name, src, size = 'md', className, ...props }: AvatarPr
   )
 }
 
+export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** 超出数量时自动截断并在末尾追加 +N 计数头像 */
+  max?: number
+  /** 统一设置组内未显式指定尺寸的 Avatar 大小 */
+  size?: AvatarSize
+}
+
 export function AvatarGroup({
+  max,
+  size,
   className,
+  children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx('vl-avatar-group', className)} {...props} />
+}: AvatarGroupProps) {
+  const items = React.Children.toArray(children).filter(Boolean)
+  const cap = max !== undefined && max > 0 ? max : items.length
+  const visible = items.slice(0, cap)
+  const overflowCount = items.length - visible.length
+
+  const sizedVisible = size
+    ? visible.map((child) => {
+        if (React.isValidElement<AvatarProps>(child) && child.props.size === undefined) {
+          return React.cloneElement(child, { size })
+        }
+        return child
+      })
+    : visible
+
+  return (
+    <div className={cx('vl-avatar-group', className)} {...props}>
+      {sizedVisible}
+      {overflowCount > 0 && (
+        <Avatar
+          name={`+${overflowCount}`}
+          size={size ?? 'md'}
+          aria-label={`其余 ${overflowCount} 位成员`}
+          className="vl-avatar--overflow"
+        />
+      )}
+    </div>
+  )
 }

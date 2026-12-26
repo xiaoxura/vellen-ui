@@ -32,11 +32,25 @@
     font-size: var(--vl-font-size-lg);
   }
 
+  .vl-input--mono {
+    font-family: var(--vl-font-code);
+    font-size: var(--vl-font-size-code);
+  }
+
   .vl-textarea {
     min-height: 88px;
     padding: 10px 12px;
-    line-height: 1.5;
+    line-height: var(--vl-leading-ui, 1.5);
     resize: vertical;
+  }
+
+  .vl-textarea--autoresize {
+    resize: none;
+    min-height: 64px;
+  }
+
+  .vl-textarea--with-count {
+    padding-bottom: 26px;
   }
 
   .vl-input::placeholder,
@@ -66,6 +80,135 @@
   .vl-textarea--error:focus {
     border-color: var(--vl-danger);
     box-shadow: 0 0 0 2px var(--vl-danger-soft);
+  }
+
+  /* —— Composite Input Group (leading / trailing / clearable) —— */
+  .vl-input-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: var(--vl-h-md);
+    padding: 0 10px;
+    border-radius: var(--vl-radius-control);
+    border: 1px solid var(--vl-border-strong);
+    background-color: var(--vl-bg);
+    color: var(--vl-text);
+    cursor: text;
+    transition:
+      border-color var(--vl-dur-2) var(--vl-ease-out),
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-input-group--sm {
+    height: var(--vl-h-sm);
+    padding: 0 8px;
+    gap: 5px;
+  }
+
+  .vl-input-group--lg {
+    height: var(--vl-h-lg);
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .vl-input-group:focus-within {
+    border-color: var(--vl-accent);
+    box-shadow: 0 0 0 2px var(--vl-accent-soft);
+  }
+
+  .vl-input-group--error {
+    border-color: var(--vl-danger);
+  }
+
+  .vl-input-group--error:focus-within {
+    border-color: var(--vl-danger);
+    box-shadow: 0 0 0 2px var(--vl-danger-soft);
+  }
+
+  .vl-input-group--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .vl-input.vl-input--grouped {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .vl-input.vl-input--grouped:focus {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .vl-input.vl-input--grouped:disabled {
+    opacity: 1;
+  }
+
+  .vl-input-group__lead,
+  .vl-input-group__trail {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-xs);
+    user-select: none;
+  }
+
+  .vl-input-group__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: transparent;
+    color: var(--vl-text-subtle);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-input-group__clear:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-surface);
+    }
+  }
+
+  /* —— Textarea Count —— */
+  .vl-textarea-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .vl-textarea__count {
+    position: absolute;
+    right: 10px;
+    bottom: 7px;
+    font-family: var(--vl-font-code);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--vl-text-subtle);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .vl-textarea__count--limit {
+    color: var(--vl-warning);
+    font-weight: 600;
   }
 
   /* —— SecretInput —— */

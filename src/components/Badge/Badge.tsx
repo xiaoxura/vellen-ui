@@ -10,13 +10,25 @@ export type BadgeVariant =
   | 'danger'
   | 'code'
 
+export type BadgeSize = 'sm' | 'md'
+
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant
+  size?: BadgeSize
 }
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ className, variant = 'default', ...props }, ref) => (
-    <span ref={ref} className={cx('vl-badge', `vl-badge--${variant}`, className)} {...props} />
+  ({ className, variant = 'default', size = 'md', ...props }, ref) => (
+    <span
+      ref={ref}
+      className={cx(
+        'vl-badge',
+        `vl-badge--${variant}`,
+        size === 'sm' && 'vl-badge--sm',
+        className,
+      )}
+      {...props}
+    />
   ),
 )
 Badge.displayName = 'Badge'
