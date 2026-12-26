@@ -37,7 +37,7 @@ const STYLE_ENTRIES = [
   {
     entry: 'vellen-ui/tailwind.css',
     scope: 'Tailwind CSS v4 @theme inline 语义令牌桥接',
-    note: '提供 bg-bg、bg-surface、bg-fill、text-accent 等工具类',
+    note: '提供 bg-bg、bg-surface、bg-fill、text-accent、text-accent-text 等工具类',
   },
   {
     entry: 'vellen-ui/styles/base.css',

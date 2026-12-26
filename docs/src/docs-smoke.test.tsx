@@ -200,5 +200,36 @@ describe('docs site architecture, routing & 50-page suite', () => {
       }
       view.unmount()
     }
+
+    // Verify ColorPicker local theme sandbox & Theming live preview adapt cleanly under dark mode
+    const colorPage = DOC_PAGES.find((p) => p.path === '/docs/color-picker')!
+    const darkColorView = render(
+      <VellenProvider defaultTheme="wuye">
+        <DocNavContext.Provider value={{ currentPath: colorPage.path, pages: DOC_PAGES }}>
+          {colorPage.render()}
+        </DocNavContext.Provider>
+      </VellenProvider>,
+    )
+    const sandboxBtn = screen.getByRole('button', { name: '品牌强调按钮' })
+    const sandboxWrap = sandboxBtn.closest('[style*="--vl-accent-fg"]') as HTMLElement | null
+    expect(sandboxWrap).not.toBeNull()
+    expect(sandboxWrap?.style.getPropertyValue('--vl-accent-fg')).toBe('#FFFFFF')
+    expect(sandboxWrap?.style.getPropertyValue('--vl-accent-soft')).toContain('16%')
+    expect(sandboxWrap?.style.getPropertyValue('--vl-accent-text')).toContain('#FFFFFF')
+    darkColorView.unmount()
+
+    const themingPage = DOC_PAGES.find((p) => p.path === '/docs/theming')!
+    const darkThemingView = render(
+      <VellenProvider defaultTheme="wuye">
+        <DocNavContext.Provider value={{ currentPath: themingPage.path, pages: DOC_PAGES }}>
+          {themingPage.render()}
+        </DocNavContext.Provider>
+      </VellenProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '应用到当前页' }))
+    expect(document.documentElement.getAttribute('data-color-mode')).toBe('light')
+    fireEvent.click(screen.getByRole('button', { name: '恢复预设主题' }))
+    expect(document.documentElement.getAttribute('data-color-mode')).toBeNull()
+    darkThemingView.unmount()
   })
 })

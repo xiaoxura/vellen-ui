@@ -10,6 +10,7 @@ import {
   DEFAULT_COLOR_PRESETS,
   DatePicker,
   Field,
+  useVellen,
 } from 'vellen-ui'
 import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '../../doc/DocKit'
 
@@ -279,7 +280,41 @@ const CUSTOM_SWATCHES = [
   '#18181B',
 ] as const
 
+function hexLuminance(hex: string): number {
+  const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#1F6E58'
+  const toLinear = (offset: number) => {
+    const c = Number.parseInt(clean.slice(offset, offset + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * toLinear(1) + 0.7152 * toLinear(3) + 0.0722 * toLinear(5)
+}
+
+function buildLocalAccentVars(hex: string, isDark: boolean): React.CSSProperties {
+  const lum = hexLuminance(hex)
+  const whiteContrast = 1.05 / (lum + 0.05)
+  const darkContrast = (lum + 0.05) / (0.0085 + 0.05)
+  const useLightFg = whiteContrast >= darkContrast
+  const accentFg = useLightFg ? '#FFFFFF' : '#090D14'
+  const lightTextMix = lum > 0.38 ? '32%' : lum > 0.22 ? '50%' : '76%'
+  const darkTextMix = lum < 0.06 ? '28%' : lum < 0.2 ? '54%' : '82%'
+
+  return {
+    '--vl-accent': hex,
+    '--vl-accent-fg': accentFg,
+    '--vl-accent-soft': `color-mix(in srgb, ${hex} ${isDark ? '16%' : '10%'}, var(--vl-bg))`,
+    '--vl-accent-soft-hover': `color-mix(in srgb, ${hex} ${isDark ? '22%' : '15%'}, var(--vl-bg))`,
+    '--vl-accent-text': isDark
+      ? `color-mix(in srgb, ${hex} ${darkTextMix}, #FFFFFF)`
+      : `color-mix(in srgb, ${hex} ${lightTextMix}, var(--vl-text))`,
+    '--vl-accent-border': `color-mix(in srgb, ${hex} ${isDark ? '34%' : '26%'}, var(--vl-bg))`,
+    '--vl-accent-hover': `color-mix(in srgb, ${hex} 90%, ${useLightFg ? '#000000' : '#FFFFFF'})`,
+    maxWidth: 460,
+    margin: '0 auto',
+  } as React.CSSProperties
+}
+
 export function ColorPickerDocPage() {
+  const { colorMode } = useVellen()
   const [brandColor, setBrandColor] = useState('#1F6E58')
   const [tagColor, setTagColor] = useState('#B8522E')
 
@@ -327,20 +362,7 @@ export function ColorPickerDocPage() {
         description="将选中颜色赋给局部容器的 --vl-accent 变量，即可实时预览品牌色派生效果。"
       >
         <Demo layout="block">
-          <div
-            style={
-              {
-                '--vl-accent': brandColor,
-                '--vl-accent-soft': `color-mix(in srgb, ${brandColor} 10%, var(--vl-bg))`,
-                '--vl-accent-soft-hover': `color-mix(in srgb, ${brandColor} 15%, var(--vl-bg))`,
-                '--vl-accent-text': `color-mix(in srgb, ${brandColor} 76%, var(--vl-text))`,
-                '--vl-accent-border': `color-mix(in srgb, ${brandColor} 26%, var(--vl-bg))`,
-                '--vl-accent-hover': `color-mix(in srgb, ${brandColor} 88%, var(--vl-text))`,
-                maxWidth: 460,
-                margin: '0 auto',
-              } as React.CSSProperties
-            }
-          >
+          <div style={buildLocalAccentVars(brandColor, colorMode === 'dark')}>
             <Card>
               <CardHeader>
                 <div className="u-between">

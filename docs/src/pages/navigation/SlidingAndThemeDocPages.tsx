@@ -67,7 +67,8 @@ function VariantTabsRow({ variant, label }: { variant: SlidingTabsPillVariant; l
           padding: 4,
           gap: 4,
           borderRadius: 'var(--vl-radius-control)',
-          backgroundColor: 'var(--vl-fill)',
+          backgroundColor: variant === 'surface' ? 'var(--vl-fill)' : 'var(--vl-card)',
+          border: variant === 'surface' ? 0 : '1px solid var(--vl-border)',
         }}
       >
         {TAB_ITEMS.map((item) => {
@@ -94,9 +95,11 @@ function VariantTabsRow({ variant, label }: { variant: SlidingTabsPillVariant; l
                 color:
                   active && variant === 'accent'
                     ? 'var(--vl-accent-fg)'
-                    : active
-                      ? 'var(--vl-text)'
-                      : 'var(--vl-text-muted)',
+                    : active && variant === 'soft'
+                      ? 'var(--vl-accent-text)'
+                      : active
+                        ? 'var(--vl-text)'
+                        : 'var(--vl-text-muted)',
               }}
             >
               {item.label}

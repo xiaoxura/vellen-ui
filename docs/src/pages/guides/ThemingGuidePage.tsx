@@ -19,7 +19,7 @@ const CORE_6_TOKENS = [
   {
     token: '--vl-accent',
     role: '品牌强调色，用于强调按钮、焦点环与选中高亮',
-    derived: '--vl-accent-soft、--vl-accent-text、--vl-accent-border、--vl-accent-hover',
+    derived: '--vl-accent-soft、--vl-accent-soft-hover、--vl-accent-text、--vl-accent-border',
   },
   {
     token: '--vl-accent-fg',
@@ -93,11 +93,20 @@ export function ThemingPage() {
     ] as const
     if (!livePreview) {
       for (const [k] of keys) root.style.removeProperty(k)
+      root.removeAttribute('data-color-mode')
       return
     }
+    const cleanBg = /^#[0-9a-fA-F]{6}$/.test(bg) ? bg : '#F7F9F8'
+    const bgLum =
+      (0.2126 * Number.parseInt(cleanBg.slice(1, 3), 16) +
+        0.7152 * Number.parseInt(cleanBg.slice(3, 5), 16) +
+        0.0722 * Number.parseInt(cleanBg.slice(5, 7), 16)) /
+      255
+    root.setAttribute('data-color-mode', bgLum < 0.35 ? 'dark' : 'light')
     for (const [k, v] of keys) root.style.setProperty(k, v)
     return () => {
       for (const [k] of keys) root.style.removeProperty(k)
+      root.removeAttribute('data-color-mode')
     }
   }, [livePreview, accent, accentFg, bg, surface, text, codeBg])
 
