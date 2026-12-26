@@ -164,7 +164,7 @@ export function SlidingNavDocPage() {
   <a aria-current={active === 'runners' ? 'page' : undefined} onClick={...}>编译节点</a>
 </SlidingNav>`}
         >
-          <Card style={{ maxWidth: 320 }}>
+          <Card style={{ maxWidth: 'min(100%, 320px)' }}>
             <CardHeader>
               <strong>二维纵向导航滑块实测</strong>
             </CardHeader>

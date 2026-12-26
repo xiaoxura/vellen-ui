@@ -174,7 +174,7 @@ export function DividerDocPage() {
   <Badge size="sm" variant="verified">0 Deps</Badge>
 </div>`}
         >
-          <Card style={{ maxWidth: 540 }}>
+          <Card style={{ maxWidth: 'min(100%, 540px)' }}>
             <CardContent className="u-stack">
               <div className="u-between">
                 <strong>构建产物签名报告</strong>

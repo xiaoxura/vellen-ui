@@ -355,7 +355,7 @@ export function PinInputDocPage() {
           layout="block"
           code={`<PinInput length={6} alphanumeric value={inviteCode} onChange={(v) => setInviteCode(v.toUpperCase())} />`}
         >
-          <Card style={{ maxWidth: 460 }}>
+          <Card style={{ maxWidth: 'min(100%, 460px)' }}>
             <CardHeader>
               <div className="u-between">
                 <strong>边缘网关配对短码</strong>

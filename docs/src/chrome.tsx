@@ -130,6 +130,8 @@ export function SiteHeader({ path }: { path: string }) {
             <Button
               size="sm"
               variant="outline"
+              className="site-search-btn"
+              aria-label="搜索文档 (⌘K)"
               leading={<SearchIcon size={14} />}
               onClick={() => setSearchOpen(true)}
             >
@@ -140,6 +142,7 @@ export function SiteHeader({ path }: { path: string }) {
             <Button
               size="sm"
               variant="secondary"
+              aria-label={`切换主题（当前：${currentMeta?.name ?? theme}）`}
               leading={<PaletteIcon size={14} />}
               onClick={() => setThemeOpen(true)}
             >
@@ -150,9 +153,10 @@ export function SiteHeader({ path }: { path: string }) {
                   borderRadius: 999,
                   backgroundColor: 'var(--vl-accent)',
                   display: 'inline-block',
+                  flexShrink: 0,
                 }}
               />
-              <span>{currentMeta?.name ?? theme}</span>
+              <span className="site-theme-name">{currentMeta?.name ?? theme}</span>
             </Button>
 
             <Button

@@ -165,7 +165,7 @@ export function SelectDocPage() {
   options={DEPLOY_REGIONS}
 />`}
         >
-          <div style={{ maxWidth: 380 }}>
+          <div style={{ maxWidth: 'min(100%, 380px)' }}>
             <Field label="目标部署可用区" htmlFor="sel-region">
               <Select
                 id="sel-region"
@@ -197,7 +197,7 @@ export function SelectDocPage() {
   </optgroup>
 </Select>`}
         >
-          <div style={{ width: 280 }}>
+          <div style={{ width: 280, maxWidth: '100%' }}>
             <Select value={license} onValueChange={setLicense} aria-label="开源许可证">
               <optgroup label="宽松开源协议">
                 <option value="mit">MIT License</option>
@@ -374,7 +374,7 @@ export function ComboboxDocPage() {
   onValueChange={(v) => setBundles(v as string[])}
 />`}
         >
-          <Card style={{ maxWidth: 540 }}>
+          <Card style={{ maxWidth: 'min(100%, 540px)' }}>
             <CardHeader>
               <strong>按需样式打包器（CSS Bundle Picker）</strong>
             </CardHeader>

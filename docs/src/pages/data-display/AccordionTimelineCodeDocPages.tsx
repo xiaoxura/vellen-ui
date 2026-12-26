@@ -192,7 +192,7 @@ export function TimelineDocPage() {
   ]}
 />`}
         >
-          <div style={{ maxWidth: 560 }}>
+          <div style={{ maxWidth: 'min(100%, 560px)' }}>
             <Timeline
               items={[
                 {

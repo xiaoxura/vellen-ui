@@ -91,7 +91,7 @@ export function CardDocPage() {
   <CardFooter>...</CardFooter>
 </Card>`}
         >
-          <Card variant={variant} padding={padding} style={{ maxWidth: 480 }}>
+          <Card variant={variant} padding={padding} style={{ maxWidth: 'min(100%, 480px)' }}>
             <CardHeader>
               <div className="u-between">
                 <strong>边缘缓存节点 · ap-east-1</strong>
@@ -233,7 +233,7 @@ export function GroupDocPage() {
   />
 </Group>`}
         >
-          <div style={{ maxWidth: 560 }}>
+          <div style={{ maxWidth: 'min(100%, 560px)' }}>
             <Group>
               <Row
                 leading={<PaletteIcon size={16} />}

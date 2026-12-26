@@ -225,7 +225,7 @@ export function ButtonDocPage() {
         description="在卡片底部操作栏中组合幽灵取消、描边预检与主强调提交按钮，区分明确的主次动线。"
       >
         <Demo layout="block">
-          <Card style={{ maxWidth: 540 }}>
+          <Card style={{ maxWidth: 'min(100%, 540px)' }}>
             <CardHeader>
               <div className="u-between">
                 <strong>发布桌面端安装包 v2.8.0-rc.3</strong>
@@ -274,7 +274,7 @@ export function ButtonDocPage() {
               禁用态锚点链接
             </Button>
           </div>
-          <div style={{ maxWidth: 340 }}>
+          <div style={{ maxWidth: 'min(100%, 340px)' }}>
             <Button block variant="subtle">
               通栏操作按钮 (block)
             </Button>
@@ -402,7 +402,7 @@ export function FieldDocPage() {
   <Input id="ws-slug" mono value={slug} onChange={...} error={Boolean(slugError)} />
 </Field>`}
         >
-          <div className="u-stack" style={{ maxWidth: 560 }}>
+          <div className="u-stack" style={{ maxWidth: 'min(100%, 560px)' }}>
             <Field
               orientation={orientation}
               label="工作区短标识"
@@ -473,7 +473,7 @@ export function FieldDocPage() {
         description="当传入 error 时，底部柔和的 description 自动切换为高对比危险色报错文本；清空上方输入框中的空格与大写字母即可观察平滑恢复。"
       >
         <Demo layout="block">
-          <div style={{ maxWidth: 440 }}>
+          <div style={{ maxWidth: 'min(100%, 440px)' }}>
             <Field
               label="Webhook 回调地址"
               htmlFor="demo-webhook-err"

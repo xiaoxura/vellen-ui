@@ -95,7 +95,7 @@ export function SliderDocPage() {
           code={`<Slider min={13} max={22} step={1} value={fontSize} onChange={setFontSize} />
 <Slider min={1.3} max={2.1} step={0.05} value={lineHeight} onChange={setLineHeight} />`}
         >
-          <Card style={{ maxWidth: 560 }}>
+          <Card style={{ maxWidth: 'min(100%, 560px)' }}>
             <CardHeader>
               <div className="u-between">
                 <strong>数字校样排版调音器</strong>
@@ -147,7 +147,7 @@ export function SliderDocPage() {
 
       <DocSection title="常规流量配比与禁用态">
         <Demo layout="col">
-          <div style={{ maxWidth: 420 }} className="u-stack">
+          <div style={{ maxWidth: 'min(100%, 420px)' }} className="u-stack">
             <Field label={`金丝雀分流权重 (${trafficWeight}%)`} htmlFor="sl-canary">
               <Slider
                 id="sl-canary"
@@ -323,7 +323,7 @@ export function FileDropDocPage() {
   hint="支持 .json / .yml / .md，单文件 ≤ 2 MB，最多 3 份"
 />`}
         >
-          <div style={{ maxWidth: 540 }} className="u-stack">
+          <div style={{ maxWidth: 'min(100%, 540px)' }} className="u-stack">
             <FileDrop
               compact={compact}
               accept=".json,.yml,.yaml,.md"

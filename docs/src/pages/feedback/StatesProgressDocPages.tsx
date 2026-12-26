@@ -151,7 +151,7 @@ export function ProgressDocPage() {
           }
           code={`<Progress label="构建分包压缩进度" value={${val}} showValue tone="${autoTone}" />`}
         >
-          <div className="u-stack" style={{ maxWidth: 520 }}>
+          <div className="u-stack" style={{ maxWidth: 'min(100%, 520px)' }}>
             <Progress
               label="构建分包压缩进度（自动联动语义色）"
               value={val}
@@ -221,7 +221,7 @@ export function SkeletonDocPage() {
   </div>
 </div>`}
         >
-          <Card style={{ maxWidth: 460 }}>
+          <Card style={{ maxWidth: 'min(100%, 460px)' }}>
             <CardContent className="u-stack">
               {!loaded ? (
                 <>

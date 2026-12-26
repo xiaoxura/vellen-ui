@@ -110,7 +110,7 @@ export function SegmentedDocPage() {
   ]}
 />`}
         >
-          <div style={{ maxWidth: block ? '100%' : 520 }}>
+          <div style={{ maxWidth: block ? '100%' : 'min(100%, 520px)' }}>
             <Segmented
               aria-label="产物分析视角"
               size={size}

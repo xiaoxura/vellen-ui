@@ -65,17 +65,28 @@ describe('docs site architecture, routing & 50-page suite', () => {
     const siteCss = readFileSync(resolve(__dirname, 'site.css'), 'utf8')
     const docCss = readFileSync(resolve(__dirname, 'doc/doc.css'), 'utf8')
     const homeCss = readFileSync(resolve(__dirname, 'home/home.css'), 'utf8')
+    const segDoc = readFileSync(
+      resolve(__dirname, 'pages/navigation/SegmentedTabsDocPages.tsx'),
+      'utf8',
+    )
 
     const sidebarIdx = siteCss.indexOf('.docs-sidebar {')
     const hideDesktopIdx = siteCss.indexOf('.docs-sidebar.docs-sidebar--desktop')
     expect(sidebarIdx).toBeGreaterThan(-1)
     expect(hideDesktopIdx).toBeGreaterThan(sidebarIdx)
+
+    const kbdIdx = siteCss.indexOf('.site-kbd {')
+    const hideXsIdx = siteCss.indexOf('.site-hide-xs.site-hide-xs')
+    expect(kbdIdx).toBeGreaterThan(-1)
+    expect(hideXsIdx).toBeGreaterThan(kbdIdx)
+    expect(siteCss).toContain('@media (max-width: 520px)')
     expect(siteCss).toContain('white-space: nowrap;')
 
     for (const css of [siteCss, docCss, homeCss]) {
       expect(css).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
     }
     expect(docCss).toContain('.demo-stage > *')
+    expect(segDoc).toContain("min(100%, 520px)")
   })
 
   it('renders Home Split Hero and switches cleanly across all 4 interactive stages', () => {

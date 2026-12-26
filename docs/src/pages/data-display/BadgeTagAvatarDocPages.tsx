@@ -402,7 +402,7 @@ export function AvatarDocPage() {
   <Avatar name="Ken Thompson" />
 </AvatarGroup>`}
         >
-          <Card style={{ maxWidth: 460 }}>
+          <Card style={{ maxWidth: 'min(100%, 460px)' }}>
             <CardContent className="u-between">
               <div>
                 <div style={{ fontWeight: 600, fontSize: 13.5 }}>v0.2 发版评审委员会</div>

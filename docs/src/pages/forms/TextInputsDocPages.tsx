@@ -137,7 +137,7 @@ export function InputDocPage() {
   onChange={(e) => setQuery(e.target.value)}
 />`}
         >
-          <div className="u-stack" style={{ maxWidth: 480 }}>
+          <div className="u-stack" style={{ maxWidth: 'min(100%, 480px)' }}>
             <Input
               size={size}
               mono={mono}
@@ -174,7 +174,7 @@ export function InputDocPage() {
   onChange={(e) => setChangelog(e.target.value)}
 />`}
         >
-          <div style={{ maxWidth: 540 }}>
+          <div style={{ maxWidth: 'min(100%, 540px)' }}>
             <Field
               label="版本发版摘要（Release Notes）"
               htmlFor="demo-release-notes"
@@ -306,7 +306,7 @@ export function SecretInputDocPage() {
   />
 </Field>`}
         >
-          <div style={{ maxWidth: 480 }}>
+          <div style={{ maxWidth: 'min(100%, 480px)' }}>
             <Field
               label="生产环境 API 密钥"
               htmlFor="demo-secret-key"
@@ -346,7 +346,7 @@ export function SecretInputDocPage() {
   onChange={(e) => setWebhookSecret(e.target.value)}
 />`}
         >
-          <Card style={{ maxWidth: 540 }}>
+          <Card style={{ maxWidth: 'min(100%, 540px)' }}>
             <CardHeader>
               <div className="u-between">
                 <strong>对象存储与签名凭据（S3 / Webhook）</strong>

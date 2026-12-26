@@ -141,7 +141,7 @@ export function DatePickerDocPage() {
   onChange={setValue}
 />`}
         >
-          <div style={{ width: 220 }}>
+          <div style={{ width: 220, maxWidth: '100%' }}>
             <DatePicker
               mode={mode}
               size={size}
@@ -158,7 +158,7 @@ export function DatePickerDocPage() {
         description="通过 min 与 max 自动约束结束日期不得早于起始日期，搭配 time 模式精确设定变更窗口。"
       >
         <Demo layout="block">
-          <Card style={{ maxWidth: 560 }}>
+          <Card style={{ maxWidth: 'min(100%, 560px)' }}>
             <CardHeader>
               <strong>年末核心库升级维护窗口</strong>
             </CardHeader>
@@ -334,7 +334,7 @@ export function ColorPickerDocPage() {
                 '--vl-accent': brandColor,
                 '--vl-accent-soft': `color-mix(in srgb, ${brandColor} 12%, var(--vl-bg))`,
                 '--vl-accent-border': `color-mix(in srgb, ${brandColor} 32%, var(--vl-bg))`,
-                maxWidth: 500,
+                maxWidth: 'min(100%, 500px)',
               } as React.CSSProperties
             }
           >

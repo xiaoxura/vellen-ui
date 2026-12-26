@@ -102,7 +102,7 @@ export function CheckboxDocPage() {
   label="授予全部 CI 流水线令牌权限"
 />`}
         >
-          <Card style={{ maxWidth: 520 }}>
+          <Card style={{ maxWidth: 'min(100%, 520px)' }}>
             <CardHeader>
               <div className="u-between">
                 <Checkbox
@@ -275,7 +275,7 @@ export function RadioGroupDocPage() {
   ]}
 />`}
         >
-          <div style={{ maxWidth: orientation === 'column' ? 500 : '100%' }}>
+          <div style={{ maxWidth: orientation === 'column' ? 'min(100%, 500px)' : '100%' }}>
             <RadioGroup
               aria-label="部署实例规格"
               variant={variant}
@@ -312,7 +312,7 @@ export function RadioGroupDocPage() {
 
       <DocSection title="整组禁用边界（disabled）">
         <Demo layout="block">
-          <div style={{ maxWidth: 460 }}>
+          <div style={{ maxWidth: 'min(100%, 460px)' }}>
             <RadioGroup
               aria-label="锁定的加密算法"
               variant="card"
@@ -419,7 +419,7 @@ export function SwitchDocPage() {
         description="点击整行或右侧拨杆均可联动切换，清晰承载配置说明。"
       >
         <Demo layout="block">
-          <div style={{ maxWidth: 520 }}>
+          <div style={{ maxWidth: 'min(100%, 520px)' }}>
             <Group>
               <Row
                 label="上传私有 SourceMap 映射表"

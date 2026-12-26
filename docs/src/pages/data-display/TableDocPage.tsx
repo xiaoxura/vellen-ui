@@ -289,7 +289,7 @@ export function TableDocPage() {
                   <Switch size="sm" checked={dense} onCheckedChange={setDense} />
                 </label>
               </div>
-              <div style={{ width: 220 }}>
+              <div style={{ width: 220, maxWidth: '100%' }}>
                 <Input
                   size="sm"
                   clearable
