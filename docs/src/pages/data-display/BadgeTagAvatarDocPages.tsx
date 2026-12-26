@@ -119,7 +119,7 @@ export function BadgeDocPage() {
         />
         <PropsTable
           title="LiveDotProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
           rows={LIVE_DOT_PROPS}
         />
         <A11yNotes
@@ -278,7 +278,7 @@ export function TagDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="TagProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
           rows={TAG_PROPS}
         />
         <A11yNotes
@@ -436,12 +436,12 @@ export function AvatarDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="AvatarProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
           rows={AVATAR_PROPS}
         />
         <PropsTable
           title="AvatarGroupProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
           rows={AVATAR_GROUP_PROPS}
         />
         <A11yNotes

@@ -33,7 +33,7 @@ const BUNDLE_DATA: readonly BundleRecord[] = [
     gzipKb: 16.4,
     buildMs: 38,
     status: 'verified',
-    note: '全量基础令牌、物理弹簧动效与 42 个组件样式合集',
+    note: '全量基础令牌、物理弹簧动效与全部组件样式合集',
   },
   {
     id: 'b-base',
@@ -51,7 +51,7 @@ const BUNDLE_DATA: readonly BundleRecord[] = [
     gzipKb: 1.8,
     buildMs: 9,
     status: 'verified',
-    note: '排序表头、粘性滚动、多选高亮行与骨架占位态',
+    note: '排序表头、粘性滚动、多选高亮行与骨架占位态（自动内联 selection 依赖）',
   },
   {
     id: 'b-themes',
@@ -90,7 +90,7 @@ const TABLE_PROPS: PropRow[] = [
     name: 'rowKey',
     type: '(row: T, index: number) => string | number',
     required: true,
-    description: '提取每行稳定唯一主键的函数（同时作为行多选 keys 的标识依据）。',
+    description: '提取每行稳定唯一主键的函数；在列排序前基于原始顺序（originalIndex）一次性计算并锁定行身份，切换排序方向时选中项绝不漂移。',
   },
   {
     name: 'sortKey / sortOrder',
@@ -127,7 +127,7 @@ const TABLE_PROPS: PropRow[] = [
     name: 'loading / loadingRows',
     type: 'boolean / number',
     default: 'false / 4',
-    description: '加载状态：空表时自动渲染对齐各列宽度的 Skeleton 骨架行；已有数据时在表头下方展示柔和遮罩与加载脉冲。',
+    description: '加载状态：空表时渲染对齐列宽的 Skeleton 骨架行；已有数据时显示顶部进度指示与柔和遮罩，并同步封锁行复选框、列排序与行点击/键盘激活。',
   },
   {
     name: 'empty / emptyText',
@@ -142,10 +142,15 @@ const TABLE_PROPS: PropRow[] = [
     description: 'striped 开启隔行微灰斑马纹；dense 进一步压缩单元格上下间距适合超高密日志流。',
   },
   {
-    name: 'stickyHeader / maxHeight',
-    type: 'boolean / number | string',
+    name: 'stickyHeader',
+    type: 'boolean',
     default: 'false',
-    description: '固定表头并在容器内纵向滚动（传入 maxHeight 时表头自动吸顶不随数据滚走）。',
+    description: '显式开启表头吸顶（position: sticky）；需设为 true 才会吸顶，常与 maxHeight 配合使用。',
+  },
+  {
+    name: 'maxHeight',
+    type: 'number | string',
+    description: '外层滚动容器的最大高度（如 200 或 "18rem"），配合 stickyHeader 实现表体纵向滚动时表头常驻可见。',
   },
   {
     name: 'onRowClick',
@@ -153,9 +158,19 @@ const TABLE_PROPS: PropRow[] = [
     description: '行点击回调（如唤起右侧详情 Drawer）；点击首列复选框时已做冒泡隔离，不会误触行点击。',
   },
   {
-    name: 'caption / className',
+    name: 'caption',
     type: 'string',
-    description: '原生 <caption> 表格标题与外层滚动包裹器自定义类名。',
+    description: '原生 <caption> 无障碍表格标题。',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    description: '附加到外层 .vl-table-wrap 滚动包裹容器的自定义类名。',
+  },
+  {
+    name: 'tableClassName',
+    type: 'string',
+    description: '附加到底层原生 <table> 元素的自定义类名。',
   },
 ]
 
@@ -386,7 +401,7 @@ export function TableDocPage() {
 
       <DocSection
         title="固定表头纵向滚动（stickyHeader + maxHeight）与空表加载骨架屏"
-        description="开启模拟空表 + loading 时，表格会自动根据当前列数与列对齐渲染等高的 Skeleton 骨架占位；长列表传入 maxHeight 后表头吸顶保持可见。"
+        description="开启模拟空表 + loading 时，表格会自动根据当前列数与列对齐渲染等高的 Skeleton 骨架占位；长列表同时开启 stickyHeader 并设置 maxHeight 后表头在容器内吸顶常驻。"
       >
         <Demo
           layout="col"
@@ -425,7 +440,11 @@ export function TableDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="TableProps<T>" rows={TABLE_PROPS} />
+        <PropsTable
+          title="TableProps<T>"
+          extendsNote="继承 Omit<React.TableHTMLAttributes<HTMLTableElement>, 'children'>，支持 ref 转发至底层 <table>"
+          rows={TABLE_PROPS}
+        />
         <PropsTable title="TableColumn<T>" rows={TABLE_COLUMN_PROPS} />
         <A11yNotes
           items={[

@@ -27,7 +27,7 @@
 | **多项目同步升级成本** | 低（版本号升级） | 高（多仓手工合并补丁） | **低（集中维护状态机，CSS 变量隔离项目个性）** |
 | **Tailwind CSS v4 兼容** | 常需 `!important` 抢权重 | 强绑定 Tailwind 工具类 | **原生 `@layer components`（全库 `0` 处 `!important`）** |
 | **换肤最少变量数** | 数十至上百个色阶变量 | 需重配整套色阶表 | **仅 `6` 项基础色，`color-mix()` 自动推演 28+ 语义色** |
-| **嵌套浮层与 ESC 纪律** | 各组件各自监听，易穿透 | 取决于组装方式 | **10 类浮层统一接入 LIFO `overlayStack` 栈顶隔离** |
+| **嵌套浮层与 ESC 纪律** | 各组件各自监听，易穿透 | 取决于组装方式 | **11 类浮层统一接入 LIFO `overlayStack` 栈顶隔离** |
 
 ---
 
@@ -36,7 +36,7 @@
 ```mermaid
 flowchart LR
   Inputs["6 项基础色输入\n(--vl-accent / bg / surface / text...)"] --> Mix["CSS color-mix() 派生引擎\n28+ 描边 / 柔强调 / 状态阶"]
-  Mix --> Layer["@layer components (0 !important)\n42 份独立单组件 CSS"]
+  Mix --> Layer["@layer components (0 !important)\n43 份自洽单组件 CSS"]
   Layer --> Host["宿主样式 & Tailwind v4\n@layer utilities 无冲突覆盖"]
   Motion["--vl-ms 无障碍总闸 × linear() 弹簧"] --> Layer
 ```
@@ -60,7 +60,8 @@ flowchart LR
 
 - **零 JS 动画运行时**：采用 CSS `linear()` 多点采样物理弹簧（柔和 `0%` 过冲、标准 `~3%` 过冲、清脆短回弹），全库所有时长统一乘以 `var(--vl-ms)`——在 `prefers-reduced-motion: reduce` 或 `data-vl-motion="reduced"` 下瞬间归零静默。
 - **指针坐标圆形揭幕**：`VellenProvider` 与 `ThemeToggle` 基于 View Transition API 从最近一次鼠标点击坐标向外做 `clip-path: circle()` 扩散换肤，并自动成对记忆最近使用的浅色与暗色主题。
-- **LIFO 叠层栈（`overlayStack`）**：`Dialog`、`Drawer`、`Confirm`、`CommandPalette`、`Select`、`Combobox`、`DatePicker`、`ColorPicker`、`DropdownMenu`/`ContextMenu`、`Popover` 共享同一全局栈。在 `Dialog` 内展开 `Select` 或 `confirm()` 时按 `Escape`，严格只关闭栈顶浮层并精准归还焦点。
+- **LIFO 叠层栈（`overlayStack`）**：`Dialog`、`Drawer`、`Confirm`、`CommandPalette`、`Select`、`Combobox`、`DatePicker`、`ColorPicker`、`DropdownMenu`/`ContextMenu`、`Popover`、`Tooltip` 全部共享同一全局栈。在 `Dialog` 内展开 `Select`、`Tooltip` 或 `confirm()` 时按 `Escape`，严格只关闭栈顶浮层并精准归还焦点。
+- **全量 `forwardRef` 与原生属性透传**：全部交互与展示组件（含泛型 `Table<T>`、`Select`、`Combobox`、`Tabs<T>`、`Segmented<T>`、`RadioGroup<T>` 等）均支持 `ref` 转发并透传原生 `className`、`aria-*`、`data-*` 属性。
 
 ---
 
@@ -134,16 +135,16 @@ export function App() {
 
 ## 样式入口与按需分包指南
 
-构建产物除全量样式表外，在 `dist/styles/` 下输出 `base.css` + **42 份独立单组件 CSS**（共 43 个子入口）：
+构建产物除全量样式表外，在 `dist/styles/` 下输出 `base.css` + **43 份自洽单组件 CSS**（共 44 个子入口；其中 `table.css`、`pagination.css`、`confirm.css`、`context-menu.css` 已自动打包其内部复用的子组件样式，按需组合零遗漏）：
 
 | 导出路径 | 用途说明 |
 | --- | --- |
-| `vellen-ui/styles.css` | 全量基础令牌、物理弹簧动效与全部 42 个组件样式（推荐常规项目） |
+| `vellen-ui/styles.css` | 全量基础令牌、物理弹簧动效与全部组件样式无重复合集（推荐常规项目） |
 | `vellen-ui/themes.css` | 内置 16 套浅/暗纸墨主题配色（12 浅 + 4 暗） |
 | `vellen-ui/page.css` | 可选页面级 `html`/`body` 画布排版、选区高亮与细滚动条 |
 | `vellen-ui/tailwind.css` | Tailwind CSS v4 `@theme inline` 语义颜色与三层字体桥接 |
 | `vellen-ui/styles/base.css` | 按需引入时的唯一前置基础包（Tokens + Motion + `.vl-focusable`） |
-| `vellen-ui/styles/<name>.css` | 42 份独立单组件样式（如 `button.css`、`table.css`、`dialog.css`） |
+| `vellen-ui/styles/<name>.css` | 43 份自洽单组件样式（如 `button.css`、`table.css`、`context-menu.css`） |
 
 按需最小化引入示例：
 

@@ -328,7 +328,11 @@ export function RadioGroupDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="RadioGroupProps<T>" rows={RADIO_GROUP_PROPS} />
+        <PropsTable
+          title="RadioGroupProps<T>"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至 role='radiogroup' 容器 <div>"
+          rows={RADIO_GROUP_PROPS}
+        />
         <PropsTable title="RadioOption<T>" rows={RADIO_OPTION_PROPS} />
         <A11yNotes
           items={[

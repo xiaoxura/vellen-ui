@@ -124,7 +124,11 @@ export function PaginationDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="PaginationProps" rows={PAGINATION_PROPS} />
+        <PropsTable
+          title="PaginationProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLElement>，支持 ref 转发至 <nav>"
+          rows={PAGINATION_PROPS}
+        />
         <A11yNotes
           items={[
             <>外层使用 <code>&lt;nav aria-label=&quot;分页导航&quot;&gt;</code>，当前激活页按钮显式携带 <code>aria-current=&quot;page&quot;</code>，首尾与上下页图标按钮均配备完整中文 <code>aria-label</code>。</>,
@@ -192,7 +196,7 @@ export function DividerDocPage() {
               <Divider />
 
               <p className="u-muted" style={{ margin: 0 }}>
-                全部 42 份单组件样式均已通过零 !important 静态扫描校验。
+                全部 43 份单组件样式分包均已通过零 !important 静态扫描校验。
               </p>
 
               <Divider label="可选分发目标" />
@@ -213,7 +217,7 @@ export function DividerDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="DividerProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
           rows={DIVIDER_PROPS}
         />
         <A11yNotes

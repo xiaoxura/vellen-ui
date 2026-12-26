@@ -114,7 +114,11 @@ export function CommandPaletteDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="CommandPaletteProps" rows={COMMAND_PALETTE_PROPS} />
+        <PropsTable
+          title="CommandPaletteProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至命令面板 <div>"
+          rows={COMMAND_PALETTE_PROPS}
+        />
         <PropsTable title="CommandItem" rows={COMMAND_ITEM_PROPS} />
         <A11yNotes
           items={[
@@ -213,10 +217,15 @@ export function TooltipDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="TooltipProps" rows={TOOLTIP_PROPS} />
+        <PropsTable
+          title="TooltipProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'content' | 'children'>，支持 ref 转发至 Portal 提示框 <div>"
+          rows={TOOLTIP_PROPS}
+        />
         <A11yNotes
           items={[
-            <>弹出时自动向触发元素注入 <code>aria-describedby</code> 指向 <code>role=&quot;tooltip&quot;</code> 节点；键盘 <code>:focus-visible</code> 聚焦时跳过延迟立即展示，按 <code>Escape</code> 或点击按钮执行动作时立即收起不遮挡视线。</>,
+            <>弹出时自动向触发元素注入 <code>aria-describedby</code> 指向 <code>role=&quot;tooltip&quot;</code> 节点；键盘 <code>:focus-visible</code> 聚焦时跳过延迟立即展示。</>,
+            <>统一接入全局 <code>overlayStack</code>（<code>useOverlayEscape</code>）：在 <code>Dialog</code> 或 <code>Drawer</code> 内悬停唤醒 <code>Tooltip</code> 时，首次按 <code>Escape</code> 严格仅收起栈顶提示框，绝不误关外层模态框。</>,
           ]}
         />
       </DocSection>

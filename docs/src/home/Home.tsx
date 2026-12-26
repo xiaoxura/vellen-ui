@@ -93,9 +93,10 @@ export function Home() {
             </h1>
 
             <p className="hero-lead">
-              拒绝臃肿运行时依赖与千篇一律的荧光后台感。<strong>vellen-ui</strong> 以{' '}
-              <code className="vl-mono">6</code> 项基础色自动推演 <code className="vl-mono">16</code>{' '}
-              套浅暗纸墨主题，将三层独立字体秩序、紧凑/舒展双密度几何与 CSS{' '}
+              拒绝臃肿运行时依赖与千篇一律的荧光后台感。<strong>vellen-ui</strong> 内置{' '}
+              <code className="vl-mono">16</code> 套浅暗纸墨主题预设（每套仅以{' '}
+              <code className="vl-mono">6</code> 项基础色经 <code className="vl-mono">color-mix()</code>{' '}
+              自动派生 28+ 语义令牌），将三层独立字体秩序、紧凑/舒展双密度几何与 CSS{' '}
               <code className="vl-mono">linear()</code> 物理弹簧凝聚进零 <code className="vl-mono">!important</code>{' '}
               的原生 <code className="vl-mono">@layer components</code> 架构。
             </p>
@@ -137,8 +138,8 @@ export function Home() {
                 <div className="hero-metric__label">双密度几何联动</div>
               </div>
               <div>
-                <div className="hero-metric__val">43 份 CSS</div>
-                <div className="hero-metric__label">零 !important 按需分包</div>
+                <div className="hero-metric__val">44 份 CSS</div>
+                <div className="hero-metric__label">零 !important 自洽分包</div>
               </div>
             </div>
           </div>

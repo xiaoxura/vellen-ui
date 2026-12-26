@@ -130,7 +130,11 @@ export function SegmentedDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="SegmentedProps<T>（SegmentedOption 为 { value, label, disabled? }）" rows={SEGMENTED_PROPS} />
+        <PropsTable
+          title="SegmentedProps<T>（SegmentedOption 为 { value, label, disabled? }）"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至 role='radiogroup' 容器 <div>"
+          rows={SEGMENTED_PROPS}
+        />
         <A11yNotes
           items={[
             <>容器声明 <code>role=&quot;radiogroup&quot;</code>，子按钮声明 <code>role=&quot;radio&quot;</code> 与 <code>aria-checked</code>，并采用 Roving TabIndex：支持 <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> 循环切换并自动跳过禁用分段。</>,
@@ -299,7 +303,11 @@ export function TabsDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="TabsProps<T>" rows={TABS_PROPS} />
+        <PropsTable
+          title="TabsProps<T>"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至根容器 <div>"
+          rows={TABS_PROPS}
+        />
         <PropsTable title="TabItem<T>" rows={TAB_ITEM_PROPS} />
         <A11yNotes
           items={[

@@ -98,6 +98,7 @@ const NUMBER_INPUT_PROPS: PropRow[] = [
   {
     name: 'aria-label',
     type: 'string',
+    default: "'数值输入'",
     description: '未配合可视 Field label 时的无障碍名称。',
   },
 ]
@@ -188,7 +189,7 @@ export function NumberInputDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="NumberInputProps"
-          extendsNote="支持 ref 转发至底层 <input type='text' inputMode='decimal'>"
+          extendsNote="继承 Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'prefix' | 'type' | 'min' | 'max' | 'step'>，支持 ref 转发至底层 <input>"
           rows={NUMBER_INPUT_PROPS}
         />
         <A11yNotes
@@ -399,7 +400,11 @@ export function PinInputDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="PinInputProps" rows={PIN_INPUT_PROPS} />
+        <PropsTable
+          title="PinInputProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'>，支持 ref 转发至分组容器 <div>"
+          rows={PIN_INPUT_PROPS}
+        />
         <A11yNotes
           items={[
             <>纯数字模式下自动设置 <code>inputMode=&quot;numeric&quot;</code>（移动端自动唤起纯净数字键盘），开启 <code>alphanumeric</code> 时切换为 <code>inputMode=&quot;text&quot;</code>；首格内置 <code>autoComplete=&quot;one-time-code&quot;</code> 支持系统短信验证码一键填入。</>,

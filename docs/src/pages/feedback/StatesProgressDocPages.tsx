@@ -93,7 +93,7 @@ export function EmptyStateDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="EmptyStateProps"
-          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>，支持 ref 转发"
           rows={EMPTY_STATE_PROPS}
         />
         <A11yNotes
@@ -168,7 +168,7 @@ export function ProgressDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="ProgressProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
           rows={PROGRESS_PROPS}
         />
         <A11yNotes
@@ -245,7 +245,7 @@ export function SkeletonDocPage() {
                     <Badge size="sm" variant="verified">已签名</Badge>
                   </div>
                   <div style={{ fontSize: 13.5, lineHeight: 1.6 }}>
-                    已完成全库 42 个组件样式包的零 !important 校验与三层字体栈解耦。
+                    已完成全库 43 个组件样式分包的零 !important 校验与三层字体栈解耦。
                   </div>
                 </>
               )}
@@ -257,7 +257,7 @@ export function SkeletonDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="SkeletonProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
           rows={SKELETON_PROPS}
         />
         <A11yNotes
@@ -320,7 +320,7 @@ export function SpinnerDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="SpinnerProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
           rows={SPINNER_PROPS}
         />
         <A11yNotes

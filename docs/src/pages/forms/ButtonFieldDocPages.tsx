@@ -493,7 +493,11 @@ export function FieldDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="FieldProps" rows={FIELD_PROPS} />
+        <PropsTable
+          title="FieldProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至外层 <div>"
+          rows={FIELD_PROPS}
+        />
         <A11yNotes
           items={[
             <>传入 <code>htmlFor</code> 并为子控件（包括 <code>Input</code>、<code>Select</code>、<code>Combobox</code>、<code>NumberInput</code>、<code>DatePicker</code>）设置相同 <code>id</code> 后，点击标签文字即可精准聚焦目标控件。</>,

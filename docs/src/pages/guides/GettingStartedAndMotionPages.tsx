@@ -21,7 +21,7 @@ import { A11yNotes, Demo, DocPage, DocSection, PropsTable, type PropRow } from '
 const STYLE_ENTRIES = [
   {
     entry: 'vellen-ui/styles.css',
-    scope: '全量样式（Tokens + Motion + Base + 42 个组件包）',
+    scope: '全量样式（Tokens + Motion + Base + 全部组件无重复合集）',
     note: '推荐常规项目一键接入，全包裹在 @layer components 内',
   },
   {
@@ -46,8 +46,8 @@ const STYLE_ENTRIES = [
   },
   {
     entry: 'vellen-ui/styles/<name>.css',
-    scope: '42 份独立单组件样式（如 table.css、dialog.css、input.css）',
-    note: '组件 JS 绝不隐式 import CSS，加载顺序 100% 由宿主掌控',
+    scope: '43 份自洽单组件样式（如 table.css、context-menu.css、dialog.css）',
+    note: '自动内联内部组合组件样式依赖，加载顺序 100% 由宿主掌控',
   },
 ]
 
@@ -465,8 +465,8 @@ export function MotionGuidePage() {
           columns={3}
           items={[
             {
-              label: '已接入的 10 类浮层',
-              value: 'Dialog、Drawer、Confirm、CommandPalette、Select、Combobox、DatePicker、ColorPicker、DropdownMenu/ContextMenu、Popover',
+              label: '已接入的 11 类浮层',
+              value: 'Dialog、Drawer、Confirm、CommandPalette、Select、Combobox、DatePicker、ColorPicker、DropdownMenu/ContextMenu、Popover、Tooltip',
             },
             {
               label: '引用计数滚动锁',

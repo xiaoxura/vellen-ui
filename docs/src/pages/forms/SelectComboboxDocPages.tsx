@@ -101,12 +101,28 @@ const SELECT_PROPS: PropRow[] = [
   {
     name: 'id / name',
     type: 'string',
-    description: 'id 用于联动 <Field htmlFor>；name 在存在时自动渲染隐藏 <input type="hidden"> 支持原生 FormData 提交。',
+    default: "name: ''",
+    description: 'id 用于联动 <Field htmlFor>；name 非空时自动渲染隐藏 <input type="hidden"> 支持原生 FormData 提交。',
+  },
+  {
+    name: 'title',
+    type: 'string',
+    description: '触发器按钮原生悬停提示文本。',
   },
   {
     name: 'className / menuClassName',
     type: 'string',
     description: '分别作用于触发器按钮与 Portal 下拉弹层面板的自定义类名。',
+  },
+  {
+    name: 'aria-label / aria-labelledby / aria-describedby',
+    type: 'string',
+    description: '触发器的无障碍标签名称与校验说明关联 ID。',
+  },
+  {
+    name: 'data-testid',
+    type: 'string',
+    description: '自动化测试定位标识（透传至触发器按钮）。',
   },
 ]
 
@@ -228,7 +244,7 @@ export function SelectDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="SelectProps"
-          extendsNote="支持 ref 转发至触发器 <button>；传入 name 时自动同步隐藏表单域"
+          extendsNote="继承 Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'type'>，支持 ref 转发至触发器 <button>"
           rows={SELECT_PROPS}
         />
         <PropsTable title="SelectOptionItem（SelectOptionGroup 为 { label, disabled?, options }）" rows={SELECT_OPTION_PROPS} />
@@ -325,6 +341,22 @@ const COMBOBOX_PROPS: PropRow[] = [
     type: 'boolean',
     default: 'false',
     description: '禁用组件交互。',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    description: '附加到外层 .vl-combobox 容器的自定义类名。',
+  },
+  {
+    name: 'aria-label',
+    type: 'string',
+    default: "'可搜索选择框'",
+    description: '内部 role="combobox" 搜索输入框的无障碍名称。',
+  },
+  {
+    name: 'aria-labelledby',
+    type: 'string',
+    description: '关联外部标签元素的 DOM ID。',
   },
 ]
 
@@ -439,7 +471,11 @@ export function ComboboxDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="ComboboxProps" rows={COMBOBOX_PROPS} />
+        <PropsTable
+          title="ComboboxProps"
+          extendsNote="继承 Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'>，支持 ref 转发至内部搜索 <input>"
+          rows={COMBOBOX_PROPS}
+        />
         <PropsTable title="ComboboxOption" rows={COMBOBOX_OPTION_PROPS} />
         <A11yNotes
           items={[

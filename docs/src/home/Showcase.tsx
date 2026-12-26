@@ -52,7 +52,7 @@ const BUNDLE_SPECS: readonly SpecRow[] = [
   { id: 's-table', pkg: 'styles/table.css', gzip: 1.8, role: '三态排序 + 半选多选 + 骨架' },
   { id: 's-themes', pkg: 'themes.css', gzip: 2.1, role: '16 套浅暗纸墨 6 色预设' },
   { id: 's-tw', pkg: 'tailwind.css', gzip: 0.6, role: 'Tailwind v4 @theme inline 桥接' },
-  { id: 's-full', pkg: 'styles.css (全量)', gzip: 16.4, role: '全部 42 个组件 @layer 合集' },
+  { id: 's-full', pkg: 'styles.css (全量)', gzip: 16.4, role: '全部组件 @layer 样式无重复合集' },
 ]
 
 export function Showcase() {
@@ -315,7 +315,7 @@ export function Showcase() {
         <CardContent className="u-stack">
           <div className="bento-head" style={{ marginBottom: 0 }}>
             <h2 className="bento-title">05 · 全局 overlayStack 栈顶隔离</h2>
-            <Badge size="sm" variant="outline">10 类浮层统一管理</Badge>
+            <Badge size="sm" variant="outline">11 类浮层统一管理</Badge>
           </div>
 
           <p className="u-muted" style={{ margin: 0, lineHeight: 1.6 }}>

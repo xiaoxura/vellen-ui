@@ -286,7 +286,7 @@ export function GroupDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="RowProps（Group 继承 React.HTMLAttributes<HTMLDivElement> 并支持 ref）"
-          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
           rows={ROW_PROPS}
         />
         <A11yNotes
@@ -396,6 +396,7 @@ export function DescriptionListDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="DescriptionListProps（DescriptionItem 为 { label, value }）"
+          extendsNote="继承 React.HTMLAttributes<HTMLDListElement>，支持 ref 转发至 <dl>"
           rows={DESC_LIST_PROPS}
         />
         <A11yNotes

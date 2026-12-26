@@ -61,7 +61,7 @@ export function AlertDocPage() {
         <Demo
           layout="col"
           code={`<Alert tone="info" title="按需分包提示" description="先引入 vellen-ui/styles/base.css 再引单组件样式。" />
-<Alert tone="verified" title="零 !important 扫描通过" description="42 份 CSS 分包层叠契约正常。" />
+<Alert tone="verified" title="零 !important 扫描通过" description="43 份组件 CSS 分包层叠契约正常。" />
 <Alert tone="warning" title="凭证即将到期" action={<Button size="xs" variant="outline">轮换密钥</Button>} />
 <Alert tone="danger" title="S3 桶签名拒绝" onClose={() => setDismissed(true)} />`}
         >
@@ -110,7 +110,7 @@ export function AlertDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="AlertProps"
-          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>，支持 ref 转发"
           rows={ALERT_PROPS}
         />
         <A11yNotes
@@ -169,7 +169,7 @@ toast.info('已归档版本 v0.1.0-alpha', {
 toast.info('正在推送产物…', { id: 'job-1', duration: 0 })
 toast.success('推送完成', { id: 'job-1', duration: 3200 })`}
         >
-          <Button variant="primary" onClick={() => toast.success('样式分包构建成功（43 份产物）')}>
+          <Button variant="primary" onClick={() => toast.success('样式分包构建成功（44 份产物）')}>
             成功 (success)
           </Button>
           <Button

@@ -129,7 +129,11 @@ export function AccordionDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="AccordionProps" rows={ACCORDION_PROPS} />
+        <PropsTable
+          title="AccordionProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至根容器 <div>"
+          rows={ACCORDION_PROPS}
+        />
         <PropsTable title="AccordionItem" rows={ACCORDION_ITEM_PROPS} />
         <A11yNotes
           items={[
@@ -237,7 +241,11 @@ export function TimelineDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="TimelineProps" rows={TIMELINE_PROPS} />
+        <PropsTable
+          title="TimelineProps"
+          extendsNote="继承 React.OlHTMLAttributes<HTMLOListElement>，支持 ref 转发至 <ol>"
+          rows={TIMELINE_PROPS}
+        />
         <PropsTable title="TimelineItem" rows={TIMELINE_ITEM_PROPS} />
         <A11yNotes
           items={[
@@ -363,7 +371,7 @@ export function CodeBlockDocPage() {
 [2/8] Reading src/styles/motion.css
 [3/8] Reading src/styles/base.css
 [4/8] Emitting dist/styles/base.css (2.9 KB gzip)
-[5/8] Emitting 42 standalone component bundles -> dist/styles/*.css
+[5/8] Emitting 43 self-contained component bundles -> dist/styles/*.css
 [6/8] Emitting dist/styles.css + themes.css + page.css + tailwind.css
 [7/8] Auditing @layer components for !important violations... 0 found
 [8/8] Build completed cleanly in 142ms`}
@@ -372,7 +380,11 @@ export function CodeBlockDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="CodeBlockProps" rows={CODE_BLOCK_PROPS} />
+        <PropsTable
+          title="CodeBlockProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至外层 <div>"
+          rows={CODE_BLOCK_PROPS}
+        />
         <A11yNotes
           items={[
             <>右上角复制按钮为键盘可聚焦 <code>&lt;button type=&quot;button&quot;&gt;</code>，点击后动态更新 <code>aria-label</code> 为「已复制代码」并在 1.6 秒后自动复位。</>,

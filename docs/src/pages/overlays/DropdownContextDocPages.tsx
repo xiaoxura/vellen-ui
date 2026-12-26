@@ -100,7 +100,11 @@ export function DropdownMenuDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="DropdownMenuProps" rows={DROPDOWN_PROPS} />
+        <PropsTable
+          title="DropdownMenuProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至 Portal 菜单面板 <div>"
+          rows={DROPDOWN_PROPS}
+        />
         <PropsTable title="DropdownMenuEntry (Item | Separator | Label)" rows={MENU_ENTRY_PROPS} />
         <A11yNotes
           items={[
@@ -157,9 +161,9 @@ export function ContextMenuDocPage() {
     <DocPage
       title="ContextMenu 右键菜单"
       subtitle="ContextMenu"
-      lead="在指针坐标原地唤醒的桌面级上下文菜单。与 DropdownMenu 完全共享 DropdownMenuEntry 数据结构与样式包（无需重复加载第二份 CSS），自动执行视口右下边缘碰撞回退。"
+      lead="在指针坐标原地唤醒的桌面级上下文菜单。与 DropdownMenu 完全共享 DropdownMenuEntry 数据结构，按需引入 styles/context-menu.css 时已自动打包底层菜单样式，并自动执行视口右下边缘碰撞回退。"
       importCode="import { ContextMenu } from 'vellen-ui'"
-      styleEntry="vellen-ui/styles/dropdown-menu.css"
+      styleEntry="vellen-ui/styles/context-menu.css"
     >
       <DocSection
         title="手稿画布右键审校实测"
@@ -216,7 +220,11 @@ export function ContextMenuDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="ContextMenuProps" rows={CONTEXT_MENU_PROPS} />
+        <PropsTable
+          title="ContextMenuProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发至触发包裹容器 <div>"
+          rows={CONTEXT_MENU_PROPS}
+        />
         <A11yNotes
           items={[
             <>除了标准鼠标右键触发，聚焦目标区域后按键盘上下文菜单键（<code>ContextMenu</code> 键或 <code>Shift + F10</code>）同样可在元素中心唤起菜单并进入键盘方向键导航；接入 <code>overlayStack</code> 支持 <code>Escape</code> 关闭。</>,

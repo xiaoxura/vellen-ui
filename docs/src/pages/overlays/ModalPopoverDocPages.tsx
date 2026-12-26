@@ -33,6 +33,7 @@ const DIALOG_PROPS: PropRow[] = [
   { name: 'closeLabel', type: 'string', default: "'关闭'", description: '右上角关闭按钮的无障碍 aria-label。' },
   { name: 'children', type: 'React.ReactNode', required: true, description: '弹窗主体内容。' },
   { name: 'className / bodyClassName', type: 'string', description: '分别附加到面板外框与内容区的类名。' },
+  { name: 'aria-labelledby / aria-describedby', type: 'string', description: '覆盖默认标题/副标题自动生成的无障碍关联 ID（如 hideHeader 时显式绑定外部标题）。' },
 ]
 
 export function DialogDocPage() {
@@ -150,7 +151,11 @@ export function DialogDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="DialogProps" rows={DIALOG_PROPS} />
+        <PropsTable
+          title="DialogProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>，支持 ref 转发至对话框面板 <div>"
+          rows={DIALOG_PROPS}
+        />
         <A11yNotes
           items={[
             <>Portal 渲染带有 <code>role=&quot;dialog&quot; aria-modal=&quot;true&quot;</code>，支持为任意子输入框标记 <code>data-autofocus=&quot;true&quot;</code> 实现打开即聚焦；关闭后焦点精确归还给打开前的触发按钮。</>,
@@ -267,7 +272,7 @@ export function DrawerDocPage() {
               items={[
                 { title: 'TypeScript 严格零警告检查', description: '耗时 1.4s' },
                 { title: 'Vitest 53 项单元测试验证', description: '耗时 2.1s' },
-                { title: '生成 ESM + 43 份独立 CSS 产物', description: '耗时 0.9s' },
+                { title: '生成 ESM + 44 份独立 CSS 产物', description: '耗时 0.9s' },
               ]}
             />
           </div>
@@ -275,7 +280,11 @@ export function DrawerDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="DrawerProps" rows={DRAWER_PROPS} />
+        <PropsTable
+          title="DrawerProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>，支持 ref 转发至抽屉面板 <div>"
+          rows={DRAWER_PROPS}
+        />
         <A11yNotes
           items={[
             <>声明 <code>role=&quot;dialog&quot; aria-modal=&quot;true&quot;</code>，Tab 焦点循环严格约束在当前抽屉内；在减弱动效模式下自动跳过水平滑行位移直接显现。</>,
@@ -378,7 +387,11 @@ export function PopoverDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="PopoverProps" rows={POPOVER_PROPS} />
+        <PropsTable
+          title="PopoverProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>，支持 ref 转发至气泡面板 <div>"
+          rows={POPOVER_PROPS}
+        />
         <A11yNotes
           items={[
             <>触发器自动注入 <code>aria-haspopup=&quot;dialog&quot;</code> 与 <code>aria-expanded</code>；弹层挂载至 <code>document.body</code> 并接入 <code>overlayStack</code>，贴近视口底部时自动向上翻转展开。</>,

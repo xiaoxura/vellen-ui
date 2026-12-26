@@ -67,9 +67,14 @@ const SLIDER_PROPS: PropRow[] = [
     description: '外层容器附加类名。',
   },
   {
-    name: 'aria-label / aria-labelledby',
+    name: 'aria-label / aria-labelledby / aria-describedby',
     type: 'string',
-    description: '滑块无障碍名称。',
+    description: '滑块无障碍名称与辅助描述元素 ID。',
+  },
+  {
+    name: 'data-testid',
+    type: 'string',
+    description: '自动化测试定位标识（透传至底层 range input）。',
   },
 ]
 
@@ -168,7 +173,7 @@ export function SliderDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="SliderProps"
-          extendsNote="支持 ref 转发至底层 <input type='range'>"
+          extendsNote="继承 Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'type' | 'min' | 'max' | 'step'>，支持 ref 转发至底层 <input type='range'>"
           rows={SLIDER_PROPS}
         />
         <A11yNotes
@@ -368,7 +373,11 @@ export function FileDropDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="FileDropProps" rows={FILE_DROP_PROPS} />
+        <PropsTable
+          title="FileDropProps"
+          extendsNote="继承 Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>，支持 ref 转发至外层容器 <div>"
+          rows={FILE_DROP_PROPS}
+        />
         <A11yNotes
           items={[
             <>拖放区自身渲染为可聚焦的 <code>role=&quot;button&quot; tabIndex=0</code> 容器，纯键盘用户可通过 <code>Tab</code> 聚焦后按 <code>Enter</code> 或 <code>Space</code> 直接唤起系统文件选择对话框。</>,

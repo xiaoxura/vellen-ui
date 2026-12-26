@@ -101,7 +101,11 @@ export function BreadcrumbDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="BreadcrumbProps" rows={BREADCRUMB_PROPS} />
+        <PropsTable
+          title="BreadcrumbProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLElement>，支持 ref 转发至 <nav>"
+          rows={BREADCRUMB_PROPS}
+        />
         <PropsTable title="BreadcrumbItem" rows={BREADCRUMB_ITEM_PROPS} />
         <A11yNotes
           items={[
@@ -199,7 +203,7 @@ export function StepsDocPage() {
   onChange={setStep}
   items={[
     { title: '类型与单测门禁', description: '53 项断言已通过' },
-    { title: '构建 ESM 与 43 份 CSS', description: '正在生成 dist/' },
+    { title: '构建 ESM 与 44 份 CSS', description: '正在生成 dist/' },
     { title: '制品哈希签名', description: 'Ed25519 离线加签' },
     { title: '推送本地 S3 存储桶', description: '需完成前置签名', disabled: step < 2 },
   ]}
@@ -219,7 +223,7 @@ export function StepsDocPage() {
                 }}
                 items={[
                   { title: '类型与单测门禁', description: 'tsc --noEmit & vitest' },
-                  { title: '生成按需 CSS 分包', description: '43 份 @layer 样式产物' },
+                  { title: '生成按需 CSS 分包', description: '44 份 @layer 样式产物' },
                   { title: '制品哈希加签', description: '生成 SHA-256 校验清单' },
                   {
                     title: '本地推送 S3 发版包',
@@ -273,7 +277,11 @@ export function StepsDocPage() {
       </DocSection>
 
       <DocSection title="API 参考">
-        <PropsTable title="StepsProps" rows={STEPS_PROPS} />
+        <PropsTable
+          title="StepsProps"
+          extendsNote="继承 Omit<React.OlHTMLAttributes<HTMLOListElement>, 'onChange'>，支持 ref 转发至 <ol>"
+          rows={STEPS_PROPS}
+        />
         <PropsTable title="StepItem" rows={STEP_ITEM_PROPS} />
         <A11yNotes
           items={[

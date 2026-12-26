@@ -78,9 +78,24 @@ const DATE_PICKER_PROPS: PropRow[] = [
     description: '关联 <Field htmlFor> 的触发器 DOM id。',
   },
   {
+    name: 'title',
+    type: 'string',
+    description: '触发器按钮原生悬停提示文本。',
+  },
+  {
     name: 'className / popoverClassName',
     type: 'string',
     description: '分别附加到触发器按钮与 Portal 日历浮层的自定义类名。',
+  },
+  {
+    name: 'aria-label / aria-labelledby',
+    type: 'string',
+    description: '触发器按钮的无障碍标签或关联标题 ID。',
+  },
+  {
+    name: 'data-testid',
+    type: 'string',
+    description: '自动化测试定位标识。',
   },
 ]
 
@@ -201,7 +216,7 @@ export function DatePickerDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="DatePickerProps"
-          extendsNote="支持 ref 转发至触发器 <button>"
+          extendsNote="继承 Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'type'>，支持 ref 转发至触发器 <button>"
           rows={DATE_PICKER_PROPS}
         />
         <A11yNotes
@@ -232,7 +247,7 @@ const COLOR_PICKER_PROPS: PropRow[] = [
     name: 'presets',
     type: 'readonly string[]',
     default: 'DEFAULT_COLOR_PRESETS',
-    description: '自定义预设色卡矩阵（默认内置 16 款经过纸墨对比度调校的色彩预设）。',
+    description: '自定义预设色卡矩阵（默认内置 24 款经过纸墨对比度调校的色彩预设）。',
   },
   {
     name: 'size',
@@ -252,6 +267,11 @@ const COLOR_PICKER_PROPS: PropRow[] = [
     description: '关联 <Field htmlFor> 的触发器 DOM id。',
   },
   {
+    name: 'title',
+    type: 'string',
+    description: '触发器按钮原生悬停提示文本。',
+  },
+  {
     name: 'className',
     type: 'string',
     description: '触发器按钮自定义类名。',
@@ -259,8 +279,13 @@ const COLOR_PICKER_PROPS: PropRow[] = [
   {
     name: 'aria-label / aria-labelledby',
     type: 'string',
-    default: "'选择颜色'",
-    description: '无障碍名称。',
+    default: "aria-label: '选择颜色'",
+    description: '触发器无障碍名称或关联标签 ID。',
+  },
+  {
+    name: 'data-testid',
+    type: 'string',
+    description: '自动化测试定位标识。',
   },
 ]
 
@@ -301,7 +326,7 @@ export function ColorPickerDocPage() {
             <div className="u-row" style={{ gap: 10 }}>
               <ColorPicker value={brandColor} onChange={setBrandColor} aria-label="主强调色" />
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>默认 16 色调色盘 (md)</div>
+                <div style={{ fontSize: 13, fontWeight: 600 }}>默认 24 色调色盘 (md)</div>
                 <code className="vl-mono u-muted">{brandColor}</code>
               </div>
             </div>
@@ -374,7 +399,7 @@ export function ColorPickerDocPage() {
       <DocSection title="API 参考">
         <PropsTable
           title="ColorPickerProps"
-          extendsNote="支持 ref 转发至触发器 <button>"
+          extendsNote="继承 Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'type'>，支持 ref 转发至触发器 <button>"
           rows={COLOR_PICKER_PROPS}
         />
         <A11yNotes
