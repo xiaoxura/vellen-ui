@@ -94,7 +94,7 @@ const INITIAL_ARTIFACTS: readonly ReleaseArtifact[] = [
   {
     id: 'rel-040-lts',
     version: 'v0.4.0-baseline',
-    target: 'go-gateway-linux-amd64',
+    target: 'gateway-linux-amd64',
     bucket: 's3://releases-cn/core-bin/',
     sha256: '6b86b273ff34fce19d6b',
     sizeMb: 11.2,
@@ -130,7 +130,7 @@ export function ReleaseStudioExample() {
     [filtered, page],
   )
 
-  const batchSignAndPush = () => {
+  const batchPublish = () => {
     const count = selectedKeys.length
     setArtifacts((prev) =>
       prev.map((row) =>
@@ -138,14 +138,14 @@ export function ReleaseStudioExample() {
       ),
     )
     setSelectedKeys([])
-    toast.success(`已从本地直推 ${count} 项签名构件至 S3 正式存储桶`)
+    toast.success(`已同步 ${count} 个构建包至存储桶`)
   }
 
   const columns = useMemo<Array<TableColumn<ReleaseArtifact>>>(
     () => [
       {
         key: 'target',
-        header: '构件与版本',
+        header: '文件与版本',
         width: '29%',
         sortable: (a, b) => a.target.localeCompare(b.target),
         render: (r) => (
@@ -161,38 +161,34 @@ export function ReleaseStudioExample() {
       },
       {
         key: 'state',
-        header: '发布状态',
-        width: 120,
+        header: '状态',
+        width: 118,
         render: (r) => {
           if (r.state === 'signed')
             return (
               <Badge size="sm" variant="verified">
                 <LiveDot />
-                已推 S3
+                已发布
               </Badge>
             )
           if (r.state === 'canary')
             return (
               <Badge size="sm" variant="accent">
-                5% 灰度
+                灰度中
               </Badge>
             )
           if (r.state === 'pending')
             return (
               <Badge size="sm" variant="warning">
-                待本地推送
+                待同步
               </Badge>
             )
-          return (
-            <Badge size="sm" variant="outline">
-              回滚基线
-            </Badge>
-          )
+          return <Badge size="sm">长期基线</Badge>
         },
       },
       {
         key: 'author',
-        header: '构建人',
+        header: '负责人',
         width: 118,
         render: (r) => (
           <div className="u-row" style={{ gap: 7, flexWrap: 'nowrap' }}>
@@ -203,9 +199,9 @@ export function ReleaseStudioExample() {
       },
       {
         key: 'sizeMb',
-        header: '包体大小',
+        header: '大小',
         align: 'right',
-        width: 108,
+        width: 104,
         sortable: (a, b) => a.sizeMb - b.sizeMb,
         render: (r) => <span className="vl-mono">{r.sizeMb.toFixed(1)} MB</span>,
       },
@@ -219,7 +215,7 @@ export function ReleaseStudioExample() {
       },
       {
         key: 'action',
-        header: '审计',
+        header: '操作',
         align: 'right',
         width: 86,
         render: (r) => (
@@ -231,7 +227,7 @@ export function ReleaseStudioExample() {
               setInspectRow(r)
             }}
           >
-            检视 →
+            详情 →
           </Button>
         ),
       },
@@ -243,31 +239,31 @@ export function ReleaseStudioExample() {
     <div className="ex-frame">
       <div className="ex-topbar">
         <div className="u-row" style={{ gap: 10 }}>
-          <strong style={{ fontSize: 14 }}>本地制品签名与 S3 发布台</strong>
-          <Badge size="sm" variant="code">local-s3-sync</Badge>
-          <span className="u-muted">点击任意构件行可滑出右侧 Ed25519 签名与回滚抽屉</span>
+          <strong style={{ fontSize: 14.5 }}>版本发布台</strong>
+          <span className="u-muted">点击任意行可查看签名信息与发布进度</span>
         </div>
         <Button
           size="xs"
           variant="secondary"
+          pill
           leading={<UploadCloudIcon size={13} />}
-          onClick={() => toast.info('本地构建工作树干净，所有增量哈希已就绪')}
+          onClick={() => toast.info('本地发布环境已就绪')}
         >
-          校验本地 S3 凭证
+          检查连接
         </Button>
       </div>
 
       <div className="ex-body">
-        <aside className="ex-sidebar" aria-label="发版台分区">
-          <SlidingNav className="u-stack-sm" style={{ gap: 3 }} aria-label="发版菜单">
+        <aside className="ex-sidebar" aria-label="发布台菜单">
+          <SlidingNav className="u-stack-sm" style={{ gap: 3 }} aria-label="发布分区">
             <button
               type="button"
               className="ex-nav-btn vl-focusable"
               aria-current={navSection === 'queue' ? 'page' : undefined}
               onClick={() => setNavSection('queue')}
             >
-              <span>发版构件队列</span>
-              <Badge size="sm" variant="code">{artifacts.length}</Badge>
+              <span>构建包列表</span>
+              <Badge size="sm">{artifacts.length}</Badge>
             </button>
             <button
               type="button"
@@ -275,21 +271,15 @@ export function ReleaseStudioExample() {
               aria-current={navSection === 'audit' ? 'page' : undefined}
               onClick={() => setNavSection('audit')}
             >
-              <span>同步与回滚轨迹</span>
+              <span>发布记录</span>
               <Badge size="sm" variant="verified">正常</Badge>
             </button>
           </SlidingNav>
 
           <div className="u-stack-sm">
-            <Progress
-              label="S3 存储桶月度配额"
-              value={38}
-              showValue
-              size="sm"
-              tone="verified"
-            />
+            <Progress label="存储空间用量" value={38} showValue size="sm" tone="verified" />
             <span className="u-muted" style={{ fontSize: 11.5 }}>
-              本地直推模式已启用，平均同步延迟 1.9 秒
+              最近一次同步耗时 1.9 秒
             </span>
           </div>
         </aside>
@@ -302,9 +292,9 @@ export function ReleaseStudioExample() {
                   {(
                     [
                       ['all', '全部'],
-                      ['signed', '已推 S3'],
+                      ['signed', '已发布'],
                       ['canary', '灰度中'],
-                      ['pending', '待推送'],
+                      ['pending', '待同步'],
                     ] as const
                   ).map(([val, label]) => (
                     <Tag
@@ -331,69 +321,67 @@ export function ReleaseStudioExample() {
                       setQuery(e.target.value)
                       setPage(1)
                     }}
-                    placeholder="按平台、版本号或哈希过滤…"
-                    aria-label="过滤发版构件"
+                    placeholder="搜索文件名、版本或负责人…"
+                    aria-label="筛选构建包"
                   />
                 </div>
               </div>
 
-              <Card padding="none">
-                {selectedKeys.length > 0 && (
-                  <div
-                    className="u-between"
-                    style={{
-                      padding: '8px 14px',
-                      borderBottom: '1px solid var(--vl-border)',
-                      backgroundColor: 'var(--vl-accent-soft)',
-                    }}
-                  >
-                    <span style={{ fontSize: 12.5, fontWeight: 600 }}>
-                      已选 <span className="vl-mono">{selectedKeys.length}</span> 项构件（回滚基线包已自动锁定防误选）
-                    </span>
-                    <div className="u-row" style={{ gap: 6 }}>
-                      <Button size="xs" variant="primary" onClick={batchSignAndPush}>
-                        本地批量加签并推送 S3
-                      </Button>
-                      <Button size="xs" variant="ghost" onClick={() => setSelectedKeys([])}>
-                        取消选择
-                      </Button>
-                    </div>
+              {selectedKeys.length > 0 && (
+                <div
+                  className="u-between"
+                  style={{
+                    padding: '10px 16px',
+                    borderRadius: 'var(--vl-radius-control)',
+                    backgroundColor: 'var(--vl-accent-soft)',
+                  }}
+                >
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>
+                    已选择 <span className="vl-mono">{selectedKeys.length}</span> 个构建包
+                  </span>
+                  <div className="u-row" style={{ gap: 8 }}>
+                    <Button size="xs" variant="primary" onClick={batchPublish}>
+                      批量同步发布
+                    </Button>
+                    <Button size="xs" variant="ghost" onClick={() => setSelectedKeys([])}>
+                      取消选择
+                    </Button>
                   </div>
-                )}
+                </div>
+              )}
 
-                <Table
-                  rowKey={(r) => r.id}
-                  columns={columns}
-                  data={pagedRows}
-                  defaultSortKey="buildSec"
-                  defaultSortOrder="asc"
-                  selectedKeys={selectedKeys}
-                  onSelectedKeysChange={(keys) => setSelectedKeys(keys)}
-                  rowSelectable={(r) => r.state !== 'baseline'}
-                  onRowClick={(row) => setInspectRow(row)}
-                  empty={
-                    <EmptyState
-                      compact
-                      icon={<InboxIcon size={20} />}
-                      title="当前筛选条件下无匹配构件"
-                      description="尝试清空关键词或切回『全部』状态标签。"
-                      action={
-                        <Button
-                          size="xs"
-                          variant="secondary"
-                          onClick={() => {
-                            setQuery('')
-                            setStateFilter('all')
-                            setPage(1)
-                          }}
-                        >
-                          重置全部过滤
-                        </Button>
-                      }
-                    />
-                  }
-                />
-              </Card>
+              <Table
+                rowKey={(r) => r.id}
+                columns={columns}
+                data={pagedRows}
+                defaultSortKey="buildSec"
+                defaultSortOrder="asc"
+                selectedKeys={selectedKeys}
+                onSelectedKeysChange={(keys) => setSelectedKeys(keys)}
+                rowSelectable={(r) => r.state !== 'baseline'}
+                onRowClick={(row) => setInspectRow(row)}
+                empty={
+                  <EmptyState
+                    compact
+                    icon={<InboxIcon size={20} />}
+                    title="未找到匹配的构建包"
+                    description="试试清空关键词或切回全部标签。"
+                    action={
+                      <Button
+                        size="xs"
+                        variant="secondary"
+                        onClick={() => {
+                          setQuery('')
+                          setStateFilter('all')
+                          setPage(1)
+                        }}
+                      >
+                        重置筛选
+                      </Button>
+                    }
+                  />
+                }
+              />
 
               <Pagination
                 page={page}
@@ -405,30 +393,30 @@ export function ReleaseStudioExample() {
           ) : (
             <div className="u-grid-2" style={{ alignItems: 'start' }}>
               <Card>
-                <div style={{ padding: 16 }} className="u-stack">
-                  <strong>最近三次本地直推审计流</strong>
+                <div className="u-stack">
+                  <strong>近期发布动态</strong>
                   <Timeline
                     items={[
                       {
                         id: 'a1',
                         tone: 'verified',
-                        time: '12:48:19',
-                        title: 'darwin-arm64.dmg 与 linux.AppImage 已同步至 S3',
-                        description: 'Ed25519 离线签名核对一致，CDN 目录索引已原子切换。',
+                        time: '12:48',
+                        title: '桌面端安装包已完成同步',
+                        description: '签名核对一致，下载索引已更新。',
                       },
                       {
                         id: 'a2',
                         tone: 'accent',
-                        time: '11:30:04',
-                        title: 'v0.4.3-rc.1 NPM Tarball 开启 5% 镜像灰度',
-                        description: '零运行时依赖字段（dependencies: {}）门禁检查通过。',
+                        time: '11:30',
+                        title: 'v0.4.3-rc.1 开启灰度测试',
+                        description: '零第三方运行时依赖检查通过。',
                       },
                       {
                         id: 'a3',
                         tone: 'default',
                         time: '昨日 19:15',
-                        title: '冻结 v0.4.0-baseline Go 网关单二进制基线',
-                        description: '设为长期只读回滚锚点，表格多选自动锁定不可覆盖。',
+                        title: '归档 v0.4.0 稳定基线包',
+                        description: '保留为只读回滚版本，避免误改。',
                       },
                     ]}
                   />
@@ -440,17 +428,13 @@ export function ReleaseStudioExample() {
                 items={[
                   {
                     id: 'gate-1',
-                    title: '发版前置门禁清单（3 / 3 已通过）',
-                    subtitle: 'Quality Gates',
-                    content:
-                      '1. tsc --noEmit 严格零报错；2. Vitest 53 项交互与无障碍断言全绿；3. 全量 CSS 零 !important 扫描通过。',
+                    title: '发布前检查项（全部通过）',
+                    content: '类型检查、单元测试与样式体积检查均已通过。',
                   },
                   {
                     id: 'gate-2',
-                    title: 'S3 回滚原子指针机制',
-                    subtitle: 'Zero-Downtime',
-                    content:
-                      '历史版本包在 S3 按不可变哈希路径永久保留，回滚操作仅重写 latest.json 版本清单指针，3 秒内全局生效。',
+                    title: '快速回滚说明',
+                    content: '历史版本均独立保存，回滚只需切换版本清单指针。',
                   },
                 ]}
               />
@@ -463,8 +447,8 @@ export function ReleaseStudioExample() {
         open={inspectRow !== null}
         onClose={() => setInspectRow(null)}
         size="md"
-        title={inspectRow ? `构件检视 · ${inspectRow.target}` : '构件检视'}
-        description="按 Escape 或点击遮罩可收起面板"
+        title={inspectRow ? inspectRow.target : '构建包详情'}
+        description="按 Escape 或点击遮罩可收起侧栏"
         footer={
           inspectRow && (
             <div className="u-between" style={{ width: '100%' }}>
@@ -473,21 +457,21 @@ export function ReleaseStudioExample() {
                 variant="danger"
                 onClick={async () => {
                   const ok = await confirm({
-                    title: `确认将 ${inspectRow.version} 回切至基线版本？`,
-                    description: '将在本地重写 S3 latest.json 清单指针，历史构建包本身不会被物理删除。',
-                    confirmText: '执行指针回滚',
+                    title: `确认将 ${inspectRow.version} 回滚至上一稳定版本？`,
+                    description: '历史构建文件仍会保留，仅切换线上下载指针。',
+                    confirmText: '确认回滚',
                     danger: true,
                   })
                   if (ok) {
-                    toast.warning(`已发起 ${inspectRow.target} 指针回切演练`)
+                    toast.warning(`已提交 ${inspectRow.target} 回滚请求`)
                     setInspectRow(null)
                   }
                 }}
               >
-                回滚指针演练
+                回滚版本
               </Button>
               <Button size="sm" variant="primary" onClick={() => setInspectRow(null)}>
-                完成审阅
+                关闭
               </Button>
             </div>
           )
@@ -499,20 +483,20 @@ export function ReleaseStudioExample() {
               columns={1}
               items={[
                 { label: '版本号', value: <Badge variant="code">{inspectRow.version}</Badge> },
-                { label: '目标 S3 路径', value: <code className="vl-mono">{inspectRow.bucket}{inspectRow.target}</code> },
-                { label: 'SHA-256 前缀', value: <code className="vl-mono">{inspectRow.sha256}…</code> },
-                { label: '包体规格 / 耗时', value: `${inspectRow.sizeMb.toFixed(1)} MB · ${inspectRow.buildSec} 秒` },
+                { label: '存储路径', value: <code className="vl-mono">{inspectRow.bucket}{inspectRow.target}</code> },
+                { label: '校验摘要', value: <code className="vl-mono">{inspectRow.sha256}…</code> },
+                { label: '文件大小 / 耗时', value: `${inspectRow.sizeMb.toFixed(1)} MB · ${inspectRow.buildSec} 秒` },
               ]}
             />
             <Steps
               direction="vertical"
               current={inspectRow.state === 'pending' ? 2 : 3}
               items={[
-                { title: '本地静态编译与 Tree-shaking', description: '零第三方运行时依赖注入' },
-                { title: '离线 Ed25519 私钥签名', description: `构建负责人：${inspectRow.author}` },
+                { title: '本地构建打包', description: '代码编译与体积检查完成' },
+                { title: '生成数字签名', description: `负责人：${inspectRow.author}` },
                 {
-                  title: '本地直推 S3 存储桶并刷新清单',
-                  description: inspectRow.state === 'pending' ? '等待工程师触发推送' : '已完成多区域校验',
+                  title: '同步至存储桶',
+                  description: inspectRow.state === 'pending' ? '等待触发同步' : '已完成分发校验',
                 },
               ]}
             />

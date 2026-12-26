@@ -1,90 +1,16 @@
 /* ==========================================================================
  * vellen-ui · DocKit Stylesheet (co-located with docs/src/doc/DocKit.tsx)
- * DocPage 2-col layout + Sticky TOC, Demo Box, PropsTable, A11y & Pager.
+ * Centered Wide-Breathing Article, Pure Single-Layer Demo Stage & Clean PropsTable.
  * ========================================================================== */
 
-.doc-page-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-}
-
-@media (min-width: 1240px) {
-  .doc-page-grid {
-    grid-template-columns: minmax(0, 860px) 196px;
-    justify-content: space-between;
-  }
-}
-
-.doc-toc {
-  display: none;
-}
-
-@media (min-width: 1240px) {
-  .doc-toc {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    position: sticky;
-    top: 80px;
-    padding-left: 14px;
-    border-left: 1px solid var(--vl-border);
-  }
-}
-
-.doc-toc__title {
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.03em;
-  color: var(--vl-text-subtle);
-}
-
-.doc-toc__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.doc-toc__link {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  padding: 4px 6px;
-  border-radius: var(--vl-radius-xs);
-  font-family: var(--vl-font-ui);
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--vl-text-muted);
-  cursor: pointer;
-  transition:
-    color var(--vl-dur-1) var(--vl-ease-out),
-    background-color var(--vl-dur-1) var(--vl-ease-out);
-}
-
-@media (hover: hover) {
-  .doc-toc__link:hover {
-    color: var(--vl-text);
-    background-color: var(--vl-surface);
-  }
-}
-
-.doc-toc__link[data-active="true"] {
-  color: var(--vl-accent);
-  font-weight: 600;
-  background-color: var(--vl-accent-soft);
-}
-
-/* —— DocPage Article & Header Meta —— */
+/* —— Centered Single-Column Article & Clean Header —— */
 .doc-article {
-  max-width: 860px;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  gap: 48px;
   min-width: 0;
 }
 
@@ -95,156 +21,74 @@
 .doc-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--vl-border);
-}
-
-.doc-head__eyebrow {
-  font-size: 11.5px;
-  font-weight: 650;
-  color: var(--vl-accent);
-  letter-spacing: 0.04em;
+  gap: 12px;
+  padding-top: 8px;
 }
 
 .doc-head__title {
   margin: 0;
-  font-size: clamp(26px, 3vw, 32px);
+  font-size: clamp(34px, 3.6vw, 40px);
   font-weight: 720;
   letter-spacing: -0.03em;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.doc-head__sub {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--vl-text-subtle);
-  font-family: var(--vl-font-code);
+  line-height: 1.18;
+  color: var(--vl-text);
 }
 
 .doc-head__lead {
-  margin: 2px 0 0;
-  font-size: 14.5px;
-  line-height: 1.68;
+  margin: 0;
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--vl-text-muted);
-}
-
-.doc-meta-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.doc-meta-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px 4px 6px;
-  border-radius: var(--vl-radius-control);
-  border: 1px solid var(--vl-border);
-  background-color: var(--vl-surface);
-  color: var(--vl-text);
-  cursor: pointer;
-  max-width: 100%;
-  transition:
-    border-color var(--vl-dur-1) var(--vl-ease-out),
-    background-color var(--vl-dur-1) var(--vl-ease-out);
-}
-
-@media (hover: hover) {
-  .doc-meta-pill:hover {
-    border-color: var(--vl-border-strong);
-    background-color: var(--vl-surface-hover);
-  }
-}
-
-.doc-meta-pill__tag {
-  font-size: 10.5px;
-  font-weight: 650;
-  padding: 1px 6px;
-  border-radius: var(--vl-radius-xs);
-  background-color: var(--vl-card);
-  border: 1px solid var(--vl-border);
-  color: var(--vl-text-muted);
-  white-space: nowrap;
-}
-
-.doc-meta-pill__code {
-  font-family: var(--vl-font-code);
-  font-size: 12px;
-  color: var(--vl-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.doc-meta-pill__icon {
-  display: inline-flex;
-  color: var(--vl-text-subtle);
-  flex-shrink: 0;
 }
 
 .doc-section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .doc-section__h2 {
   margin: 0;
   scroll-margin-top: 84px;
-  font-size: 18.5px;
-  font-weight: 660;
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 680;
   letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--vl-text);
 }
 
 .doc-section__desc {
   margin: -6px 0 0;
-  font-size: 13.5px;
-  line-height: 1.65;
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.68;
   color: var(--vl-text-muted);
 }
 
-/* —— Upgraded Demo Container —— */
+/* —— Pure Single-Layer Demo Stage —— */
 .demo-figure {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.demo-box {
-  border-radius: var(--vl-radius-panel);
-  border: 1px solid var(--vl-border);
-  background-color: var(--vl-card);
-  box-shadow: var(--vl-shadow-card);
-  overflow: hidden;
-}
-
-.demo-controls {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--vl-border);
-  background-color: var(--vl-card);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .demo-stage {
-  padding: 26px 22px;
+  padding: 36px 28px;
+  border-radius: var(--vl-radius-stage);
+  border: 1px solid var(--vl-border);
   background-color: var(--vl-surface);
+  box-shadow: inset 0 1px 0 var(--vl-hi);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 16px 20px;
   min-width: 0;
-  transition: background-color var(--vl-dur-2) var(--vl-ease-out);
+  transition:
+    background-color var(--vl-dur-2) var(--vl-ease-out),
+    border-color var(--vl-dur-2) var(--vl-ease-out);
 }
 
 .demo-stage > * {
@@ -254,81 +98,63 @@
 
 @media (max-width: 640px) {
   .demo-stage {
-    padding: 18px 14px;
+    padding: 24px 16px;
   }
-
-  .demo-controls {
-    padding: 10px 12px;
-  }
-}
-
-.demo-stage[data-bg="bg"] {
-  background-color: var(--vl-bg);
 }
 
 .demo-stage[data-layout="col"] {
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .demo-stage[data-layout="block"] {
   display: block;
 }
 
-.demo-toolbar {
-  padding: 8px 14px;
-  border-top: 1px solid var(--vl-border);
-  background-color: var(--vl-card);
+.demo-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  padding-left: 4px;
 }
 
-.demo-bg-toggle {
+.demo-code-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
-
-.demo-bg-toggle__label {
-  font-size: 11.5px;
-  color: var(--vl-text-subtle);
-  margin-right: 4px;
-}
-
-.demo-bg-btn {
-  border: 1px solid transparent;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9999px;
   background: transparent;
-  color: var(--vl-text-muted);
-  font-family: var(--vl-font-code);
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: var(--vl-radius-xs);
+  font-family: var(--vl-font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--vl-text-subtle);
   cursor: pointer;
   transition:
     color var(--vl-dur-1) var(--vl-ease-out),
-    background-color var(--vl-dur-1) var(--vl-ease-out),
-    border-color var(--vl-dur-1) var(--vl-ease-out);
+    background-color var(--vl-dur-1) var(--vl-ease-out);
 }
 
-.demo-bg-btn[aria-pressed="true"] {
-  color: var(--vl-text);
-  background-color: var(--vl-surface);
-  border-color: var(--vl-border);
-  font-weight: 600;
+@media (hover: hover) {
+  .demo-code-btn:hover {
+    color: var(--vl-text);
+    background-color: var(--vl-fill);
+  }
 }
 
 .demo-code-panel > .vl-codeblock {
   width: 100%;
+  border-radius: var(--vl-radius-card);
 }
 
-/* —— Props Table, A11y Contract & Prev/Next Pager —— */
+/* —— Clean Large-Radius White Card PropsTable & A11y —— */
 .props-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .props-head {
@@ -341,8 +167,9 @@
 
 .props-title {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 660;
+  letter-spacing: -0.01em;
 }
 
 .props-extends {
@@ -351,11 +178,60 @@
   font-family: var(--vl-font-code);
 }
 
-.a11y-card {
-  padding: 14px 18px;
+.props-table-card .vl-table-wrap {
   border-radius: var(--vl-radius-card);
   border: 1px solid var(--vl-border);
-  background-color: var(--vl-surface);
+  background-color: var(--vl-card);
+  box-shadow: var(--vl-shadow-card);
+}
+
+.props-table-card .vl-table thead th {
+  background-color: transparent;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--vl-text-subtle);
+  padding: 13px 20px;
+}
+
+.props-table-card .vl-table tbody td {
+  padding: 13px 20px;
+  line-height: 1.6;
+}
+
+.props-prop {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.props-prop__code {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--vl-text);
+}
+
+.props-required {
+  color: var(--vl-danger);
+  font-family: var(--vl-font-code);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.props-type {
+  color: var(--vl-text-muted);
+  font-size: 12px;
+}
+
+.props-default {
+  font-size: 12px;
+}
+
+.a11y-card {
+  padding: 16px 20px;
+  border-radius: var(--vl-radius-card);
+  border: 0;
+  background-color: var(--vl-fill);
 }
 
 .a11y-list {
@@ -363,28 +239,28 @@
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   font-size: 13.5px;
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--vl-text-muted);
 }
 
 .a11y-list code {
   font-family: var(--vl-font-code);
   font-size: 12px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  border: 1px solid var(--vl-border);
+  padding: 1.5px 6px;
+  border-radius: 6px;
+  border: 0;
   background-color: var(--vl-card);
   color: var(--vl-text);
 }
 
+/* —— Borderless-Divider Clean Prev/Next Pager —— */
 .doc-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--vl-border);
+  gap: 14px;
+  padding-top: 8px;
 }
 
 @media (max-width: 560px) {
@@ -397,7 +273,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 13px 16px;
+  padding: 16px 20px;
   border-radius: var(--vl-radius-card);
   border: 1px solid var(--vl-border);
   background-color: var(--vl-card);
@@ -405,14 +281,14 @@
   text-decoration: none;
   color: inherit;
   transition:
-    border-color var(--vl-dur-2) var(--vl-ease-out),
-    background-color var(--vl-dur-2) var(--vl-ease-out);
+    box-shadow var(--vl-dur-2) var(--vl-ease-out),
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
 }
 
 @media (hover: hover) {
   .doc-pager__card:hover {
-    border-color: var(--vl-accent-border);
-    background-color: var(--vl-surface);
+    box-shadow: var(--vl-shadow-card-hover);
+    transform: translateY(-1px);
   }
 }
 
@@ -425,12 +301,20 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--vl-text-subtle);
 }
 
 .doc-pager__title {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 640;
   color: var(--vl-text);
+}
+
+@supports (corner-shape: superellipse(1.75)) {
+  .demo-stage,
+  .a11y-card,
+  .doc-pager__card {
+    corner-shape: superellipse(1.75);
+  }
 }

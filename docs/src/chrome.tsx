@@ -1,7 +1,6 @@
+import type React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Badge,
-  Button,
   CommandPalette,
   Dialog,
   Segmented,
@@ -9,24 +8,53 @@ import {
   ThemeToggle,
   VELLEN_THEMES,
   useVellen,
+  type BuiltinThemeId,
   type CommandItem,
 } from 'vellen-ui'
-import { PaletteIcon, SearchIcon } from '../../src/core/icons'
+import { DensityIcon, PaletteIcon, SearchIcon } from '../../src/core/icons'
 import { DOC_PAGES } from './pages/registry'
 import { href, navigate } from './router'
 
+const QUICK_THEME_IDS: readonly BuiltinThemeId[] = [
+  'qingxing',
+  'lindi',
+  'luhuo',
+  'zhanfang',
+  'xiandaipai',
+  'nuanzhi',
+]
+
+function BrandLogo() {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="site-brand__logo"
+    >
+      <path
+        d="M12 1.5C18.8 1.5 22.5 5.2 22.5 12S18.8 22.5 12 22.5 1.5 18.8 1.5 12 5.2 1.5 12 1.5Z"
+        fill="var(--vl-ink)"
+      />
+      <path
+        d="M7.6 6.8c0-.66.54-1.2 1.2-1.2h6.6c.66 0 1.2.54 1.2 1.2v6.6c0 2.1-1.7 3.8-3.8 3.8H8.8c-.66 0-1.2-.54-1.2-1.2V6.8Z"
+        fill="var(--vl-ink-fg)"
+        fillOpacity="0.24"
+      />
+      <path
+        d="M7.25 8.35a1.08 1.08 0 0 1 1.95-.64L12 11.62l2.8-3.91a1.08 1.08 0 1 1 1.76 1.26l-3.6 5.03a1.2 1.2 0 0 1-1.92 0L7.44 8.97c-.13-.18-.19-.4-.19-.62Z"
+        fill="var(--vl-ink-fg)"
+      />
+    </svg>
+  )
+}
+
 export function SiteHeader({ path }: { path: string }) {
   const { theme, density, setTheme, setDensity, toggleColorMode } = useVellen()
-  const [scrolled, setScrolled] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 6)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -40,7 +68,10 @@ export function SiteHeader({ path }: { path: string }) {
   }, [])
 
   const currentMeta = VELLEN_THEMES.find((t) => t.id === theme)
-  const componentCount = DOC_PAGES.filter((p) => p.group !== '开始').length
+  const quickThemes = useMemo(
+    () => QUICK_THEME_IDS.map((id) => VELLEN_THEMES.find((t) => t.id === id)!),
+    [],
+  )
 
   const commands = useMemo<CommandItem[]>(() => {
     const pageCmds: CommandItem[] = DOC_PAGES.map((p) => ({
@@ -54,71 +85,57 @@ export function SiteHeader({ path }: { path: string }) {
     const actionCmds: CommandItem[] = [
       {
         id: 'act-gallery',
-        label: `浏览组件总览墙 (${componentCount} 项)`,
+        label: '浏览全部组件',
         subtitle: '/components',
-        group: '快捷导航',
+        group: '导航',
         onSelect: () => navigate('/components'),
       },
       {
         id: 'act-toggle-mode',
         label: '切换浅色 / 深色模式',
-        subtitle: 'View Transition 圆形扩散过渡',
-        group: '外观操作',
+        group: '外观',
         onSelect: toggleColorMode,
       },
       {
         id: 'act-theme-picker',
-        label: '打开 16 套纸墨主题预设面板',
-        group: '外观操作',
+        label: '查看全部 16 套主题预设',
+        group: '外观',
         onSelect: () => setThemeOpen(true),
       },
       {
         id: 'act-density',
-        label:
-          density === 'compact'
-            ? '切换为舒展密度 (Comfortable · 42px)'
-            : '切换为紧凑密度 (Compact · 36px)',
-        group: '外观操作',
+        label: density === 'compact' ? '切换为舒展密度 (40px)' : '切换为紧凑密度 (36px)',
+        group: '外观',
         onSelect: () => setDensity(density === 'compact' ? 'comfortable' : 'compact'),
       },
     ]
     return [...actionCmds, ...pageCmds]
-  }, [componentCount, density, setDensity, toggleColorMode])
+  }, [density, setDensity, toggleColorMode])
 
   const lightThemes = VELLEN_THEMES.filter((t) => t.colorMode === 'light')
   const darkThemes = VELLEN_THEMES.filter((t) => t.colorMode === 'dark')
 
   return (
     <>
-      <header className="site-header" data-scrolled={scrolled ? 'true' : undefined}>
+      <header className="site-header">
         <div className="site-header__inner">
           <div className="site-header__left">
-            <a href={href('/')} className="site-brand">
-              <span className="site-brand__mark">V</span>
+            <a href={href('/')} className="site-brand vl-focusable">
+              <BrandLogo />
               <span className="site-brand__name">vellen-ui</span>
-              <Badge size="sm" variant="code" className="site-hide-xs">
-                0.1
-              </Badge>
             </a>
 
             <SlidingNav className="site-nav" aria-label="主导航">
               <a
-                href={href('/')}
-                className="site-nav__link"
-                aria-current={path === '/' ? 'page' : undefined}
-              >
-                首页
-              </a>
-              <a
                 href={href('/components')}
-                className="site-nav__link"
+                className="site-nav__link vl-focusable"
                 aria-current={path === '/components' ? 'page' : undefined}
               >
                 组件
               </a>
               <a
                 href={href('/docs/getting-started')}
-                className="site-nav__link"
+                className="site-nav__link vl-focusable"
                 aria-current={path.startsWith('/docs') ? 'page' : undefined}
               >
                 文档
@@ -127,47 +144,58 @@ export function SiteHeader({ path }: { path: string }) {
           </div>
 
           <div className="site-controls">
-            <Button
-              size="sm"
-              variant="outline"
-              className="site-search-btn"
-              aria-label="搜索文档 (⌘K)"
-              leading={<SearchIcon size={14} />}
-              onClick={() => setSearchOpen(true)}
-            >
-              <span className="site-hide-xs">搜索文档</span>
-              <span className="site-kbd site-hide-xs">⌘K</span>
-            </Button>
+            <div className="site-dots" role="group" aria-label="快捷切换主题色">
+              {quickThemes.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="site-color-dot vl-focusable"
+                  aria-label={`切换主题：${item.name}`}
+                  aria-pressed={theme === item.id}
+                  title={item.name}
+                  onClick={() => setTheme(item.id)}
+                >
+                  <span
+                    className="site-color-dot__core"
+                    style={{ '--dot-color': item.swatches.accent } as React.CSSProperties}
+                  />
+                </button>
+              ))}
+            </div>
 
-            <Button
-              size="sm"
-              variant="secondary"
-              aria-label={`切换主题（当前：${currentMeta?.name ?? theme}）`}
-              leading={<PaletteIcon size={14} />}
+            <button
+              type="button"
+              className="site-icon-btn vl-focusable"
+              aria-label={`更多主题（当前：${currentMeta?.name ?? theme}）`}
+              title={`全部主题（当前：${currentMeta?.name ?? theme}）`}
               onClick={() => setThemeOpen(true)}
             >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  backgroundColor: 'var(--vl-accent)',
-                  display: 'inline-block',
-                  flexShrink: 0,
-                }}
-              />
-              <span className="site-theme-name">{currentMeta?.name ?? theme}</span>
-            </Button>
+              <PaletteIcon size={15} />
+            </button>
 
-            <Button
-              size="sm"
-              variant="ghost"
-              className="site-hide-xs"
-              onClick={() => setDensity(density === 'compact' ? 'comfortable' : 'compact')}
-              title="切换控件密度与圆角几何档位"
+            <button
+              type="button"
+              className="site-icon-btn vl-focusable"
+              aria-label="搜索 (⌘K)"
+              title="搜索 (⌘K)"
+              onClick={() => setSearchOpen(true)}
             >
-              {density === 'compact' ? '紧凑' : '舒展'}
-            </Button>
+              <SearchIcon size={15} />
+            </button>
+
+            <button
+              type="button"
+              className="site-icon-btn site-hide-xs vl-focusable"
+              aria-label={density === 'compact' ? '切换为舒展密度' : '切换为紧凑密度'}
+              title={
+                density === 'compact'
+                  ? '当前紧凑 (36px)，点击切换为舒展 (40px)'
+                  : '当前舒展 (40px)，点击切换为紧凑 (36px)'
+              }
+              onClick={() => setDensity(density === 'compact' ? 'comfortable' : 'compact')}
+            >
+              <DensityIcon size={15} />
+            </button>
 
             <ThemeToggle />
           </div>
@@ -178,26 +206,26 @@ export function SiteHeader({ path }: { path: string }) {
         open={themeOpen}
         onClose={() => setThemeOpen(false)}
         size="lg"
-        title="纸墨主题预设与几何密度"
-        description="点击任意色卡即从指针坐标触发 View Transition 圆形扩散换肤；每套主题仅定义 6 项基础色，其余 20+ 语义变量由 color-mix() 实时推演。"
+        title="主题与尺寸密度"
+        description="点击任意色卡即可切换全站配色，也可在舒展与紧凑两档控件尺寸间自由切换。"
       >
         <div className="u-stack" style={{ gap: 18 }}>
           <div className="u-between">
-            <span className="u-label">控件几何密度（同步调整高度、圆角与容器内边距）</span>
+            <span className="u-label">控件密度</span>
             <Segmented
               size="sm"
               aria-label="全局密度档位"
               value={density}
               onChange={setDensity}
               options={[
-                { value: 'compact', label: '紧凑 Compact (36px)' },
-                { value: 'comfortable', label: '舒展 Comfortable (42px)' },
+                { value: 'comfortable', label: '舒展 (40px)' },
+                { value: 'compact', label: '紧凑 (36px)' },
               ]}
             />
           </div>
 
           <div className="u-stack-sm">
-            <span className="u-label">浅色纸墨主题（12 套）</span>
+            <span className="u-label">浅色主题</span>
             <div className="theme-grid">
               {lightThemes.map((item) => (
                 <button
@@ -225,7 +253,7 @@ export function SiteHeader({ path }: { path: string }) {
           </div>
 
           <div className="u-stack-sm">
-            <span className="u-label">暗色夜间主题（4 套）</span>
+            <span className="u-label">深色主题</span>
             <div className="theme-grid">
               {darkThemes.map((item) => (
                 <button
@@ -258,7 +286,7 @@ export function SiteHeader({ path }: { path: string }) {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         commands={commands}
-        placeholder="搜索 50 篇组件专页、架构指南或切换外观…"
+        placeholder="搜索组件、指南或切换外观…"
       />
     </>
   )

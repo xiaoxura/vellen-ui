@@ -4,7 +4,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { VellenProvider } from 'vellen-ui'
 import { App } from './App'
-import { DocNavContext } from './doc/DocKit'
+import { SiteHeader } from './chrome'
+import { Demo, DocNavContext, DocPage, PropsTable } from './doc/DocKit'
 import { Gallery } from './gallery/Gallery'
 import { GALLERY_PREVIEWS } from './gallery/galleryPreviews'
 import { Home } from './home/Home'
@@ -65,20 +66,17 @@ describe('docs site architecture, routing & 50-page suite', () => {
     const siteCss = readFileSync(resolve(__dirname, 'site.css'), 'utf8')
     const docCss = readFileSync(resolve(__dirname, 'doc/doc.css'), 'utf8')
     const homeCss = readFileSync(resolve(__dirname, 'home/home.css'), 'utf8')
-    const segDoc = readFileSync(
-      resolve(__dirname, 'pages/navigation/SegmentedTabsDocPages.tsx'),
-      'utf8',
-    )
 
     const sidebarIdx = siteCss.indexOf('.docs-sidebar {')
     const hideDesktopIdx = siteCss.indexOf('.docs-sidebar.docs-sidebar--desktop')
     expect(sidebarIdx).toBeGreaterThan(-1)
     expect(hideDesktopIdx).toBeGreaterThan(sidebarIdx)
 
-    const kbdIdx = siteCss.indexOf('.site-kbd {')
+    const iconBtnIdx = siteCss.indexOf('.site-icon-btn {')
     const hideXsIdx = siteCss.indexOf('.site-hide-xs.site-hide-xs')
-    expect(kbdIdx).toBeGreaterThan(-1)
-    expect(hideXsIdx).toBeGreaterThan(kbdIdx)
+    expect(iconBtnIdx).toBeGreaterThan(-1)
+    expect(hideXsIdx).toBeGreaterThan(iconBtnIdx)
+    expect(siteCss).toContain('@media (max-width: 680px)')
     expect(siteCss).toContain('@media (max-width: 520px)')
     expect(siteCss).toContain('white-space: nowrap;')
 
@@ -86,27 +84,72 @@ describe('docs site architecture, routing & 50-page suite', () => {
       expect(css).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
     }
     expect(docCss).toContain('.demo-stage > *')
-    expect(segDoc).toContain("min(100%, 520px)")
+    expect(homeCss).toContain('column-count: 4;')
   })
 
-  it('renders Home Split Hero and switches cleanly across all 4 interactive stages', () => {
-    render(
+  it('renders minimal borderless topbar, single-layer Demo stage, and clean PropsTable', () => {
+    const headerView = render(
+      <VellenProvider>
+        <SiteHeader path="/components" />
+      </VellenProvider>,
+    )
+    expect(screen.getByRole('link', { name: '组件' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: '文档' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: '首页' })).toBeNull()
+    expect(screen.getByRole('group', { name: '快捷切换主题色' }).querySelectorAll('button')).toHaveLength(6)
+    fireEvent.click(screen.getByRole('button', { name: '切换主题：林地' }))
+    expect(document.documentElement.getAttribute('data-vl-theme')).toBe('lindi')
+    headerView.unmount()
+
+    const docView = render(
+      <VellenProvider>
+        <DocPage title="Button 按钮" lead="用于触发操作。">
+          <Demo code="<Button>保存</Button>">
+            <span>示例内容</span>
+          </Demo>
+          <PropsTable
+            title="ButtonProps"
+            rows={[
+              { name: 'variant', type: 'string', required: true, description: '样式变体' },
+            ]}
+          />
+        </DocPage>
+      </VellenProvider>,
+    )
+    expect(docView.container.querySelector('.doc-toc')).toBeNull()
+    expect(docView.container.querySelector('.doc-head__eyebrow')).toBeNull()
+    expect(docView.container.querySelector('.doc-meta-bar')).toBeNull()
+    expect(docView.container.querySelector('.demo-controls')).toBeNull()
+    expect(docView.container.querySelector('.demo-toolbar')).toBeNull()
+
+    const codeToggle = screen.getByRole('button', { name: '查看代码' })
+    fireEvent.click(codeToggle)
+    expect(screen.getByRole('button', { name: '收起代码' })).toBeInTheDocument()
+    expect(docView.container.querySelector('.props-required')?.textContent).toBe('*')
+    docView.unmount()
+  })
+
+  it('renders Home 4-column micro-card masonry and switches cleanly across all 4 tabs', () => {
+    const view = render(
       <VellenProvider>
         <Home />
       </VellenProvider>,
     )
 
-    expect(screen.getByText('纸墨有度，')).toBeInTheDocument()
-    expect(screen.getByText(/01 · 6 基础色/)).toBeInTheDocument()
+    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(16)
+    expect(screen.getByText('个人名片')).toBeInTheDocument()
+    expect(screen.getByText('本月收入')).toBeInTheDocument()
+    expect(screen.getByText('圆点颜色')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('tab', { name: /发版与构件审阅台/ }))
-    expect(screen.getByText('本地制品签名与 S3 发布台')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: '发布台' }))
+    expect(screen.getByText('版本发布台')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('tab', { name: /手稿与出版校样室/ }))
-    expect(screen.getByText('《界面排印与工程备忘》清样校对室')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: '阅读室' }))
+    expect(screen.getByText('排版阅读室')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('tab', { name: /多项目令牌工坊/ }))
-    expect(screen.getByText('多项目令牌工坊与 WCAG 对比度实时校验器')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: '调色工坊' }))
+    expect(screen.getByText('主题调色工坊')).toBeInTheDocument()
+    view.unmount()
   })
 
   it('renders Component Gallery and all 50 individual documentation pages cleanly', () => {
