@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { ContextMenu } from '../ContextMenu/ContextMenu'
 import { Dialog } from '../Dialog/Dialog'
+import { Row } from '../Group/Group'
 import { NumberInput } from '../NumberInput/NumberInput'
 import { PinInput } from '../PinInput/PinInput'
+import { Switch } from '../Switch/Switch'
 import { Table } from '../Table/Table'
 import { Tabs } from '../Tabs/Tabs'
 import { Tooltip } from '../Tooltip/Tooltip'
@@ -102,5 +105,53 @@ describe('Component audit regressions', () => {
       />,
     )
     expect(screen.getByText('目前没有记录')).toBeInTheDocument()
+  })
+
+  it('opens ContextMenu at target element center on keyboard Shift+F10 and isolates Row nested Switch', async () => {
+    const user = userEvent.setup()
+    const onRow = vi.fn()
+    const onToggle = vi.fn()
+
+    render(
+      <div>
+        <ContextMenu items={[{ id: 'mark', label: '标记校样', onSelect: () => {} }]}>
+          <div data-testid="ctx-zone" tabIndex={0}>
+            校样段落
+          </div>
+        </ContextMenu>
+        <Row
+          label="静默开关"
+          onClick={onRow}
+          control={<Switch aria-label="内部开关" onCheckedChange={onToggle} />}
+        />
+      </div>,
+    )
+
+    const zone = screen.getByTestId('ctx-zone')
+    vi.spyOn(zone, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 80,
+      right: 300,
+      bottom: 160,
+      width: 200,
+      height: 80,
+      x: 100,
+      y: 80,
+      toJSON: () => ({}),
+    })
+
+    zone.focus()
+    await user.keyboard('{Shift>}{F10}{/Shift}')
+    const menu = screen.getByRole('menu')
+    expect(menu.style.left).toBe('200px')
+    expect(menu.style.top).toBe('120px')
+    await user.keyboard('{Escape}')
+
+    // Clicking or pressing Space on nested Switch inside Row must NOT trigger Row onClick
+    const sw = screen.getByRole('switch', { name: '内部开关' })
+    sw.focus()
+    await user.keyboard(' ')
+    expect(onToggle).toHaveBeenCalledWith(true)
+    expect(onRow).not.toHaveBeenCalled()
   })
 })

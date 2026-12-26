@@ -54,16 +54,18 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <label className={cx('vl-check-field', disabled && 'vl-check-field--disabled', className)}>
         <span className="vl-check-control">
           <input
+            {...props}
             ref={setMergedRef}
             type="checkbox"
             disabled={disabled}
             aria-checked={indeterminate ? 'mixed' : ariaChecked}
             className="vl-check-native"
             onChange={(e) => {
-              onCheckedChange?.(e.target.checked)
               onChange?.(e)
+              if (!e.defaultPrevented) {
+                onCheckedChange?.(e.target.checked)
+              }
             }}
-            {...props}
           />
           <span
             className="vl-checkbox-box"

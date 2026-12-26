@@ -30,15 +30,16 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     const isChecked = isControlled ? checked : internal
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      if (disabled) return
+      onClick?.(e)
+      if (e.defaultPrevented || disabled) return
       const next = !isChecked
       if (!isControlled) setInternal(next)
       onCheckedChange?.(next)
-      onClick?.(e)
     }
 
     return (
       <button
+        {...props}
         ref={ref}
         type="button"
         role="switch"
@@ -46,7 +47,6 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         disabled={disabled}
         className={cx('vl-switch vl-focusable', size !== 'md' && `vl-switch--${size}`, className)}
         onClick={handleClick}
-        {...props}
       >
         <span className="vl-switch__thumb" aria-hidden="true" />
       </button>

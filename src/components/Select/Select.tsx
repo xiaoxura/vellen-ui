@@ -456,6 +456,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             </span>
           </span>
         </button>
+        {Boolean(name) && (
+          <input type="hidden" name={name} value={currentValue} disabled={disabled} />
+        )}
         {menuNode}
       </>
     )

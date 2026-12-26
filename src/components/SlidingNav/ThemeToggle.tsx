@@ -28,16 +28,16 @@ export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>
 
     return (
       <button
+        {...props}
         ref={ref}
         type="button"
-        aria-label={label}
-        title={label}
+        aria-label={props['aria-label'] ?? label}
+        title={props.title ?? label}
         className={cx('vl-theme-toggle vl-focusable', className)}
         onClick={(e) => {
-          toggleColorMode()
           onClick?.(e)
+          if (!e.defaultPrevented) toggleColorMode()
         }}
-        {...props}
       >
         {isDark ? <SunIcon size={15} /> : <MoonIcon size={15} />}
       </button>

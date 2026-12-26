@@ -18,6 +18,7 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
       className,
       menuClassName,
       onContextMenu,
+      onKeyDown,
       'aria-label': ariaLabel = '右键菜单',
       ...rest
     },
@@ -90,14 +91,34 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
     }
   }, [open, highlightIdx, actionableItems, close])
 
+  const openAt = useCallback(
+    (rawX: number, rawY: number) => {
+      const estW = 200
+      const estH = items.length * 32 + 16
+      const x = Math.max(8, Math.min(rawX, window.innerWidth - estW - 8))
+      const y = Math.max(8, Math.min(rawY, window.innerHeight - estH - 8))
+      setPos({ x, y })
+      setHighlightIdx(actionableItems.findIndex((item) => !item.disabled))
+    },
+    [items.length, actionableItems],
+  )
+
+  const openFromElementCenter = useCallback(
+    (el: HTMLElement) => {
+      const rect = el.getBoundingClientRect()
+      openAt(rect.left + rect.width / 2, rect.top + rect.height / 2)
+    },
+    [openAt],
+  )
+
   const handleContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault()
-    const estW = 200
-    const estH = items.length * 32 + 16
-    const x = Math.max(8, Math.min(e.clientX, window.innerWidth - estW - 8))
-    const y = Math.max(8, Math.min(e.clientY, window.innerHeight - estH - 8))
-    setPos({ x, y })
-    setHighlightIdx(actionableItems.findIndex((item) => !item.disabled))
+    if (e.clientX === 0 && e.clientY === 0) {
+      const targetEl = (e.target instanceof HTMLElement ? e.target : null) ?? e.currentTarget
+      openFromElementCenter(targetEl)
+      return
+    }
+    openAt(e.clientX, e.clientY)
   }
 
   let cursor = -1
@@ -110,6 +131,15 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
       onContextMenu={(e) => {
         onContextMenu?.(e)
         if (!e.defaultPrevented) handleContextMenu(e)
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (e.defaultPrevented) return
+        if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+          e.preventDefault()
+          const targetEl = (e.target instanceof HTMLElement ? e.target : null) ?? e.currentTarget
+          openFromElementCenter(targetEl)
+        }
       }}
     >
       {children}

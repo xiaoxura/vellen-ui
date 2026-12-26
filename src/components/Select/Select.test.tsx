@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { Select } from './Select'
 
 describe('Select', () => {
@@ -84,5 +85,71 @@ describe('Select', () => {
     expect(onValueChange).toHaveBeenCalledWith('')
     expect(trigger).toHaveTextContent('选择区域')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('renders a synchronized hidden input for FormData when name is provided and omits it when name is empty', async () => {
+    const user = userEvent.setup()
+
+    function FormHarness({ disabled = false }: { disabled?: boolean }) {
+      const [controlledEnv, setControlledEnv] = useState('prod')
+      return (
+        <form data-testid="select-form">
+          <Select
+            aria-label="无名称"
+            defaultValue="x"
+            options={[{ value: 'x', label: 'X' }]}
+          />
+          <Select
+            aria-label="所属大区"
+            name="region"
+            defaultValue="cn"
+            clearable
+            disabled={disabled}
+            options={[
+              { value: 'cn', label: 'China' },
+              { value: 'us', label: 'United States' },
+            ]}
+          />
+          <Select
+            aria-label="运行环境"
+            name="env"
+            value={controlledEnv}
+            onValueChange={setControlledEnv}
+            options={[
+              { value: 'prod', label: '生产' },
+              { value: 'stage', label: '预发' },
+            ]}
+          />
+        </form>
+      )
+    }
+
+    const { rerender } = render(<FormHarness />)
+    const form = screen.getByTestId('select-form') as HTMLFormElement
+
+    // Only the 2 named Selects emit hidden inputs (the unnamed Select emits 0 inputs)
+    expect(form.querySelectorAll('input[type="hidden"]')).toHaveLength(2)
+    expect(screen.getByRole('combobox', { name: '所属大区' })).toHaveTextContent('China')
+    expect(new FormData(form).get('region')).toBe('cn')
+    expect(new FormData(form).get('env')).toBe('prod')
+
+    // Uncontrolled update + Controlled update
+    await user.click(screen.getByRole('combobox', { name: '所属大区' }))
+    await user.click(screen.getByRole('option', { name: 'United States' }))
+    await user.click(screen.getByRole('combobox', { name: '运行环境' }))
+    await user.click(screen.getByRole('option', { name: '预发' }))
+    expect(new FormData(form).get('region')).toBe('us')
+    expect(new FormData(form).get('env')).toBe('stage')
+
+    // Clearable resets FormData value to empty string
+    const regionTrigger = screen.getByRole('combobox', { name: '所属大区' })
+    regionTrigger.focus()
+    await user.keyboard('{Backspace}')
+    expect(new FormData(form).get('region')).toBe('')
+
+    // Disabled Select disables hidden input so FormData excludes it per HTML form spec
+    rerender(<FormHarness disabled />)
+    expect(new FormData(form).has('region')).toBe(false)
+    expect(new FormData(form).get('env')).toBe('stage')
   })
 })

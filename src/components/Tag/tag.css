@@ -29,15 +29,56 @@
     border-radius: var(--vl-radius-xs);
   }
 
+  .vl-tag--clickable {
+    padding: 0;
+    gap: 2px;
+    cursor: pointer;
+  }
+
+  .vl-tag--clickable.vl-tag--closable {
+    padding-right: 6px;
+  }
+
+  .vl-tag--sm.vl-tag--clickable.vl-tag--closable {
+    padding-right: 5px;
+  }
+
+  .vl-tag__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
+    padding: 0 9px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .vl-tag--sm .vl-tag__action {
+    gap: 4px;
+    padding: 0 7px;
+  }
+
+  .vl-tag--closable .vl-tag__action {
+    padding-right: 4px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+  }
+
+  .vl-tag--sm.vl-tag--closable .vl-tag__action {
+    padding-right: 3px;
+  }
+
   .vl-tag__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-  }
-
-  .vl-tag--clickable {
-    cursor: pointer;
   }
 
   @media (hover: hover) {
@@ -48,7 +89,8 @@
   }
 
   .vl-tag--accent,
-  .vl-tag[aria-pressed="true"] {
+  .vl-tag[aria-pressed="true"],
+  .vl-tag[data-selected="true"] {
     background-color: var(--vl-accent-soft);
     border-color: var(--vl-accent-border);
     color: var(--vl-accent);
@@ -86,6 +128,7 @@
     color: currentColor;
     opacity: 0.65;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   @media (hover: hover) {
