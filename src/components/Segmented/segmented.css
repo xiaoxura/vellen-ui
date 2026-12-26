@@ -8,6 +8,7 @@
     background-color: var(--vl-well);
     border: 1px solid var(--vl-border);
     isolation: isolate;
+    min-width: 0;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -20,6 +21,8 @@
   .vl-segmented--block {
     display: flex;
     width: 100%;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .vl-segmented__pill {
@@ -53,6 +56,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    flex-shrink: 0;
     height: calc(var(--vl-h-sm) - 2px);
     padding: 0 12px;
     border: 0;
@@ -75,7 +79,28 @@
   }
 
   .vl-segmented--block .vl-segmented__item {
-    flex: 1 1 0;
+    flex: 1 1 0%;
+    flex-shrink: 1;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vl-segmented__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .vl-segmented--block .vl-segmented__label {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .vl-segmented__item[aria-checked="true"] {

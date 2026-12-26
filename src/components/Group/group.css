@@ -1,5 +1,7 @@
 @layer components {
   .vl-group {
+    min-width: 0;
+    max-width: 100%;
     border-radius: var(--vl-radius-card);
     border: 1px solid var(--vl-border);
     background-color: var(--vl-card);

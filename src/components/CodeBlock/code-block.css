@@ -1,5 +1,7 @@
 @layer components {
   .vl-codeblock {
+    min-width: 0;
+    max-width: 100%;
     border-radius: var(--vl-radius-card);
     border: 1px solid var(--vl-border);
     background-color: var(--vl-code-bg);
@@ -17,6 +19,10 @@
   }
 
   .vl-codeblock__meta {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-family: var(--vl-font-code);
     font-size: 11.5px;
     color: var(--vl-text-muted);

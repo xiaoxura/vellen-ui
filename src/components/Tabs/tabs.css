@@ -1,9 +1,17 @@
 @layer components {
+  .vl-tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .vl-tabs-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
+    min-width: 0;
+    max-width: 100%;
     border-bottom: 1px solid var(--vl-border);
   }
 
@@ -12,7 +20,16 @@
     display: flex;
     align-items: center;
     gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     border-bottom: 1px solid var(--vl-border);
+  }
+
+  .vl-tabs-list::-webkit-scrollbar {
+    display: none;
   }
 
   .vl-tabs-list--in-bar {
@@ -27,11 +44,12 @@
     gap: 8px;
     padding-bottom: 4px;
     flex-shrink: 0;
+    max-width: 100%;
   }
 
   .vl-tabs-indicator {
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: 0;
     height: 2px;
     border-radius: 2px;
@@ -55,6 +73,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
     padding: 9px 12px;
     border: 0;
     border-radius: var(--vl-radius-sm) var(--vl-radius-sm) 0 0;
@@ -84,6 +103,7 @@
   }
 
   .vl-tabs-panel {
+    min-width: 0;
     padding-top: 14px;
   }
 }

@@ -126,7 +126,7 @@ export function Segmented<T extends string = string>({
             className="vl-segmented__item vl-focusable"
             onClick={() => !opt.disabled && select(opt.value)}
           >
-            {opt.label}
+            <span className="vl-segmented__label">{opt.label}</span>
           </button>
         )
       })}

@@ -127,7 +127,7 @@ export function Tabs<T extends string = string>({
   )
 
   return (
-    <div className={className}>
+    <div className={cx('vl-tabs', className)}>
       {extra !== undefined ? (
         <div className="vl-tabs-bar">
           {listNode}

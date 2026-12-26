@@ -75,9 +75,9 @@
   --vl-z-dialog: 110;
   --vl-z-toast: 120;
 
-  /* —— Derived Semantic Tokens (Light Mode · WCAG AA Tuned) —— */
-  --vl-text-muted: color-mix(in srgb, var(--vl-text) 66%, var(--vl-bg));
-  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 52%, var(--vl-bg));
+  /* —— Derived Semantic Tokens (Light Mode · WCAG AA >= 4.5:1 Verified) —— */
+  --vl-text-muted: color-mix(in srgb, var(--vl-text) 72%, var(--vl-bg));
+  --vl-text-subtle: color-mix(in srgb, var(--vl-text) 62%, var(--vl-bg));
   --vl-border: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
   --vl-border-strong: color-mix(in srgb, var(--vl-text) 22%, var(--vl-bg));
   --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 11%, var(--vl-bg));

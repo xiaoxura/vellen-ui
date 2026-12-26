@@ -190,6 +190,48 @@ describe('P1 Component Upgrades & CSS Discipline', () => {
     expect(screen.getByRole('button', { name: /灰度/ })).toBeDisabled()
   })
 
+function parseHexRgb(hex: string): [number, number, number] {
+  const clean = hex.trim().replace('#', '')
+  const full =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean
+  const num = Number.parseInt(full, 16)
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255]
+}
+
+function mixSrgb(
+  fg: [number, number, number],
+  fgWeightPct: number,
+  bg: [number, number, number],
+): [number, number, number] {
+  const w = fgWeightPct / 100
+  return [
+    fg[0] * w + bg[0] * (1 - w),
+    fg[1] * w + bg[1] * (1 - w),
+    fg[2] * w + bg[2] * (1 - w),
+  ]
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const toLinear = (v: number) => {
+    const s = v / 255
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b)
+}
+
+function wcagContrast(a: [number, number, number], b: [number, number, number]): number {
+  const l1 = relativeLuminance(a)
+  const l2 = relativeLuminance(b)
+  const bright = Math.max(l1, l2)
+  const dark = Math.min(l1, l2)
+  return (bright + 0.05) / (dark + 0.05)
+}
+
   it('enforces zero !important across all src CSS files', () => {
     const srcRoot = resolve(__dirname, '../..')
     const cssFiles = collectCssFiles(srcRoot)
@@ -199,5 +241,77 @@ describe('P1 Component Upgrades & CSS Discipline', () => {
       const content = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
       expect(content, `${file} must not contain !important`).not.toContain('!important')
     }
+  })
+
+  it('guarantees WCAG AA (>= 4.5:1) contrast for --vl-text-subtle and --vl-text-muted across all 16 themes', () => {
+    const srcRoot = resolve(__dirname, '../..')
+    const tokensCss = readFileSync(join(srcRoot, 'styles/tokens.css'), 'utf8')
+    const themesCss = readFileSync(join(srcRoot, 'styles/themes.css'), 'utf8')
+
+    const [lightSection = '', darkSection = ''] = tokensCss.split('[data-color-mode="dark"]')
+    const lightMutedPct = Number(
+      /--vl-text-muted:\s*color-mix\(in srgb,\s*var\(--vl-text\)\s*(\d+)%/.exec(lightSection)?.[1],
+    )
+    const lightSubtlePct = Number(
+      /--vl-text-subtle:\s*color-mix\(in srgb,\s*var\(--vl-text\)\s*(\d+)%/.exec(lightSection)?.[1],
+    )
+    const darkMutedPct = Number(
+      /--vl-text-muted:\s*color-mix\(in srgb,\s*var\(--vl-text\)\s*(\d+)%/.exec(darkSection)?.[1],
+    )
+    const darkSubtlePct = Number(
+      /--vl-text-subtle:\s*color-mix\(in srgb,\s*var\(--vl-text\)\s*(\d+)%/.exec(darkSection)?.[1],
+    )
+
+    expect(lightSubtlePct).toBeGreaterThanOrEqual(62)
+    expect(lightMutedPct).toBeGreaterThanOrEqual(72)
+
+    const blockRe = /\[data-vl-theme="([a-z]+)"\][^{]*\{([^}]+)\}/g
+    let count = 0
+    for (const match of themesCss.matchAll(blockRe)) {
+      const themeId = match[1]!
+      const body = match[2]!
+      const bgHex = /--vl-bg:\s*(#[0-9a-fA-F]{6})/.exec(body)?.[1]
+      const textHex = /--vl-text:\s*(#[0-9a-fA-F]{6})/.exec(body)?.[1]
+      const scheme = /color-scheme:\s*(light|dark)/.exec(body)?.[1] ?? 'light'
+      expect(bgHex, `${themeId} --vl-bg`).toBeDefined()
+      expect(textHex, `${themeId} --vl-text`).toBeDefined()
+
+      const bg = parseHexRgb(bgHex!)
+      const text = parseHexRgb(textHex!)
+      const subtlePct = scheme === 'dark' ? darkSubtlePct : lightSubtlePct
+      const mutedPct = scheme === 'dark' ? darkMutedPct : lightMutedPct
+
+      const subtleRgb = mixSrgb(text, subtlePct, bg)
+      const mutedRgb = mixSrgb(text, mutedPct, bg)
+
+      expect(
+        wcagContrast(subtleRgb, bg),
+        `theme "${themeId}" (${scheme}) --vl-text-subtle contrast must be >= 4.5:1`,
+      ).toBeGreaterThanOrEqual(4.5)
+      expect(
+        wcagContrast(mutedRgb, bg),
+        `theme "${themeId}" (${scheme}) --vl-text-muted contrast must be >= 6.0:1`,
+      ).toBeGreaterThanOrEqual(6.0)
+      count += 1
+    }
+    expect(count).toBe(16)
+  })
+
+  it('guards narrow-viewport overflow and flex contraction rules in Tabs, Segmented, and Table CSS', () => {
+    const srcRoot = resolve(__dirname, '../..')
+    const tabsCss = readFileSync(join(srcRoot, 'components/Tabs/tabs.css'), 'utf8')
+    const segCss = readFileSync(join(srcRoot, 'components/Segmented/segmented.css'), 'utf8')
+    const tableCss = readFileSync(join(srcRoot, 'components/Table/table.css'), 'utf8')
+
+    expect(tabsCss).toMatch(/\.vl-tabs-list\s*\{[^}]*overflow-x:\s*auto/)
+    expect(tabsCss).toMatch(/\.vl-tabs-list\s*\{[^}]*min-width:\s*0/)
+    expect(tabsCss).toMatch(/\.vl-tabs-indicator\s*\{[^}]*bottom:\s*0;/)
+
+    expect(segCss).toMatch(/\.vl-segmented--block\s*\{[^}]*min-width:\s*0/)
+    expect(segCss).toMatch(/\.vl-segmented--block\s+\.vl-segmented__item\s*\{[^}]*min-width:\s*0/)
+    expect(segCss).toMatch(/text-overflow:\s*ellipsis/)
+
+    expect(tableCss).toMatch(/\.vl-table-wrap\s*\{[^}]*min-width:\s*0/)
+    expect(tableCss).toMatch(/\.vl-table-wrap\s*\{[^}]*max-width:\s*100%/)
   })
 })
