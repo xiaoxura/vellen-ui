@@ -36,9 +36,9 @@ const CHAPTERS: readonly ChapterContent[] = [
     epigraph: '「高对比不必刺目，克制亦能锋利——关键在于墨色与纸底的微妙配比。」',
     body: [
       '传统组件库常将纯黑文字直接砸在冷白发光背板上，或在暗色模式中滥用高饱和霓虹描边，短时间浏览看似抢眼，连续工作两小时便令视觉迅速疲劳。',
-      '在 vellen-ui 的纸墨体系中，我们将浅色次级文本校准至 66% 与 52% 墨色混合，并为卡片赋予仅 3% 不透明度的微物理纸张投影，让层级像书页叠放在亚麻桌面上一样自然可辨。',
+      '在 vellen-ui 的纸墨体系中，我们将浅色次级文本校准至 72% 与 62% 墨色混合（12 套浅色主题实测最低对比度 >= 4.63:1），并为卡片赋予仅 3% 不透明度的微物理纸张投影，让层级像书页叠放在亚麻桌面上一样自然可辨。',
     ],
-    codeNote: '--vl-text-subtle: color-mix(in srgb, var(--vl-text) 52%, var(--vl-bg)); /* WCAG AA >= 4.6:1 */',
+    codeNote: '--vl-text-subtle: color-mix(in srgb, var(--vl-text) 62%, var(--vl-bg)); /* WCAG AA >= 4.63:1 */',
   },
   {
     id: 'ch-2',
@@ -117,8 +117,8 @@ export function EditorialDeskExample() {
           ))}
         </div>
 
-        <div className="u-row" style={{ gap: 16 }}>
-          <div className="u-row" style={{ gap: 8, width: 175 }}>
+        <div className="u-row" style={{ gap: 14, maxWidth: '100%' }}>
+          <div className="u-row" style={{ gap: 8, width: 170, maxWidth: '100%' }}>
             <span className="vl-mono u-muted" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
               字号 {fontSize.toFixed(1)}
             </span>
@@ -131,7 +131,7 @@ export function EditorialDeskExample() {
               aria-label="校样正文字号"
             />
           </div>
-          <div className="u-row" style={{ gap: 8, width: 175 }}>
+          <div className="u-row" style={{ gap: 8, width: 170, maxWidth: '100%' }}>
             <span className="vl-mono u-muted" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
               行高 {lineHeight.toFixed(2)}
             </span>

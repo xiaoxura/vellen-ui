@@ -303,7 +303,7 @@ const POPOVER_PROPS: PropRow[] = [
 ]
 
 export function PopoverDocPage() {
-  const [note, setNote] = useState('建议将次级文字混合度从 45% 提至 52%')
+  const [note, setNote] = useState('建议将浅色次级说明文字混合度提至 62% 以满足 WCAG AA')
 
   return (
     <DocPage

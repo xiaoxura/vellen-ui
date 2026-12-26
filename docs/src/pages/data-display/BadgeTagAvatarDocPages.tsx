@@ -421,14 +421,14 @@ export function AvatarDocPage() {
       </DocSection>
 
       <DocSection
-        title="边界状态：失效图片 URL 自动零裂图回退"
-        description="下方头像故意传入了不存在的 404 图片地址，onError 捕获后无缝回退为清晰的首字缩写，绝不裸露破损图片框。"
+        title="边界状态：无效图片源自动零裂图回退"
+        description="下方头像传入了损坏的图片数据 URI，触发 img onError 后无缝回退为清晰的首字缩写，既不裸露破损图片框也不产生网络 404 噪音。"
       >
-        <Demo code={`<Avatar name="沈清秋" src="https://invalid.example.test/404.png" />`}>
-          <Avatar name="沈清秋" src="https://invalid.example.test/404.png" />
+        <Demo code={`<Avatar name="沈清秋" src="data:image/gif;base64,invalid" />`}>
+          <Avatar name="沈清秋" src="data:image/gif;base64,invalid" />
           <Avatar name="" />
           <span className="u-muted">
-            左：404 图片自动回退「秋」；右：空字符串 name 安全兜底为「?」
+            左：损坏图片自动触发 onError 回退「秋」；右：空字符串 name 安全兜底为「?」
           </span>
         </Demo>
       </DocSection>

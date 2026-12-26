@@ -191,8 +191,8 @@ export function Home() {
               value={density}
               onChange={setDensity}
               options={[
-                { value: 'compact', label: '紧凑 Compact · 36px 工程台' },
-                { value: 'comfortable', label: '舒展 Comfortable · 42px 阅读应用' },
+                { value: 'compact', label: '紧凑 Compact · 36px' },
+                { value: 'comfortable', label: '舒展 Comfortable · 42px' },
               ]}
             />
           </div>

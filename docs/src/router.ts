@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 
 /**
  * Legacy multi-component composite routes automatically redirect to their
@@ -38,8 +38,18 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener('hashchange', cb)
 }
 
+function scrollToTopInstant(): void {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return
+  try {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  } catch {
+    // Ignore unimplemented window.scrollTo in headless test environments
+  }
+}
+
 export function useRoutePath(): string {
   const resolved = useSyncExternalStore(subscribe, getHashPath, () => '/')
+  const prevPathRef = useRef(resolved)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -47,6 +57,10 @@ export function useRoutePath(): string {
     const target = LEGACY_ROUTE_REDIRECTS[raw]
     if (target && window.location.hash !== `#${target}`) {
       window.history.replaceState(null, '', `#${target}`)
+    }
+    if (prevPathRef.current !== resolved) {
+      prevPathRef.current = resolved
+      scrollToTopInstant()
     }
   }, [resolved])
 
@@ -58,7 +72,7 @@ export function navigate(path: string): void {
   if (window.location.hash !== `#${normalized}`) {
     window.location.hash = normalized
   }
-  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  scrollToTopInstant()
 }
 
 export function href(path: string): string {

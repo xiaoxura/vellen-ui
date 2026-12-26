@@ -1,6 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { VellenProvider } from 'vellen-ui'
+import { App } from './App'
 import { DocNavContext } from './doc/DocKit'
 import { Gallery } from './gallery/Gallery'
 import { GALLERY_PREVIEWS } from './gallery/galleryPreviews'
@@ -23,7 +26,7 @@ describe('docs site architecture, routing & 50-page suite', () => {
     }
   })
 
-  it('redirects all legacy composite routes without broken hashes', () => {
+  it('redirects all legacy composite routes and resets scroll position on hashchange', () => {
     expect(resolveRoutePath('/docs/structure')).toBe('/docs/breadcrumb')
     expect(resolveRoutePath('/docs/feedback')).toBe('/docs/alert')
     expect(resolveRoutePath('/docs/data')).toBe('/docs/table')
@@ -37,6 +40,42 @@ describe('docs site architecture, routing & 50-page suite', () => {
     for (const target of Object.values(LEGACY_ROUTE_REDIRECTS)) {
       expect(DOC_PAGES.some((p) => p.path === target)).toBe(true)
     }
+
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    window.location.hash = '#/docs/button'
+    const view = render(
+      <VellenProvider>
+        <App />
+      </VellenProvider>,
+    )
+    scrollSpy.mockClear()
+
+    act(() => {
+      window.location.hash = '#/docs/table'
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
+
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
+    scrollSpy.mockRestore()
+    window.location.hash = ''
+    view.unmount()
+  })
+
+  it('guards mobile/tablet CSS cascade order and minmax(0, 1fr) overflow safety', () => {
+    const siteCss = readFileSync(resolve(__dirname, 'site.css'), 'utf8')
+    const docCss = readFileSync(resolve(__dirname, 'doc/doc.css'), 'utf8')
+    const homeCss = readFileSync(resolve(__dirname, 'home/home.css'), 'utf8')
+
+    const sidebarIdx = siteCss.indexOf('.docs-sidebar {')
+    const hideDesktopIdx = siteCss.indexOf('.docs-sidebar.docs-sidebar--desktop')
+    expect(sidebarIdx).toBeGreaterThan(-1)
+    expect(hideDesktopIdx).toBeGreaterThan(sidebarIdx)
+    expect(siteCss).toContain('white-space: nowrap;')
+
+    for (const css of [siteCss, docCss, homeCss]) {
+      expect(css).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
+    }
+    expect(docCss).toContain('.demo-stage > *')
   })
 
   it('renders Home Split Hero and switches cleanly across all 4 interactive stages', () => {

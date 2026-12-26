@@ -92,11 +92,11 @@ export function SiteHeader({ path }: { path: string }) {
     <>
       <header className="site-header" data-scrolled={scrolled ? 'true' : undefined}>
         <div className="site-header__inner">
-          <div className="u-row" style={{ gap: 18 }}>
+          <div className="site-header__left">
             <a href={href('/')} className="site-brand">
               <span className="site-brand__mark">V</span>
-              <span>vellen-ui</span>
-              <Badge size="sm" variant="code">
+              <span className="site-brand__name">vellen-ui</span>
+              <Badge size="sm" variant="code" className="site-hide-xs">
                 0.1
               </Badge>
             </a>
@@ -134,7 +134,7 @@ export function SiteHeader({ path }: { path: string }) {
               onClick={() => setSearchOpen(true)}
             >
               <span className="site-hide-xs">搜索文档</span>
-              <span className="site-kbd">⌘K</span>
+              <span className="site-kbd site-hide-xs">⌘K</span>
             </Button>
 
             <Button

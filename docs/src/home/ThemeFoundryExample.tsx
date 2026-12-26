@@ -169,7 +169,7 @@ export function ThemeFoundryExample() {
 
   const textOnBgRatio = useMemo(() => contrastRatio(palette.text, palette.bg), [palette])
   const mutedHex = useMemo(
-    () => mixRgb(palette.text, palette.bg, isDarkSandbox ? 0.74 : 0.66),
+    () => mixRgb(palette.text, palette.bg, isDarkSandbox ? 0.74 : 0.72),
     [isDarkSandbox, palette],
   )
   const mutedOnBgRatio = useMemo(() => contrastRatio(mutedHex, palette.bg), [mutedHex, palette.bg])
@@ -187,8 +187,8 @@ export function ThemeFoundryExample() {
         '--vl-surface': palette.surface,
         '--vl-text': palette.text,
         '--vl-code-bg': palette.codeBg,
-        '--vl-text-muted': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '74%' : '66%'}, ${palette.bg})`,
-        '--vl-text-subtle': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '60%' : '52%'}, ${palette.bg})`,
+        '--vl-text-muted': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '74%' : '72%'}, ${palette.bg})`,
+        '--vl-text-subtle': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '60%' : '62%'}, ${palette.bg})`,
         '--vl-border': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '15%' : '13%'}, ${palette.bg})`,
         '--vl-border-strong': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '26%' : '22%'}, ${palette.bg})`,
         '--vl-accent-soft': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '16%' : '11%'}, ${palette.bg})`,

@@ -5,6 +5,7 @@
 
 .site-root {
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--vl-bg);
   color: var(--vl-text);
   transition:
@@ -30,11 +31,18 @@
 .site-header__inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 11px clamp(16px, 3vw, 32px);
+  padding: 11px clamp(12px, 3vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
+}
+
+.site-header__left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
 }
 
 .site-brand {
@@ -46,6 +54,8 @@
   font-weight: 650;
   font-size: 15px;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .site-brand__mark {
@@ -60,12 +70,14 @@
   font-family: var(--vl-font-code);
   font-size: 13.5px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .site-nav__link {
@@ -78,6 +90,8 @@
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color var(--vl-dur-2) var(--vl-ease-out);
 }
 
@@ -97,10 +111,40 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {
   .site-hide-xs {
+    display: none;
+  }
+
+  .site-header__inner {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .site-header__left {
+    gap: 8px;
+  }
+
+  .site-brand {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .site-nav__link {
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  .site-controls {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-brand__name {
     display: none;
   }
 }
@@ -167,13 +211,14 @@
 
 .gal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 14px;
 }
 
 .gal-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
   padding: 10px;
@@ -243,13 +288,24 @@
   display: none;
 }
 
+.docs-sidebar {
+  position: sticky;
+  top: 68px;
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 @media (max-width: 920px) {
   .docs-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
-  .docs-sidebar--desktop {
+  .docs-sidebar.docs-sidebar--desktop {
     display: none;
   }
 
@@ -263,17 +319,6 @@
     border: 1px solid var(--vl-border);
     background-color: var(--vl-surface);
   }
-}
-
-.docs-sidebar {
-  position: sticky;
-  top: 68px;
-  max-height: calc(100dvh - 88px);
-  overflow-y: auto;
-  padding-right: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 
 .docs-sidebar__filter {
@@ -343,7 +388,7 @@
 /* —— Theme Picker Dialog Grid —— */
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 154px), 1fr));
   gap: 8px;
 }
 
@@ -351,6 +396,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 8px 10px;
   border-radius: var(--vl-radius-control);
   border: 1px solid var(--vl-border);
@@ -397,8 +443,9 @@
 /* —— Shared Utility Helpers for Docs —— */
 .u-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .u-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.u-stack { display: flex; flex-direction: column; gap: 12px; }
-.u-stack-sm { display: flex; flex-direction: column; gap: 6px; }
-.u-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.u-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.u-stack-sm { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.u-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.u-grid-2 > * { min-width: 0; }
 .u-muted { color: var(--vl-text-muted); font-size: 12.5px; }
 .u-label { font-size: 12.5px; font-weight: 500; color: var(--vl-text-muted); }

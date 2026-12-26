@@ -40,7 +40,7 @@ const CORE_6_TOKENS = [
   {
     token: '--vl-text',
     role: '一级高对比正文与图标墨色',
-    derived: '--vl-text-muted (66% / 74%)、--vl-text-subtle (52% / 60%)、--vl-border (13% / 15%)',
+    derived: '--vl-text-muted (72% / 74%)、--vl-text-subtle (62% / 60%)、--vl-border (13% / 15%)',
   },
   {
     token: '--vl-code-bg',
