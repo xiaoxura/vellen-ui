@@ -380,14 +380,13 @@ export function Showcase() {
         </div>
         <div className="u-between">
           <ColorPicker size="sm" value={customColor} onChange={setCustomColor} aria-label="自定义点缀色" />
-          <span
-            className="micro-color-pill"
-            style={{
-              backgroundColor: `color-mix(in srgb, ${customColor} 14%, var(--vl-card))`,
-              color: customColor,
-            }}
-          >
-            点缀色预览
+          <span className="micro-color-pill">
+            <span
+              className="micro-color-pill__dot"
+              style={{ backgroundColor: customColor }}
+              aria-hidden="true"
+            />
+            <span className="vl-mono">{customColor.toUpperCase()}</span>
           </span>
         </div>
       </MicroCard>

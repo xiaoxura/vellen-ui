@@ -82,9 +82,17 @@ describe('docs site architecture, routing & 50-page suite', () => {
 
     for (const css of [siteCss, docCss, homeCss]) {
       expect(css).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
+      expect(css).not.toContain('!important')
+      // Every :hover rule in docs stylesheets must be guarded inside @media (hover: hover)
+      const stripped = css
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/@media\s*\(hover:\s*hover\)\s*\{[\s\S]*?\n\}/g, '')
+      expect(stripped).not.toContain(':hover')
     }
     expect(docCss).toContain('.demo-stage > *')
+    expect(docCss).toContain('color: var(--vl-danger-text);')
     expect(homeCss).toContain('column-count: 4;')
+    expect(homeCss).toContain('color: var(--vl-verified-text);')
   })
 
   it('renders minimal borderless topbar, single-layer Demo stage, and clean PropsTable', () => {

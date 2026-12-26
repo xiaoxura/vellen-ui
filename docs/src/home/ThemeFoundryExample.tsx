@@ -175,26 +175,47 @@ export function ThemeFoundryExample() {
   )
 
   const sandboxVars = useMemo<React.CSSProperties>(
-    () =>
-      ({
+    () => {
+      const verified = isDarkSandbox ? '#34D399' : '#0F766E'
+      const warning = isDarkSandbox ? '#FBBF24' : '#B45309'
+      const danger = isDarkSandbox ? '#FB7185' : '#C92A2A'
+      const fgAnchor = isDarkSandbox ? '#FFFFFF' : palette.text
+      const softPct = isDarkSandbox ? '16%' : '10%'
+      const softHoverPct = isDarkSandbox ? '22%' : '15%'
+      return {
         '--vl-accent': palette.accent,
         '--vl-accent-fg': palette.accentFg,
         '--vl-bg': palette.bg,
         '--vl-surface': palette.surface,
         '--vl-text': palette.text,
         '--vl-code-bg': palette.codeBg,
+        '--vl-verified': verified,
+        '--vl-warning': warning,
+        '--vl-danger': danger,
         '--vl-text-muted': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '74%' : '72%'}, ${palette.bg})`,
         '--vl-text-subtle': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '60%' : '63%'}, ${palette.bg})`,
         '--vl-border': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '10%' : '6.5%'}, ${palette.bg})`,
         '--vl-border-strong': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '18%' : '13%'}, ${palette.bg})`,
-        '--vl-accent-soft': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '16%' : '10%'}, ${palette.bg})`,
-        '--vl-accent-soft-hover': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '22%' : '15%'}, ${palette.bg})`,
-        '--vl-accent-text': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '82%' : '76%'}, ${isDarkSandbox ? '#FFFFFF' : palette.text})`,
+        '--vl-accent-soft': `color-mix(in srgb, ${palette.accent} ${softPct}, ${palette.bg})`,
+        '--vl-accent-soft-hover': `color-mix(in srgb, ${palette.accent} ${softHoverPct}, ${palette.bg})`,
+        '--vl-accent-text': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '82%' : '76%'}, ${fgAnchor})`,
         '--vl-accent-border': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '34%' : '26%'}, ${palette.bg})`,
-        '--vl-accent-hover': `color-mix(in srgb, ${palette.accent} 88%, ${isDarkSandbox ? '#FFFFFF' : palette.text})`,
+        '--vl-accent-hover': `color-mix(in srgb, ${palette.accent} 88%, ${fgAnchor})`,
+        '--vl-verified-soft': `color-mix(in srgb, ${verified} ${softPct}, ${palette.bg})`,
+        '--vl-verified-soft-hover': `color-mix(in srgb, ${verified} ${softHoverPct}, ${palette.bg})`,
+        '--vl-verified-text': `color-mix(in srgb, ${verified} ${isDarkSandbox ? '86%' : '78%'}, ${fgAnchor})`,
+        '--vl-warning-soft': `color-mix(in srgb, ${warning} ${softPct}, ${palette.bg})`,
+        '--vl-warning-soft-hover': `color-mix(in srgb, ${warning} ${softHoverPct}, ${palette.bg})`,
+        '--vl-warning-text': `color-mix(in srgb, ${warning} ${isDarkSandbox ? '86%' : '72%'}, ${fgAnchor})`,
+        '--vl-danger-soft': `color-mix(in srgb, ${danger} ${softPct}, ${palette.bg})`,
+        '--vl-danger-soft-hover': `color-mix(in srgb, ${danger} ${softHoverPct}, ${palette.bg})`,
+        '--vl-danger-text': `color-mix(in srgb, ${danger} ${isDarkSandbox ? '84%' : '76%'}, ${fgAnchor})`,
         '--vl-card': isDarkSandbox
           ? `color-mix(in srgb, ${palette.text} 5%, ${palette.surface})`
           : `color-mix(in srgb, ${palette.bg} 16%, #FFFFFF)`,
+        '--vl-card-elevated': isDarkSandbox
+          ? `color-mix(in srgb, ${palette.text} 9%, ${palette.surface})`
+          : '#FFFFFF',
         '--vl-fill': isDarkSandbox
           ? `color-mix(in srgb, ${palette.text} 8%, ${palette.surface})`
           : `color-mix(in srgb, ${palette.text} 5.5%, ${palette.bg})`,
@@ -211,7 +232,8 @@ export function ThemeFoundryExample() {
           : `color-mix(in srgb, ${palette.text} 96%, ${palette.bg})`,
         '--vl-ink-fg': isDarkSandbox ? palette.bg : '#FFFFFF',
         '--vl-ink-hover': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '86%' : '84%'}, ${palette.bg})`,
-      }) as React.CSSProperties,
+      } as React.CSSProperties
+    },
     [isDarkSandbox, palette],
   )
 

@@ -211,7 +211,7 @@
 }
 
 .props-required {
-  color: var(--vl-danger);
+  color: var(--vl-danger-text);
   font-family: var(--vl-font-code);
   font-weight: 600;
   font-size: 13px;
