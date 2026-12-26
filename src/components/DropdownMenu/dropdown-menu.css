@@ -65,7 +65,7 @@
   }
 
   .vl-menu__item--danger {
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
   }
 
   .vl-menu__item--danger[data-highlighted="true"] {
@@ -92,7 +92,7 @@
   }
 
   .vl-menu__item--danger .vl-menu__item-icon {
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
   }
 
   .vl-menu__shortcut {

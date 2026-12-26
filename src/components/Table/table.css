@@ -158,7 +158,7 @@
   }
 
   .vl-table__sort-btn[data-sorted] {
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
   }
 
   .vl-table__sort-icon {
@@ -218,14 +218,14 @@
     height: 16px;
     min-width: 16px;
   }
-}
 
-@keyframes vl-table-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
+  @keyframes vl-table-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 
-@keyframes vl-table-progress {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  @keyframes vl-table-progress {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 }

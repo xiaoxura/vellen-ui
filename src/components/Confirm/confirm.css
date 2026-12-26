@@ -21,13 +21,13 @@
     border-radius: var(--vl-radius-control);
     background-color: var(--vl-accent-soft);
     border: 0;
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     flex-shrink: 0;
   }
 
   .vl-confirm__icon--danger {
     background-color: var(--vl-danger-soft);
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
   }
 
   .vl-confirm__text {

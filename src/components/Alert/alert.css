@@ -35,10 +35,10 @@
     margin-top: 2px;
   }
 
-  .vl-alert--info .vl-alert__icon { color: var(--vl-accent); }
-  .vl-alert--verified .vl-alert__icon { color: var(--vl-verified); }
-  .vl-alert--warning .vl-alert__icon { color: var(--vl-warning); }
-  .vl-alert--danger .vl-alert__icon { color: var(--vl-danger); }
+  .vl-alert--info .vl-alert__icon { color: var(--vl-accent-text); }
+  .vl-alert--verified .vl-alert__icon { color: var(--vl-verified-text); }
+  .vl-alert--warning .vl-alert__icon { color: var(--vl-warning-text); }
+  .vl-alert--danger .vl-alert__icon { color: var(--vl-danger-text); }
 
   .vl-alert__body {
     flex: 1 1 auto;

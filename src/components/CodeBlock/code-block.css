@@ -55,7 +55,7 @@
   }
 
   .vl-codeblock__copy[data-copied="true"] {
-    color: var(--vl-verified);
+    color: var(--vl-verified-text);
     background-color: var(--vl-verified-soft);
   }
 

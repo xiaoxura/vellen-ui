@@ -69,10 +69,10 @@
     animation: vl-toast-icon-pop var(--vl-spring-snappy-dur) var(--vl-spring-snappy) calc(40ms * var(--vl-ms)) both;
   }
 
-  .vl-toast--success .vl-toast__icon { color: var(--vl-verified); }
-  .vl-toast--info .vl-toast__icon { color: var(--vl-accent); }
-  .vl-toast--warning .vl-toast__icon { color: var(--vl-warning); }
-  .vl-toast--error .vl-toast__icon { color: var(--vl-danger); }
+  .vl-toast--success .vl-toast__icon { color: var(--vl-verified-text); }
+  .vl-toast--info .vl-toast__icon { color: var(--vl-accent-text); }
+  .vl-toast--warning .vl-toast__icon { color: var(--vl-warning-text); }
+  .vl-toast--error .vl-toast__icon { color: var(--vl-danger-text); }
 
   .vl-toast__message {
     flex: 1 1 auto;
@@ -87,7 +87,7 @@
     border: 0;
     border-radius: var(--vl-radius-xs);
     background: transparent;
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-xs);
     font-weight: 600;

@@ -184,7 +184,7 @@
   }
 
   .vl-select-option[aria-selected="true"] {
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     background-color: var(--vl-accent-soft);
     font-weight: 500;
   }
@@ -222,6 +222,6 @@
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
   }
 }

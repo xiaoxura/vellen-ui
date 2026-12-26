@@ -48,120 +48,122 @@
   --vl-ms: 0;
 }
 
-/* View Transition API circular reveal on theme / day-night switch */
-html[data-vl-theme-transition="circle"]::view-transition-old(root),
-html[data-vl-theme-transition="circle"]::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html[data-vl-theme-transition="circle"]::view-transition-old(root) {
-  z-index: 1;
-}
-
-html[data-vl-theme-transition="circle"]::view-transition-new(root) {
-  z-index: 9999;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-vl-motion="full"]):not([data-motion="full"]) {
     --vl-ms: 0;
   }
 }
 
-@keyframes vl-spin {
-  to {
-    transform: rotate(360deg);
+@layer components {
+  /* View Transition API circular reveal on theme / day-night switch */
+  html[data-vl-theme-transition="circle"]::view-transition-old(root),
+  html[data-vl-theme-transition="circle"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
-}
 
-@keyframes vl-backdrop-in {
-  from {
-    opacity: 0;
+  html[data-vl-theme-transition="circle"]::view-transition-old(root) {
+    z-index: 1;
   }
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes vl-dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94) translateY(8px);
+  html[data-vl-theme-transition="circle"]::view-transition-new(root) {
+    z-index: 9999;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
 
-@keyframes vl-popover-in-down {
-  from {
-    opacity: 0;
-    transform: translateY(-5px) scale(0.98);
+  @keyframes vl-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-@keyframes vl-popover-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(5px) scale(0.98);
+  @keyframes vl-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-@keyframes vl-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.95);
+  @keyframes vl-dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-@keyframes vl-toast-out {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  @keyframes vl-popover-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-5px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
-  to {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
-}
 
-@keyframes vl-toast-icon-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.55) rotate(-10deg);
+  @keyframes vl-popover-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(5px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
-  65% {
-    opacity: 1;
-    transform: scale(1.14) rotate(2deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
 
-@keyframes vl-live-dot-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.65;
+  @keyframes vl-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
-  75%,
-  100% {
-    transform: scale(2.35);
-    opacity: 0;
+
+  @keyframes vl-toast-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+
+  @keyframes vl-toast-icon-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.55) rotate(-10deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(1.14) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes vl-live-dot-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.65;
+    }
+    75%,
+    100% {
+      transform: scale(2.35);
+      opacity: 0;
+    }
   }
 }

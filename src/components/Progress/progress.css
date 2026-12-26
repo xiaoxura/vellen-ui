@@ -65,9 +65,9 @@
   .vl-skeleton--circle {
     border-radius: 9999px;
   }
-}
 
-@keyframes vl-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  @keyframes vl-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 }

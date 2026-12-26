@@ -331,8 +331,10 @@ export function ColorPickerDocPage() {
             style={
               {
                 '--vl-accent': brandColor,
-                '--vl-accent-soft': `color-mix(in srgb, ${brandColor} 11%, var(--vl-bg))`,
-                '--vl-accent-border': `color-mix(in srgb, ${brandColor} 28%, var(--vl-bg))`,
+                '--vl-accent-soft': `color-mix(in srgb, ${brandColor} 10%, var(--vl-bg))`,
+                '--vl-accent-soft-hover': `color-mix(in srgb, ${brandColor} 15%, var(--vl-bg))`,
+                '--vl-accent-text': `color-mix(in srgb, ${brandColor} 76%, var(--vl-text))`,
+                '--vl-accent-border': `color-mix(in srgb, ${brandColor} 26%, var(--vl-bg))`,
                 '--vl-accent-hover': `color-mix(in srgb, ${brandColor} 88%, var(--vl-text))`,
                 maxWidth: 460,
                 margin: '0 auto',

@@ -81,6 +81,8 @@
   --vl-border: color-mix(in srgb, var(--vl-text) 6.5%, var(--vl-bg));
   --vl-border-strong: color-mix(in srgb, var(--vl-text) 13%, var(--vl-bg));
   --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 10%, var(--vl-bg));
+  --vl-accent-soft-hover: color-mix(in srgb, var(--vl-accent) 15%, var(--vl-bg));
+  --vl-accent-text: color-mix(in srgb, var(--vl-accent) 76%, var(--vl-text));
   --vl-accent-border: color-mix(in srgb, var(--vl-accent) 26%, var(--vl-bg));
   --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, var(--vl-text));
   --vl-card: var(--vl-card-bg, color-mix(in srgb, var(--vl-bg) 16%, #FFFFFF));
@@ -97,10 +99,16 @@
   --vl-hover: color-mix(in srgb, var(--vl-text) 4.5%, transparent);
 
   --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 10%, var(--vl-bg));
+  --vl-verified-soft-hover: color-mix(in srgb, var(--vl-verified) 15%, var(--vl-bg));
+  --vl-verified-text: color-mix(in srgb, var(--vl-verified) 78%, var(--vl-text));
   --vl-verified-border: color-mix(in srgb, var(--vl-verified) 24%, var(--vl-bg));
   --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 10%, var(--vl-bg));
+  --vl-warning-soft-hover: color-mix(in srgb, var(--vl-warning) 15%, var(--vl-bg));
+  --vl-warning-text: color-mix(in srgb, var(--vl-warning) 72%, var(--vl-text));
   --vl-warning-border: color-mix(in srgb, var(--vl-warning) 24%, var(--vl-bg));
   --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 10%, var(--vl-bg));
+  --vl-danger-soft-hover: color-mix(in srgb, var(--vl-danger) 15%, var(--vl-bg));
+  --vl-danger-text: color-mix(in srgb, var(--vl-danger) 76%, var(--vl-text));
   --vl-danger-border: color-mix(in srgb, var(--vl-danger) 28%, var(--vl-bg));
 
   --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 7%, var(--vl-bg));
@@ -176,6 +184,8 @@
   --vl-border: color-mix(in srgb, var(--vl-text) 10%, var(--vl-bg));
   --vl-border-strong: color-mix(in srgb, var(--vl-text) 18%, var(--vl-bg));
   --vl-accent-soft: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+  --vl-accent-soft-hover: color-mix(in srgb, var(--vl-accent) 22%, var(--vl-bg));
+  --vl-accent-text: color-mix(in srgb, var(--vl-accent) 82%, #FFFFFF);
   --vl-accent-border: color-mix(in srgb, var(--vl-accent) 34%, var(--vl-bg));
   --vl-accent-hover: color-mix(in srgb, var(--vl-accent) 88%, #FFFFFF);
   --vl-card: var(--vl-card-bg, color-mix(in srgb, var(--vl-text) 5%, var(--vl-surface)));
@@ -192,10 +202,16 @@
   --vl-hover: color-mix(in srgb, var(--vl-text) 6%, transparent);
 
   --vl-verified-soft: color-mix(in srgb, var(--vl-verified) 16%, var(--vl-bg));
+  --vl-verified-soft-hover: color-mix(in srgb, var(--vl-verified) 22%, var(--vl-bg));
+  --vl-verified-text: color-mix(in srgb, var(--vl-verified) 86%, #FFFFFF);
   --vl-verified-border: color-mix(in srgb, var(--vl-verified) 32%, var(--vl-bg));
   --vl-warning-soft: color-mix(in srgb, var(--vl-warning) 16%, var(--vl-bg));
+  --vl-warning-soft-hover: color-mix(in srgb, var(--vl-warning) 22%, var(--vl-bg));
+  --vl-warning-text: color-mix(in srgb, var(--vl-warning) 86%, #FFFFFF);
   --vl-warning-border: color-mix(in srgb, var(--vl-warning) 32%, var(--vl-bg));
   --vl-danger-soft: color-mix(in srgb, var(--vl-danger) 16%, var(--vl-bg));
+  --vl-danger-soft-hover: color-mix(in srgb, var(--vl-danger) 22%, var(--vl-bg));
+  --vl-danger-text: color-mix(in srgb, var(--vl-danger) 84%, #FFFFFF);
   --vl-danger-border: color-mix(in srgb, var(--vl-danger) 36%, var(--vl-bg));
 
   --vl-skeleton-base: color-mix(in srgb, var(--vl-text) 9%, var(--vl-bg));

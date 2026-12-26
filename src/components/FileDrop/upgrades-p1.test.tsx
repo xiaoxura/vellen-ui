@@ -370,6 +370,8 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
       const ink = scheme === 'dark' ? text : mixSrgb(text, 96, bg)
       const inkFg: [number, number, number] = scheme === 'dark' ? bg : [255, 255, 255]
       const fill = scheme === 'dark' ? mixSrgb(text, 8, surface) : mixSrgb(text, 5.5, bg)
+      const accentHover =
+        scheme === 'dark' ? mixSrgb(accent, 88, [255, 255, 255]) : mixSrgb(accent, 88, text)
 
       expect(
         wcagContrast(ink, inkFg),
@@ -380,11 +382,190 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
         `theme "${themeId}" accent button contrast`,
       ).toBeGreaterThanOrEqual(4.5)
       expect(
+        wcagContrast(accentHover, accentFg),
+        `theme "${themeId}" accent hover button contrast`,
+      ).toBeGreaterThanOrEqual(4.5)
+      expect(
         wcagContrast(text, fill),
         `theme "${themeId}" text on Filled Well contrast`,
       ).toBeGreaterThanOrEqual(10)
       verified += 1
     }
     expect(verified).toBe(16)
+  })
+
+  it('guarantees WCAG AA (>= 4.5:1) contrast for soft-tint foregrounds across default, selected, and hover states in all 16 themes', () => {
+    const srcRoot = resolve(__dirname, '../..')
+    const tokensCss = readFileSync(join(srcRoot, 'styles/tokens.css'), 'utf8')
+    const themesCss = readFileSync(join(srcRoot, 'styles/themes.css'), 'utf8')
+
+    // Verify Button, Badge, Tag, Select, and Combobox bind readable --vl-*-text & --vl-*-soft-hover tokens
+    const buttonCss = readFileSync(join(srcRoot, 'components/Button/button.css'), 'utf8')
+    const badgeCss = readFileSync(join(srcRoot, 'components/Badge/badge.css'), 'utf8')
+    const tagCss = readFileSync(join(srcRoot, 'components/Tag/tag.css'), 'utf8')
+    const selectCss = readFileSync(join(srcRoot, 'components/Select/select.css'), 'utf8')
+    const comboboxCss = readFileSync(join(srcRoot, 'components/Combobox/combobox.css'), 'utf8')
+
+    expect(buttonCss).toMatch(
+      /\.vl-btn--subtle\s*\{[^}]*background-color:\s*var\(--vl-accent-soft\)[^}]*color:\s*var\(--vl-accent-text\)/,
+    )
+    expect(buttonCss).toMatch(
+      /\.vl-btn--subtle:hover[^{]*\{[^}]*background-color:\s*var\(--vl-accent-soft-hover\)/,
+    )
+    expect(buttonCss).toMatch(
+      /\.vl-btn--danger\s*\{[^}]*background-color:\s*var\(--vl-danger-soft\)[^}]*color:\s*var\(--vl-danger-text\)/,
+    )
+    expect(buttonCss).toMatch(
+      /\.vl-btn--danger:hover[^{]*\{[^}]*background-color:\s*var\(--vl-danger-soft-hover\)/,
+    )
+
+    expect(badgeCss).toMatch(
+      /\.vl-badge--accent\s*\{[^}]*background-color:\s*var\(--vl-accent-soft\)[^}]*color:\s*var\(--vl-accent-text\)/,
+    )
+    expect(badgeCss).toMatch(/\.vl-badge--verified\s*\{[^}]*color:\s*var\(--vl-verified-text\)/)
+    expect(badgeCss).toMatch(/\.vl-badge--warning\s*\{[^}]*color:\s*var\(--vl-warning-text\)/)
+    expect(badgeCss).toMatch(/\.vl-badge--danger\s*\{[^}]*color:\s*var\(--vl-danger-text\)/)
+
+    expect(tagCss).toMatch(
+      /\.vl-tag\[data-selected="true"\]\s*\{[^}]*background-color:\s*var\(--vl-accent-soft\)[^}]*color:\s*var\(--vl-accent-text\)/,
+    )
+    expect(tagCss).toMatch(
+      /\.vl-tag--clickable\[data-selected="true"\]:hover\s*\{[^}]*background-color:\s*var\(--vl-accent-soft-hover\)/,
+    )
+    expect(selectCss).toMatch(
+      /\.vl-select-option\[aria-selected="true"\]\s*\{[^}]*color:\s*var\(--vl-accent-text\)/,
+    )
+    expect(comboboxCss).toMatch(/\.vl-combobox__chip\s*\{[^}]*color:\s*var\(--vl-accent-text\)/)
+
+    const [lightSection = '', darkSection = ''] = tokensCss.split('[data-color-mode="dark"]')
+    const pctOf = (section: string, name: string) => {
+      const m = new RegExp(
+        `${name}:\\s*color-mix\\(in srgb,\\s*(?:var\\([^)]+\\)|#[0-9a-fA-F]+)\\s+([0-9.]+)%`,
+      ).exec(section)
+      expect(m, `token ${name} mix percentage`).not.toBeNull()
+      return Number(m![1])
+    }
+
+    const weights = {
+      light: {
+        accentSoft: pctOf(lightSection, '--vl-accent-soft'),
+        accentHover: pctOf(lightSection, '--vl-accent-soft-hover'),
+        accentText: pctOf(lightSection, '--vl-accent-text'),
+        verSoft: pctOf(lightSection, '--vl-verified-soft'),
+        verHover: pctOf(lightSection, '--vl-verified-soft-hover'),
+        verText: pctOf(lightSection, '--vl-verified-text'),
+        warnSoft: pctOf(lightSection, '--vl-warning-soft'),
+        warnHover: pctOf(lightSection, '--vl-warning-soft-hover'),
+        warnText: pctOf(lightSection, '--vl-warning-text'),
+        dngSoft: pctOf(lightSection, '--vl-danger-soft'),
+        dngHover: pctOf(lightSection, '--vl-danger-soft-hover'),
+        dngText: pctOf(lightSection, '--vl-danger-text'),
+      },
+      dark: {
+        accentSoft: pctOf(darkSection, '--vl-accent-soft'),
+        accentHover: pctOf(darkSection, '--vl-accent-soft-hover'),
+        accentText: pctOf(darkSection, '--vl-accent-text'),
+        verSoft: pctOf(darkSection, '--vl-verified-soft'),
+        verHover: pctOf(darkSection, '--vl-verified-soft-hover'),
+        verText: pctOf(darkSection, '--vl-verified-text'),
+        warnSoft: pctOf(darkSection, '--vl-warning-soft'),
+        warnHover: pctOf(darkSection, '--vl-warning-soft-hover'),
+        warnText: pctOf(darkSection, '--vl-warning-text'),
+        dngSoft: pctOf(darkSection, '--vl-danger-soft'),
+        dngHover: pctOf(darkSection, '--vl-danger-soft-hover'),
+        dngText: pctOf(darkSection, '--vl-danger-text'),
+      },
+    }
+
+      const roundRgb = (c: [number, number, number]): [number, number, number] => [
+      Math.round(c[0]),
+      Math.round(c[1]),
+      Math.round(c[2]),
+    ]
+    const strictContrast = (a: [number, number, number], b: [number, number, number]) =>
+      Math.min(wcagContrast(a, b), wcagContrast(roundRgb(a), roundRgb(b)))
+
+    const blockRe = /\[data-vl-theme="([a-z]+)"\][^{]*\{([^}]+)\}/g
+    let count = 0
+    for (const match of themesCss.matchAll(blockRe)) {
+      const id = match[1]!
+      const body = match[2]!
+      const scheme = (/color-scheme:\s*(light|dark)/.exec(body)?.[1] ?? 'light') as 'light' | 'dark'
+      const isDark = scheme === 'dark'
+      const w = weights[scheme]
+      const getHex = (token: string, fallback: string) =>
+        new RegExp(`${token}:\\s*(#[0-9a-fA-F]{6})`).exec(body)?.[1] ?? fallback
+
+      const bg = parseHexRgb(getHex('--vl-bg', '#F9F9FB'))
+      const surface = parseHexRgb(getHex('--vl-surface', '#FDFDFE'))
+      const text = parseHexRgb(getHex('--vl-text', '#14151A'))
+      const accent = parseHexRgb(getHex('--vl-accent', '#2563EB'))
+      const verified = parseHexRgb(getHex('--vl-verified', isDark ? '#34D399' : '#0F766E'))
+      const warning = parseHexRgb(getHex('--vl-warning', isDark ? '#FBBF24' : '#B45309'))
+      const danger = parseHexRgb(getHex('--vl-danger', isDark ? '#FB7185' : '#C92A2A'))
+
+      const anchor: [number, number, number] = isDark ? [255, 255, 255] : text
+      const fill = isDark ? mixSrgb(text, 8, surface) : mixSrgb(text, 5.5, bg)
+      const fillHover = isDark ? mixSrgb(text, 12, surface) : mixSrgb(text, 8.5, bg)
+      const accentText = mixSrgb(accent, w.accentText, anchor)
+      const verText = mixSrgb(verified, w.verText, anchor)
+      const warnText = mixSrgb(warning, w.warnText, anchor)
+      const dngText = mixSrgb(danger, w.dngText, anchor)
+
+      const pairs: Array<[string, [number, number, number], [number, number, number]]> = [
+        ['accent-text/soft', accentText, mixSrgb(accent, w.accentSoft, bg)],
+        ['accent-text/soft-hover', accentText, mixSrgb(accent, w.accentHover, bg)],
+        ['accent-text/fill-hover', accentText, fillHover],
+        ['verified-text/soft', verText, mixSrgb(verified, w.verSoft, bg)],
+        ['verified-text/soft-hover', verText, mixSrgb(verified, w.verHover, bg)],
+        ['warning-text/soft', warnText, mixSrgb(warning, w.warnSoft, bg)],
+        ['warning-text/soft-hover', warnText, mixSrgb(warning, w.warnHover, bg)],
+        ['warning-text/fill', warnText, fill],
+        ['danger-text/soft', dngText, mixSrgb(danger, w.dngSoft, bg)],
+        ['danger-text/soft-hover', dngText, mixSrgb(danger, w.dngHover, bg)],
+      ]
+      for (const [label, fg, bgCol] of pairs) {
+        expect(strictContrast(fg, bgCol), `${id} ${label}`).toBeGreaterThanOrEqual(4.5)
+      }
+      count += 1
+    }
+    expect(count).toBe(16)
+  })
+
+  it('wraps 100% of top-level selectors and @keyframes inside @layer components across all component CSS files and motion.css', () => {
+    const srcRoot = resolve(__dirname, '../..')
+    const extractTopLevelHeaders = (raw: string): string[] => {
+      const clean = raw.replace(/\/\*[\s\S]*?\*\//g, '').trim()
+      const headers: string[] = []
+      let depth = 0
+      let start = 0
+      for (let i = 0; i < clean.length; i += 1) {
+        if (clean[i] === '{') {
+          if (depth === 0) headers.push(clean.slice(start, i).trim())
+          depth += 1
+        } else if (clean[i] === '}') {
+          depth -= 1
+          if (depth === 0) start = i + 1
+        }
+      }
+      expect(depth).toBe(0)
+      return headers
+    }
+
+    const componentCssFiles = collectCssFiles(join(srcRoot, 'components'))
+    expect(componentCssFiles).toHaveLength(42)
+    for (const file of componentCssFiles) {
+      const headers = extractTopLevelHeaders(readFileSync(file, 'utf8'))
+      expect(
+        headers,
+        `${file} must not declare top-level selectors or @keyframes outside @layer components`,
+      ).toEqual(['@layer components'])
+    }
+
+    const motionHeaders = extractTopLevelHeaders(
+      readFileSync(join(srcRoot, 'styles/motion.css'), 'utf8'),
+    )
+    expect(motionHeaders.some((h) => h.startsWith('@keyframes'))).toBe(false)
+    expect(motionHeaders).toContain('@layer components')
   })
 })

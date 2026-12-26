@@ -67,7 +67,7 @@
   }
 
   .vl-filedrop__zone[data-dragging="true"] .vl-filedrop__icon {
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     background-color: var(--vl-card);
   }
 
@@ -83,7 +83,7 @@
     }
 
     .vl-filedrop__zone:hover:not([aria-disabled="true"]) .vl-filedrop__icon {
-      color: var(--vl-accent);
+      color: var(--vl-accent-text);
       background-color: var(--vl-card);
     }
 

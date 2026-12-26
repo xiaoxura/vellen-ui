@@ -58,7 +58,7 @@
 
   .vl-field__req {
     margin-left: 3px;
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
   }
 
   .vl-field__hint {
@@ -77,7 +77,7 @@
     margin: 0;
     font-size: var(--vl-font-size-xs);
     line-height: 1.45;
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
     font-weight: 500;
   }
 }

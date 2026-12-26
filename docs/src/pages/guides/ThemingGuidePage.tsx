@@ -19,7 +19,7 @@ const CORE_6_TOKENS = [
   {
     token: '--vl-accent',
     role: '品牌强调色，用于强调按钮、焦点环与选中高亮',
-    derived: '--vl-accent-soft、--vl-accent-border、--vl-accent-hover',
+    derived: '--vl-accent-soft、--vl-accent-text、--vl-accent-border、--vl-accent-hover',
   },
   {
     token: '--vl-accent-fg',

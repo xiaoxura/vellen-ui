@@ -188,6 +188,8 @@ export function ThemeFoundryExample() {
         '--vl-border': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '10%' : '6.5%'}, ${palette.bg})`,
         '--vl-border-strong': `color-mix(in srgb, ${palette.text} ${isDarkSandbox ? '18%' : '13%'}, ${palette.bg})`,
         '--vl-accent-soft': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '16%' : '10%'}, ${palette.bg})`,
+        '--vl-accent-soft-hover': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '22%' : '15%'}, ${palette.bg})`,
+        '--vl-accent-text': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '82%' : '76%'}, ${isDarkSandbox ? '#FFFFFF' : palette.text})`,
         '--vl-accent-border': `color-mix(in srgb, ${palette.accent} ${isDarkSandbox ? '34%' : '26%'}, ${palette.bg})`,
         '--vl-accent-hover': `color-mix(in srgb, ${palette.accent} 88%, ${isDarkSandbox ? '#FFFFFF' : palette.text})`,
         '--vl-card': isDarkSandbox

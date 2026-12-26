@@ -192,25 +192,25 @@
 
   .vl-btn--subtle {
     background-color: var(--vl-accent-soft);
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     border-color: transparent;
   }
 
   @media (hover: hover) {
     .vl-btn--subtle:hover:not(:disabled):not([aria-disabled="true"]) {
-      background-color: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+      background-color: var(--vl-accent-soft-hover);
     }
   }
 
   .vl-btn--danger {
     background-color: var(--vl-danger-soft);
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
     border-color: transparent;
   }
 
   @media (hover: hover) {
     .vl-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) {
-      background-color: color-mix(in srgb, var(--vl-danger) 17%, var(--vl-bg));
+      background-color: var(--vl-danger-soft-hover);
     }
   }
 
@@ -220,28 +220,28 @@
     justify-content: center;
     flex-shrink: 0;
   }
-}
 
-@keyframes vl-btn-morph-in {
-  from {
-    opacity: 0;
-    transform: translateY(55%) scale(0.88);
+  @keyframes vl-btn-morph-in {
+    from {
+      opacity: 0;
+      transform: translateY(55%) scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-@keyframes vl-check-draw {
-  to {
-    stroke-dashoffset: 0;
+  @keyframes vl-check-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
   }
-}
 
-@keyframes vl-btn-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-4px); }
-  45% { transform: translateX(4px); }
-  70% { transform: translateX(-2px); }
+  @keyframes vl-btn-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    45% { transform: translateX(4px); }
+    70% { transform: translateX(-2px); }
+  }
 }

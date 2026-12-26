@@ -231,7 +231,7 @@
   }
 
   .vl-textarea__count--limit {
-    color: var(--vl-warning);
+    color: var(--vl-warning-text);
     font-weight: 600;
   }
 

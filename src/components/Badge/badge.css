@@ -29,7 +29,7 @@
 
   .vl-badge--accent {
     background-color: var(--vl-accent-soft);
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
     border-color: transparent;
   }
 
@@ -41,19 +41,19 @@
 
   .vl-badge--verified {
     background-color: var(--vl-verified-soft);
-    color: var(--vl-verified);
+    color: var(--vl-verified-text);
     border-color: transparent;
   }
 
   .vl-badge--warning {
     background-color: var(--vl-warning-soft);
-    color: var(--vl-warning);
+    color: var(--vl-warning-text);
     border-color: transparent;
   }
 
   .vl-badge--danger {
     background-color: var(--vl-danger-soft);
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
     border-color: transparent;
   }
 

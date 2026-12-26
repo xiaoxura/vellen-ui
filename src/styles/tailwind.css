@@ -7,6 +7,7 @@
   --color-accent: var(--vl-accent);
   --color-accent-fg: var(--vl-accent-fg);
   --color-accent-soft: var(--vl-accent-soft);
+  --color-accent-text: var(--vl-accent-text);
   --color-accent-border: var(--vl-accent-border);
   --color-bg: var(--vl-bg);
   --color-fg: var(--vl-text);
@@ -26,8 +27,11 @@
   --color-card: var(--vl-card);
   --color-card-elevated: var(--vl-card-elevated);
   --color-verified: var(--vl-verified);
+  --color-verified-text: var(--vl-verified-text);
   --color-warning: var(--vl-warning);
+  --color-warning-text: var(--vl-warning-text);
   --color-danger: var(--vl-danger);
+  --color-danger-text: var(--vl-danger-text);
   --font-sans: var(--vl-font-ui);
   --font-serif: var(--vl-font-serif);
   --font-mono: var(--vl-font-code);

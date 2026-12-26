@@ -93,33 +93,47 @@
   .vl-tag[data-selected="true"] {
     background-color: var(--vl-accent-soft);
     border-color: transparent;
-    color: var(--vl-accent);
+    color: var(--vl-accent-text);
   }
 
   @media (hover: hover) {
     .vl-tag--clickable.vl-tag--accent:hover,
     .vl-tag--clickable[aria-pressed="true"]:hover,
     .vl-tag--clickable[data-selected="true"]:hover {
-      background-color: color-mix(in srgb, var(--vl-accent) 16%, var(--vl-bg));
+      background-color: var(--vl-accent-soft-hover);
     }
   }
 
   .vl-tag--verified {
     background-color: var(--vl-verified-soft);
     border-color: transparent;
-    color: var(--vl-verified);
+    color: var(--vl-verified-text);
   }
 
   .vl-tag--warning {
     background-color: var(--vl-warning-soft);
     border-color: transparent;
-    color: var(--vl-warning);
+    color: var(--vl-warning-text);
   }
 
   .vl-tag--danger {
     background-color: var(--vl-danger-soft);
     border-color: transparent;
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
+  }
+
+  @media (hover: hover) {
+    .vl-tag--clickable.vl-tag--verified:hover {
+      background-color: var(--vl-verified-soft-hover);
+    }
+
+    .vl-tag--clickable.vl-tag--warning:hover {
+      background-color: var(--vl-warning-soft-hover);
+    }
+
+    .vl-tag--clickable.vl-tag--danger:hover {
+      background-color: var(--vl-danger-soft-hover);
+    }
   }
 
   .vl-tag__close {

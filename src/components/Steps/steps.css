@@ -86,12 +86,12 @@
 
   @media (hover: hover) {
     .vl-step--clickable .vl-step__trigger:hover .vl-step__title {
-      color: var(--vl-accent);
+      color: var(--vl-accent-text);
     }
 
     .vl-step--clickable[data-status="wait"] .vl-step__trigger:hover .vl-step__badge {
       background-color: var(--vl-fill-hover);
-      color: var(--vl-accent);
+      color: var(--vl-accent-text);
     }
   }
 
@@ -122,12 +122,12 @@
 
   .vl-step[data-status="done"] .vl-step__badge {
     background-color: var(--vl-verified-soft);
-    color: var(--vl-verified);
+    color: var(--vl-verified-text);
   }
 
   .vl-step[data-status="error"] .vl-step__badge {
     background-color: var(--vl-danger-soft);
-    color: var(--vl-danger);
+    color: var(--vl-danger-text);
   }
 
   .vl-step__body {
