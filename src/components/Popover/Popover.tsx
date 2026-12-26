@@ -17,7 +17,7 @@ import { cx } from '../../core/cx'
 import { useOverlayEscape } from '../../core/overlayStack'
 import { computeSelectMenuPosition, type SelectMenuPosition } from '../Select/selectUtils'
 
-export interface PopoverProps {
+export interface PopoverProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   trigger: ReactElement
   children: ReactNode | ((controls: { close: () => void }) => ReactNode)
   open?: boolean
@@ -25,8 +25,6 @@ export interface PopoverProps {
   onOpenChange?: (open: boolean) => void
   align?: 'start' | 'end'
   width?: number
-  className?: string
-  'aria-label'?: string
 }
 
 interface TriggerProps {
@@ -43,25 +41,39 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
   else (ref as MutableRefObject<T | null>).current = value
 }
 
-export function Popover({
-  trigger,
-  children,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  align = 'start',
-  width = 280,
-  className,
-  'aria-label': ariaLabel = '浮层',
-}: PopoverProps) {
-  const popoverId = useId()
-  const isControlled = controlledOpen !== undefined
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
-  const open = isControlled ? controlledOpen : uncontrolledOpen
+export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
+  (
+    {
+      trigger,
+      children,
+      open: controlledOpen,
+      defaultOpen = false,
+      onOpenChange,
+      align = 'start',
+      width = 280,
+      className,
+      style,
+      'aria-label': ariaLabel = '浮层',
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const popoverId = useId()
+    const isControlled = controlledOpen !== undefined
+    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+    const open = isControlled ? controlledOpen : uncontrolledOpen
 
-  const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
-  const triggerRef = useRef<HTMLElement | null>(null)
-  const popoverRef = useRef<HTMLDivElement | null>(null)
+    const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
+    const triggerRef = useRef<HTMLElement | null>(null)
+    const popoverRef = useRef<HTMLDivElement | null>(null)
+
+    const setMergedPopoverRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        popoverRef.current = node
+        assignRef(forwardedRef, node)
+      },
+      [forwardedRef],
+    )
 
   const setOpen = useCallback(
     (next: boolean, restoreFocus = false) => {
@@ -155,7 +167,8 @@ export function Popover({
     open && typeof document !== 'undefined'
       ? createPortal(
           <div
-            ref={popoverRef}
+            {...rest}
+            ref={setMergedPopoverRef}
             id={popoverId}
             role="dialog"
             aria-label={ariaLabel}
@@ -168,12 +181,13 @@ export function Popover({
             style={
               coords
                 ? {
+                    ...style,
                     top: coords.top,
                     bottom: coords.bottom,
                     left: coords.left,
                     width: Math.min(width, window.innerWidth - 16),
                   }
-                : { visibility: 'hidden' }
+                : { ...style, visibility: 'hidden' }
             }
           >
             {typeof children === 'function'
@@ -190,4 +204,6 @@ export function Popover({
       {portal}
     </>
   )
-}
+  },
+)
+Popover.displayName = 'Popover'

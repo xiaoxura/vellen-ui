@@ -183,4 +183,113 @@ describe('Table', () => {
     await user.click(screen.getByText('styles.css'))
     expect(onRowClick).toHaveBeenCalledWith(SAMPLE_ROWS[0], 0)
   })
+
+  it('preserves row identity across sort transitions when rowKey uses original index', async () => {
+    const user = userEvent.setup()
+    const onSelectedKeysChange = vi.fn()
+    const data = [{ n: 2 }, { n: 1 }]
+
+    render(
+      <Table
+        data={data}
+        defaultSortKey="n"
+        rowKey={(_, i) => i}
+        defaultSelectedKeys={[]}
+        onSelectedKeysChange={onSelectedKeysChange}
+        columns={[{ key: 'n', header: '数值', sortable: true, render: (r) => r.n }]}
+      />,
+    )
+
+    // Sorted asc initially: displayed row 1 is { n: 1 } (original index 1), row 2 is { n: 2 } (original index 0)
+    let bodyRows = screen.getAllByRole('row').slice(1)
+    expect(bodyRows[0]).toHaveTextContent('1')
+    expect(bodyRows[1]).toHaveTextContent('2')
+
+    // Checking displayed first row ({ n: 1 }) must report key=1 and selectedRows=[{ n: 1 }]
+    await user.click(screen.getByRole('checkbox', { name: '选择第 1 行' }))
+    expect(onSelectedKeysChange).toHaveBeenLastCalledWith([1], [{ n: 1 }])
+
+    // Flip sort to descending: { n: 1 } moves to displayed row 2 and stays selected without drifting to { n: 2 }
+    const sortBtn = within(screen.getByRole('columnheader', { name: '数值' })).getByRole('button', {
+      name: '数值',
+    })
+    await user.click(sortBtn)
+
+    bodyRows = screen.getAllByRole('row').slice(1)
+    expect(bodyRows[0]).toHaveTextContent('2')
+    expect(bodyRows[0]).not.toHaveAttribute('data-selected', 'true')
+    expect(bodyRows[1]).toHaveTextContent('1')
+    expect(bodyRows[1]).toHaveAttribute('data-selected', 'true')
+    expect((screen.getByRole('checkbox', { name: '选择第 1 行' }) as HTMLInputElement).checked).toBe(
+      false,
+    )
+    expect((screen.getByRole('checkbox', { name: '选择第 2 行' }) as HTMLInputElement).checked).toBe(
+      true,
+    )
+  })
+
+  it('disables row selection, sort buttons, and keyboard/mouse row activation while loading with data', async () => {
+    const user = userEvent.setup()
+    const onRowClick = vi.fn()
+    const onSelectedKeysChange = vi.fn()
+
+    const { rerender } = render(
+      <Table
+        columns={COLUMNS}
+        data={SAMPLE_ROWS}
+        rowKey={(r) => r.id}
+        defaultSelectedKeys={[]}
+        onSelectedKeysChange={onSelectedKeysChange}
+        onRowClick={onRowClick}
+      />,
+    )
+
+    const firstRow = screen.getAllByRole('row')[1]!
+    firstRow.focus()
+    expect(firstRow).toHaveAttribute('tabindex', '0')
+
+    // Switch loading on while data is non-empty and row already had focus
+    rerender(
+      <Table
+        columns={COLUMNS}
+        data={SAMPLE_ROWS}
+        rowKey={(r) => r.id}
+        loading
+        defaultSelectedKeys={[]}
+        onSelectedKeysChange={onSelectedKeysChange}
+        onRowClick={onRowClick}
+      />,
+    )
+
+    expect(screen.getByRole('checkbox', { name: '全选' })).toBeDisabled()
+    expect(screen.getByRole('checkbox', { name: '选择第 1 行' })).toBeDisabled()
+    expect(
+      within(screen.getByRole('columnheader', { name: '构件' })).getByRole('button'),
+    ).toBeDisabled()
+    expect(firstRow).not.toHaveAttribute('tabindex')
+
+    // Keyboard Enter/Space and click on focused row must not invoke onRowClick during loading
+    await user.keyboard('{Enter} ')
+    await user.click(screen.getByText('styles.css'))
+    expect(onRowClick).not.toHaveBeenCalled()
+
+    // Switch loading off -> row click and keyboard activation recover cleanly
+    rerender(
+      <Table
+        columns={COLUMNS}
+        data={SAMPLE_ROWS}
+        rowKey={(r) => r.id}
+        loading={false}
+        defaultSelectedKeys={[]}
+        onSelectedKeysChange={onSelectedKeysChange}
+        onRowClick={onRowClick}
+      />,
+    )
+
+    const recoveredRow = screen.getAllByRole('row')[1]!
+    expect(screen.getByRole('checkbox', { name: '选择第 1 行' })).not.toBeDisabled()
+    recoveredRow.focus()
+    await user.keyboard('{Enter}')
+    expect(onRowClick).toHaveBeenCalledWith(SAMPLE_ROWS[0], 0)
+  })
 })

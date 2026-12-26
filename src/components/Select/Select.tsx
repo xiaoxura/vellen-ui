@@ -39,7 +39,11 @@ export interface SelectChangeEvent {
   currentTarget: { value: string; name: string }
 }
 
-export interface SelectProps {
+export interface SelectProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    'value' | 'defaultValue' | 'onChange' | 'type'
+  > {
   value?: string | number | readonly string[]
   defaultValue?: string | number
   onValueChange?: (value: string) => void
@@ -52,14 +56,8 @@ export interface SelectProps {
   clearable?: boolean
   error?: boolean | string
   leading?: React.ReactNode
-  id?: string
   name?: string
-  title?: string
-  className?: string
   menuClassName?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
   'data-testid'?: string
 }
 
@@ -88,10 +86,11 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       title,
       className,
       menuClassName,
+      onClick,
+      onKeyDown,
       'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledBy,
-      'aria-describedby': ariaDescribedBy,
-      'data-testid': dataTestId,
+      'aria-invalid': ariaInvalid,
+      ...buttonProps
     },
     forwardedRef,
   ) => {
@@ -394,13 +393,14 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     return (
       <>
         <button
+          {...buttonProps}
           ref={setTriggerNode}
           id={id}
           type="button"
           role="combobox"
           disabled={disabled}
           title={title}
-          aria-invalid={hasError || undefined}
+          aria-invalid={hasError ? true : ariaInvalid}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listboxId : undefined}
@@ -408,17 +408,22 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             open && highlightedIndex >= 0 ? `${listboxId}-opt-${highlightedIndex}` : undefined
           }
           aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-describedby={ariaDescribedBy}
-          data-testid={dataTestId}
           className={cx(
             'vl-select',
             `vl-select--${size}`,
             hasError && 'vl-select--error',
             className,
           )}
-          onClick={() => (open ? closeMenu(false) : openMenu())}
-          onKeyDown={handleKeyDown}
+          onClick={(e) => {
+            onClick?.(e)
+            if (e.defaultPrevented) return
+            if (open) closeMenu(false)
+            else openMenu()
+          }}
+          onKeyDown={(e) => {
+            onKeyDown?.(e)
+            if (!e.defaultPrevented) handleKeyDown(e)
+          }}
         >
           {leading && <span className="vl-select__leading">{leading}</span>}
           <span

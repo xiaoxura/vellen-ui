@@ -8,28 +8,34 @@ export interface TabItem<T extends string = string> {
   disabled?: boolean
 }
 
-export interface TabsProps<T extends string = string> {
+export interface TabsProps<T extends string = string>
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   items: ReadonlyArray<TabItem<T>>
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
   /** 标签栏右侧附加操作区域（如筛选按钮、链接或徽标） */
   extra?: React.ReactNode
-  className?: string
   listClassName?: string
   panelClassName?: string
 }
 
-export function Tabs<T extends string = string>({
-  items,
-  value,
-  defaultValue,
-  onValueChange,
-  extra,
-  className,
-  listClassName,
-  panelClassName,
-}: TabsProps<T>) {
+function TabsInner<T extends string = string>(
+  {
+    items,
+    value,
+    defaultValue,
+    onValueChange,
+    extra,
+    className,
+    listClassName,
+    panelClassName,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    ...rest
+  }: TabsProps<T>,
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+) {
   const baseId = useId()
   const isControlled = value !== undefined
   const [internal, setInternal] = useState<T>(
@@ -90,6 +96,8 @@ export function Tabs<T extends string = string>({
     <div
       ref={listRef}
       role="tablist"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
       data-ready={bar.ready ? 'true' : undefined}
       className={cx('vl-tabs-list', extra !== undefined && 'vl-tabs-list--in-bar', listClassName)}
       style={
@@ -127,7 +135,7 @@ export function Tabs<T extends string = string>({
   )
 
   return (
-    <div className={cx('vl-tabs', className)}>
+    <div ref={forwardedRef} className={cx('vl-tabs', className)} {...rest}>
       {extra !== undefined ? (
         <div className="vl-tabs-bar">
           {listNode}
@@ -150,3 +158,9 @@ export function Tabs<T extends string = string>({
     </div>
   )
 }
+
+export const Tabs = React.forwardRef(TabsInner) as (<T extends string = string>(
+  props: TabsProps<T> & React.RefAttributes<HTMLDivElement>,
+) => React.ReactElement | null) & { displayName?: string }
+
+Tabs.displayName = 'Tabs'

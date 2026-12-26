@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { cx } from '../../core/cx'
 import { CheckIcon, CopyIcon } from '../../core/icons'
 
-export interface CodeBlockProps {
+export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   code: string
   language?: string
   filename?: string
@@ -10,18 +10,22 @@ export interface CodeBlockProps {
   /** 1-indexed 行号高亮列表 */
   highlightLines?: readonly number[]
   maxHeight?: number | string
-  className?: string
 }
 
-export function CodeBlock({
-  code,
-  language = 'tsx',
-  filename,
-  showLineNumbers = false,
-  highlightLines,
-  maxHeight,
-  className,
-}: CodeBlockProps) {
+export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
+  (
+    {
+      code,
+      language = 'tsx',
+      filename,
+      showLineNumbers = false,
+      highlightLines,
+      maxHeight,
+      className,
+      ...rest
+    },
+    ref,
+  ) => {
   const [copied, setCopied] = useState(false)
 
   const normalized = useMemo(() => code.replace(/^\r?\n/, '').trimEnd(), [code])
@@ -55,7 +59,7 @@ export function CodeBlock({
     maxHeight !== undefined ? { maxHeight, overflowY: 'auto' } : undefined
 
   return (
-    <div className={cx('vl-codeblock', className)}>
+    <div ref={ref} className={cx('vl-codeblock', className)} {...rest}>
       <div className="vl-codeblock__bar">
         <span className="vl-codeblock__meta">{filename ?? language}</span>
         <button
@@ -108,4 +112,6 @@ export function CodeBlock({
       </pre>
     </div>
   )
-}
+  },
+)
+CodeBlock.displayName = 'CodeBlock'

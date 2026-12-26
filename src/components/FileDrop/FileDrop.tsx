@@ -9,7 +9,7 @@ export interface FileDropRejection {
   reason: FileDropRejectReason
 }
 
-export interface FileDropProps {
+export interface FileDropProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   accept?: string
   multiple?: boolean
   /** 单文件最大字节数（超出时触发 onReject 并拦截） */
@@ -24,7 +24,6 @@ export interface FileDropProps {
   onFilesChange?: (files: File[]) => void
   title?: React.ReactNode
   hint?: React.ReactNode
-  className?: string
 }
 
 function formatBytes(bytes: number): string {
@@ -54,142 +53,159 @@ function matchesAccept(file: File, accept?: string): boolean {
   })
 }
 
-export function FileDrop({
-  accept,
-  multiple = true,
-  maxSize,
-  maxFiles,
-  onReject,
-  compact = false,
-  error,
-  disabled = false,
-  files: controlledFiles,
-  onFilesChange,
-  title = '拖拽文件到此处，或点击选择',
-  hint = '支持本地文件上传',
-  className,
-}: FileDropProps) {
-  const hasError = Boolean(error)
-  const isControlled = controlledFiles !== undefined
-  const [internal, setInternal] = useState<File[]>([])
-  const [dragging, setDragging] = useState(false)
-  const inputRef = useRef<HTMLInputElement | null>(null)
-  const files = isControlled ? controlledFiles : internal
+export const FileDrop = React.forwardRef<HTMLDivElement, FileDropProps>(
+  (
+    {
+      accept,
+      multiple = true,
+      maxSize,
+      maxFiles,
+      onReject,
+      compact = false,
+      error,
+      disabled = false,
+      files: controlledFiles,
+      onFilesChange,
+      title = '拖拽文件到此处，或点击选择',
+      hint = '支持本地文件上传',
+      className,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const hasError = Boolean(error)
+    const isControlled = controlledFiles !== undefined
+    const [internal, setInternal] = useState<File[]>([])
+    const [dragging, setDragging] = useState(false)
+    const inputRef = useRef<HTMLInputElement | null>(null)
+    const files = isControlled ? controlledFiles : internal
 
-  const emitFiles = (incoming: FileList | File[] | null) => {
-    if (!incoming || incoming.length === 0) return
-    const list = Array.from(incoming)
-    const rejected: FileDropRejection[] = []
-    const valid: File[] = []
+    const emitFiles = (incoming: FileList | File[] | null) => {
+      if (!incoming || incoming.length === 0) return
+      const list = Array.from(incoming)
+      const rejected: FileDropRejection[] = []
+      const valid: File[] = []
 
-    const effectiveCap = !multiple ? 1 : maxFiles
-    const existingCount = multiple ? files.length : 0
+      const effectiveCap = !multiple ? 1 : maxFiles
+      const existingCount = multiple ? files.length : 0
 
-    for (const file of list) {
-      if (!matchesAccept(file, accept)) {
-        rejected.push({ file, reason: 'invalid-type' })
-        continue
+      for (const file of list) {
+        if (!matchesAccept(file, accept)) {
+          rejected.push({ file, reason: 'invalid-type' })
+          continue
+        }
+        if (maxSize !== undefined && file.size > maxSize) {
+          rejected.push({ file, reason: 'file-too-large' })
+          continue
+        }
+        if (effectiveCap !== undefined && existingCount + valid.length >= effectiveCap) {
+          rejected.push({ file, reason: 'too-many-files' })
+          continue
+        }
+        valid.push(file)
       }
-      if (maxSize !== undefined && file.size > maxSize) {
-        rejected.push({ file, reason: 'file-too-large' })
-        continue
+
+      if (rejected.length > 0) {
+        onReject?.(rejected)
       }
-      if (effectiveCap !== undefined && existingCount + valid.length >= effectiveCap) {
-        rejected.push({ file, reason: 'too-many-files' })
-        continue
-      }
-      valid.push(file)
+      if (valid.length === 0) return
+
+      const next = multiple ? [...files, ...valid] : valid.slice(0, 1)
+      if (!isControlled) setInternal(next)
+      onFilesChange?.(next)
     }
 
-    if (rejected.length > 0) {
-      onReject?.(rejected)
+    const removeAt = (idx: number) => {
+      const next = files.filter((_, i) => i !== idx)
+      if (!isControlled) setInternal(next)
+      onFilesChange?.(next)
     }
-    if (valid.length === 0) return
 
-    const next = multiple ? [...files, ...valid] : valid.slice(0, 1)
-    if (!isControlled) setInternal(next)
-    onFilesChange?.(next)
-  }
-
-  const removeAt = (idx: number) => {
-    const next = files.filter((_, i) => i !== idx)
-    if (!isControlled) setInternal(next)
-    onFilesChange?.(next)
-  }
-
-  return (
-    <div className={cx('vl-filedrop', compact && 'vl-filedrop--compact', className)}>
+    return (
       <div
-        role="button"
-        tabIndex={disabled ? -1 : 0}
-        aria-disabled={disabled || undefined}
-        aria-invalid={hasError || undefined}
-        data-dragging={dragging ? 'true' : undefined}
-        className={cx(
-          'vl-filedrop__zone',
-          'vl-focusable',
-          hasError && 'vl-filedrop__zone--error',
-        )}
-        onClick={() => !disabled && inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault()
-            inputRef.current?.click()
-          }
-        }}
-        onDragOver={(e) => {
-          e.preventDefault()
-          if (!disabled) setDragging(true)
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault()
-          setDragging(false)
-          if (!disabled) emitFiles(e.dataTransfer.files)
-        }}
+        {...rest}
+        ref={forwardedRef}
+        className={cx('vl-filedrop', compact && 'vl-filedrop--compact', className)}
       >
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          disabled={disabled}
-          style={{ display: 'none' }}
-          onChange={(e) => {
-            emitFiles(e.target.files)
-            e.target.value = ''
+        <div
+          role="button"
+          tabIndex={disabled ? -1 : 0}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          aria-disabled={disabled || undefined}
+          aria-invalid={hasError || undefined}
+          data-dragging={dragging ? 'true' : undefined}
+          className={cx(
+            'vl-filedrop__zone',
+            'vl-focusable',
+            hasError && 'vl-filedrop__zone--error',
+          )}
+          onClick={() => !disabled && inputRef.current?.click()}
+          onKeyDown={(e) => {
+            if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault()
+              inputRef.current?.click()
+            }
           }}
-        />
-        <span className="vl-filedrop__icon" aria-hidden="true">
-          <UploadCloudIcon size={compact ? 18 : 22} />
-        </span>
-        <div className="vl-filedrop__copy">
-          <span className="vl-filedrop__title">{title}</span>
-          {hint && <span className="vl-filedrop__hint">{hint}</span>}
+          onDragOver={(e) => {
+            e.preventDefault()
+            if (!disabled) setDragging(true)
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDragging(false)
+            if (!disabled) emitFiles(e.dataTransfer.files)
+          }}
+        >
+          <input
+            ref={inputRef}
+            type="file"
+            accept={accept}
+            multiple={multiple}
+            disabled={disabled}
+            style={{ display: 'none' }}
+            onChange={(e) => {
+              emitFiles(e.target.files)
+              e.target.value = ''
+            }}
+          />
+          <span className="vl-filedrop__icon" aria-hidden="true">
+            <UploadCloudIcon size={compact ? 18 : 22} />
+          </span>
+          <div className="vl-filedrop__copy">
+            <span className="vl-filedrop__title">{title}</span>
+            {hint && <span className="vl-filedrop__hint">{hint}</span>}
+          </div>
         </div>
-      </div>
 
-      {files.length > 0 && (
-        <div className="vl-filedrop__list">
-          {files.map((f, idx) => (
-            <div key={`${f.name}-${idx}`} className="vl-filedrop__item">
-              <span className="vl-filedrop__name">{f.name}</span>
-              <div className="vl-filedrop__meta">
-                <span className="vl-filedrop__size">{formatBytes(f.size)}</span>
-                <button
-                  type="button"
-                  disabled={disabled}
-                  aria-label={`移除 ${f.name}`}
-                  className="vl-filedrop__remove vl-focusable"
-                  onClick={() => removeAt(idx)}
-                >
-                  <CloseIcon size={12} />
-                </button>
+        {files.length > 0 && (
+          <div className="vl-filedrop__list">
+            {files.map((f, idx) => (
+              <div key={`${f.name}-${idx}`} className="vl-filedrop__item">
+                <span className="vl-filedrop__name">{f.name}</span>
+                <div className="vl-filedrop__meta">
+                  <span className="vl-filedrop__size">{formatBytes(f.size)}</span>
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    aria-label={`移除 ${f.name}`}
+                    className="vl-filedrop__remove vl-focusable"
+                    onClick={() => removeAt(idx)}
+                  >
+                    <CloseIcon size={12} />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  },
+)
+FileDrop.displayName = 'FileDrop'

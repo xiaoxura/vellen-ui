@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
 import { CloseIcon, SearchIcon } from '../../core/icons'
@@ -16,30 +16,45 @@ export interface CommandItem {
   onSelect: () => void
 }
 
-export interface CommandPaletteProps {
+export interface CommandPaletteProps extends React.HTMLAttributes<HTMLDivElement> {
   open: boolean
   onClose: () => void
   commands: readonly CommandItem[]
   placeholder?: string
   emptyText?: string
-  className?: string
 }
 
-export function CommandPalette({
-  open,
-  onClose,
-  commands,
-  placeholder = '输入命令或搜索页面…',
-  emptyText = '没有找到匹配的命令',
-  className,
-}: CommandPaletteProps) {
-  const listboxId = useId()
-  const [query, setQuery] = useState('')
-  const [highlightIdx, setHighlightIdx] = useState(0)
+export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
+  (
+    {
+      open,
+      onClose,
+      commands,
+      placeholder = '输入命令或搜索页面…',
+      emptyText = '没有找到匹配的命令',
+      className,
+      'aria-label': ariaLabel = '命令面板',
+      onMouseDown,
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const listboxId = useId()
+    const [query, setQuery] = useState('')
+    const [highlightIdx, setHighlightIdx] = useState(0)
 
-  const panelRef = useRef<HTMLDivElement | null>(null)
-  const inputRef = useRef<HTMLInputElement | null>(null)
-  const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
+    const panelRef = useRef<HTMLDivElement | null>(null)
+    const inputRef = useRef<HTMLInputElement | null>(null)
+    const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
+
+    const setMergedRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        panelRef.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      },
+      [forwardedRef],
+    )
 
   useOverlayEscape(open, onClose)
   useBodyScrollLock(open)
@@ -105,18 +120,20 @@ export function CommandPalette({
 
   return createPortal(
     <div
+      {...rest}
       className="vl-cmd-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="命令面板"
+      aria-label={ariaLabel}
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) {
+        onMouseDown?.(e)
+        if (!e.defaultPrevented && e.target === e.currentTarget) {
           e.stopPropagation()
           onClose()
         }
       }}
     >
-      <div ref={panelRef} tabIndex={-1} className={cx('vl-cmd-panel', className)}>
+      <div ref={setMergedRef} tabIndex={-1} className={cx('vl-cmd-panel', className)}>
         <div className="vl-cmd__input-bar">
           <SearchIcon size={16} />
           <input
@@ -204,4 +221,6 @@ export function CommandPalette({
     </div>,
     document.body,
   )
-}
+  },
+)
+CommandPalette.displayName = 'CommandPalette'

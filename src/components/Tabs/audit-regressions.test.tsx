@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { Dialog } from '../Dialog/Dialog'
 import { NumberInput } from '../NumberInput/NumberInput'
 import { PinInput } from '../PinInput/PinInput'
 import { Table } from '../Table/Table'
@@ -64,6 +65,31 @@ describe('Component audit regressions', () => {
     expect(screen.getByRole('tooltip')).toBeInTheDocument()
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+  })
+
+  it('dismisses nested Tooltip inside Dialog on first Escape without closing outer Dialog', async () => {
+    const user = userEvent.setup()
+    const onDialogClose = vi.fn()
+    render(
+      <Dialog open title="外层对话框" onClose={onDialogClose}>
+        <Tooltip content="内层悬浮提示" delay={0}>
+          <button type="button">内部按钮</button>
+        </Tooltip>
+      </Dialog>,
+    )
+
+    await user.hover(screen.getByRole('button', { name: '内部按钮' }))
+    expect(screen.getByRole('tooltip')).toHaveTextContent('内层悬浮提示')
+
+    // 1st Escape: closes Tooltip only; Dialog stays open
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    expect(onDialogClose).not.toHaveBeenCalled()
+    expect(screen.getByRole('dialog', { name: '外层对话框' })).toBeInTheDocument()
+
+    // 2nd Escape: closes outer Dialog
+    await user.keyboard('{Escape}')
+    expect(onDialogClose).toHaveBeenCalledTimes(1)
   })
 
   it('renders emptyText row when Table data is empty', () => {

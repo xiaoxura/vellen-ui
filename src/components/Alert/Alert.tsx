@@ -26,22 +26,26 @@ const TONE_ICONS: Record<AlertTone, typeof InfoCircleIcon> = {
   danger: AlertCircleIcon,
 }
 
-export function Alert({
-  tone = 'info',
-  title,
-  description,
-  action,
-  onClose,
-  closeLabel = '关闭提示',
-  children,
-  className,
-  ...props
-}: AlertProps) {
-  const Icon = TONE_ICONS[tone]
-  const role = tone === 'danger' || tone === 'warning' ? 'alert' : 'status'
+export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
+  (
+    {
+      tone = 'info',
+      title,
+      description,
+      action,
+      onClose,
+      closeLabel = '关闭提示',
+      children,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const Icon = TONE_ICONS[tone]
+    const role = tone === 'danger' || tone === 'warning' ? 'alert' : 'status'
 
-  return (
-    <div role={role} className={cx('vl-alert', `vl-alert--${tone}`, className)} {...props}>
+    return (
+      <div ref={ref} role={role} className={cx('vl-alert', `vl-alert--${tone}`, className)} {...props}>
       <span className="vl-alert__icon">
         <Icon size={16} />
       </span>
@@ -67,4 +71,6 @@ export function Alert({
       )}
     </div>
   )
-}
+  },
+)
+Alert.displayName = 'Alert'

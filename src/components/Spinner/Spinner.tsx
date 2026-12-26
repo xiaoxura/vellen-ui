@@ -16,9 +16,9 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
   label?: React.ReactNode
 }
 
-export function Spinner({ size = 'md', label, className, ...props }: SpinnerProps) {
-  return (
-    <span role="status" aria-live="polite" className={cx('vl-spinner', className)} {...props}>
+export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
+  ({ size = 'md', label, className, ...props }, ref) => (
+    <span ref={ref} role="status" aria-live="polite" className={cx('vl-spinner', className)} {...props}>
       <SpinnerIcon size={SIZE_PX[size]} />
       {label ? (
         <span className="vl-spinner__label">{label}</span>
@@ -26,5 +26,6 @@ export function Spinner({ size = 'md', label, className, ...props }: SpinnerProp
         <span className="vl-sr-only">加载中</span>
       )}
     </span>
-  )
-}
+  ),
+)
+Spinner.displayName = 'Spinner'

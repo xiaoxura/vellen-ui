@@ -10,7 +10,7 @@ export interface AccordionItem {
   disabled?: boolean
 }
 
-export interface AccordionProps {
+export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   items: readonly AccordionItem[]
   /** Allow multiple items to be open at once. Default: false. */
   multiple?: boolean
@@ -18,18 +18,22 @@ export interface AccordionProps {
   openIds?: string[]
   onOpenIdsChange?: (next: string[]) => void
   variant?: 'bordered' | 'plain'
-  className?: string
 }
 
-export function Accordion({
-  items,
-  multiple = false,
-  defaultOpenIds = [],
-  openIds,
-  onOpenIdsChange,
-  variant = 'bordered',
-  className,
-}: AccordionProps) {
+export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
+  (
+    {
+      items,
+      multiple = false,
+      defaultOpenIds = [],
+      openIds,
+      onOpenIdsChange,
+      variant = 'bordered',
+      className,
+      ...rest
+    },
+    ref,
+  ) => {
   const baseId = useId()
   const isControlled = openIds !== undefined
   const [internal, setInternal] = useState<string[]>(defaultOpenIds)
@@ -49,7 +53,9 @@ export function Accordion({
 
   return (
     <div
+      ref={ref}
       className={cx('vl-accordion', variant === 'plain' && 'vl-accordion--plain', className)}
+      {...rest}
     >
       {items.map((item) => {
         const isOpen = activeIds.includes(item.id)
@@ -90,4 +96,6 @@ export function Accordion({
       })}
     </div>
   )
-}
+  },
+)
+Accordion.displayName = 'Accordion'

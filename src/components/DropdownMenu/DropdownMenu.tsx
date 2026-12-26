@@ -42,12 +42,11 @@ export interface DropdownMenuLabel {
 
 export type DropdownMenuEntry = DropdownMenuItem | DropdownMenuSeparator | DropdownMenuLabel
 
-export interface DropdownMenuProps {
+export interface DropdownMenuProps extends React.HTMLAttributes<HTMLDivElement> {
   trigger: ReactElement
   items: readonly DropdownMenuEntry[]
   align?: 'start' | 'end'
   menuClassName?: string
-  'aria-label'?: string
 }
 
 interface TriggerProps {
@@ -65,20 +64,35 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
   else (ref as MutableRefObject<T | null>).current = value
 }
 
-export function DropdownMenu({
-  trigger,
-  items,
-  align = 'start',
-  menuClassName,
-  'aria-label': ariaLabel = '菜单',
-}: DropdownMenuProps) {
-  const menuId = useId()
-  const [open, setOpen] = useState(false)
-  const [highlightIdx, setHighlightIdx] = useState(-1)
-  const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
+export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
+  (
+    {
+      trigger,
+      items,
+      align = 'start',
+      className,
+      menuClassName,
+      style,
+      'aria-label': ariaLabel = '菜单',
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const menuId = useId()
+    const [open, setOpen] = useState(false)
+    const [highlightIdx, setHighlightIdx] = useState(-1)
+    const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
 
-  const triggerRef = useRef<HTMLElement | null>(null)
-  const menuRef = useRef<HTMLDivElement | null>(null)
+    const triggerRef = useRef<HTMLElement | null>(null)
+    const menuRef = useRef<HTMLDivElement | null>(null)
+
+    const setMergedMenuRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        menuRef.current = node
+        assignRef(forwardedRef, node)
+      },
+      [forwardedRef],
+    )
 
   const actionableItems = useMemo(
     () => items.filter((e): e is DropdownMenuItem => !e.kind || e.kind === 'item'),
@@ -227,7 +241,8 @@ export function DropdownMenu({
     open && typeof document !== 'undefined'
       ? createPortal(
           <div
-            ref={menuRef}
+            {...rest}
+            ref={setMergedMenuRef}
             id={menuId}
             role="menu"
             aria-label={ariaLabel}
@@ -235,17 +250,19 @@ export function DropdownMenu({
               'vl-menu',
               align === 'end' && 'vl-menu--end',
               coords?.openUp && 'vl-menu--up',
+              className,
               menuClassName,
             )}
             style={
               coords
                 ? {
+                    ...style,
                     top: coords.top,
                     bottom: coords.bottom,
                     left: coords.left,
                     maxHeight: coords.maxHeight,
                   }
-                : { visibility: 'hidden' }
+                : { ...style, visibility: 'hidden' }
             }
           >
             {items.map((entry, idx) => {
@@ -297,4 +314,6 @@ export function DropdownMenu({
       {portal}
     </>
   )
-}
+  },
+)
+DropdownMenu.displayName = 'DropdownMenu'

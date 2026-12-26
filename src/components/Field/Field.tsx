@@ -3,7 +3,7 @@ import { cx } from '../../core/cx'
 
 export type FieldOrientation = 'vertical' | 'horizontal'
 
-export interface FieldProps {
+export interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: React.ReactNode
   htmlFor?: string
   required?: boolean
@@ -12,20 +12,24 @@ export interface FieldProps {
   error?: React.ReactNode
   orientation?: FieldOrientation
   children: React.ReactNode
-  className?: string
 }
 
-export function Field({
-  label,
-  htmlFor,
-  required = false,
-  hint,
-  description,
-  error,
-  orientation = 'vertical',
-  children,
-  className,
-}: FieldProps) {
+export const Field = React.forwardRef<HTMLDivElement, FieldProps>(
+  (
+    {
+      label,
+      htmlFor,
+      required = false,
+      hint,
+      description,
+      error,
+      orientation = 'vertical',
+      children,
+      className,
+      ...rest
+    },
+    ref,
+  ) => {
   const labelNode = label ? (
     <label htmlFor={htmlFor} className="vl-field__label">
       {label}
@@ -39,7 +43,7 @@ export function Field({
 
   if (orientation === 'horizontal') {
     return (
-      <div className={cx('vl-field', 'vl-field--horizontal', className)}>
+      <div ref={ref} className={cx('vl-field', 'vl-field--horizontal', className)} {...rest}>
         <div className="vl-field__meta">
           <div className="vl-field__head">
             {labelNode}
@@ -60,7 +64,7 @@ export function Field({
   }
 
   return (
-    <div className={cx('vl-field', className)}>
+    <div ref={ref} className={cx('vl-field', className)} {...rest}>
       {(labelNode || hint) && (
         <div className="vl-field__head">
           {labelNode}
@@ -77,4 +81,6 @@ export function Field({
       ) : null}
     </div>
   )
-}
+  },
+)
+Field.displayName = 'Field'

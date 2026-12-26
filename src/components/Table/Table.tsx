@@ -3,9 +3,10 @@ import { cx } from '../../core/cx'
 import { InboxIcon, SortIcon } from '../../core/icons'
 import { Checkbox } from '../Selection/Selection'
 import {
-  computeTableSelection,
+  buildKeyedTableRows,
+  computeKeyedTableSelection,
   cycleTableSortOrder,
-  sortTableRows,
+  sortKeyedTableRows,
   toggleAllTableKeys,
   toggleSingleTableKey,
   type TableSortOrder,
@@ -25,7 +26,8 @@ export interface TableColumn<T> {
   render: (row: T, index: number) => React.ReactNode
 }
 
-export interface TableProps<T> {
+export interface TableProps<T>
+  extends Omit<React.TableHTMLAttributes<HTMLTableElement>, 'children'> {
   columns: ReadonlyArray<TableColumn<T>>
   data: ReadonlyArray<T>
   rowKey: (row: T, index: number) => string | number
@@ -33,7 +35,7 @@ export interface TableProps<T> {
   /** 空数据展示（支持自定义节点，默认渲染精致内联空态；向后兼容 emptyText） */
   empty?: React.ReactNode
   emptyText?: React.ReactNode
-  /** 加载状态：空表时渲染对齐列数的 Skeleton 行，有数据时显示顶部轻量进度指示与柔和遮罩 */
+  /** 加载状态：空表时渲染对齐列数的 Skeleton 行，有数据时显示顶部轻量进度指示与柔和遮罩并锁定行交互 */
   loading?: boolean
   loadingRows?: number
   /** 列排序（支持受控 sortKey/sortOrder 或非受控 defaultSortKey/defaultSortOrder） */
@@ -54,6 +56,7 @@ export interface TableProps<T> {
   maxHeight?: number | string
   onRowClick?: (row: T, index: number) => void
   className?: string
+  tableClassName?: string
 }
 
 const INTERACTIVE_SELECTOR =
@@ -65,31 +68,37 @@ function alignClass(align?: 'left' | 'center' | 'right'): string | undefined {
   return undefined
 }
 
-export function Table<T>({
-  columns,
-  data,
-  rowKey,
-  caption,
-  empty,
-  emptyText = '暂无数据',
-  loading = false,
-  loadingRows = 4,
-  sortKey: controlledSortKey,
-  sortOrder: controlledSortOrder,
-  defaultSortKey,
-  defaultSortOrder = 'asc',
-  onSortChange,
-  selectedKeys: controlledSelectedKeys,
-  defaultSelectedKeys,
-  onSelectedKeysChange,
-  rowSelectable,
-  striped = false,
-  dense = false,
-  stickyHeader = false,
-  maxHeight,
-  onRowClick,
-  className,
-}: TableProps<T>) {
+function TableInner<T>(
+  {
+    columns,
+    data,
+    rowKey,
+    caption,
+    empty,
+    emptyText = '暂无数据',
+    loading = false,
+    loadingRows = 4,
+    sortKey: controlledSortKey,
+    sortOrder: controlledSortOrder,
+    defaultSortKey,
+    defaultSortOrder = 'asc',
+    onSortChange,
+    selectedKeys: controlledSelectedKeys,
+    defaultSelectedKeys,
+    onSelectedKeysChange,
+    rowSelectable,
+    striped = false,
+    dense = false,
+    stickyHeader = false,
+    maxHeight,
+    onRowClick,
+    className,
+    tableClassName,
+    style,
+    ...tableProps
+  }: TableProps<T>,
+  forwardedRef: React.ForwardedRef<HTMLTableElement>,
+) {
   const isSortControlled = controlledSortKey !== undefined || controlledSortOrder !== undefined
   const [internalSort, setInternalSort] = useState<{
     key: string | undefined
@@ -107,11 +116,14 @@ export function Table<T>({
     [columns, activeSortKey],
   )
 
-  const displayData = useMemo(() => {
-    if (!activeSortKey || !activeSortOrder || !activeSortColumn?.sortable) return data
-    if (isSortControlled && typeof activeSortColumn.sortable !== 'function') return data
-    return sortTableRows(data, activeSortKey, activeSortOrder, activeSortColumn.sortable)
-  }, [data, activeSortKey, activeSortOrder, activeSortColumn, isSortControlled])
+  // Pre-compute row keys BEFORE sorting so row identity never drifts across sort transitions
+  const keyedData = useMemo(() => buildKeyedTableRows(data, rowKey), [data, rowKey])
+
+  const displayRows = useMemo(() => {
+    if (!activeSortKey || !activeSortOrder || !activeSortColumn?.sortable) return keyedData
+    if (isSortControlled && typeof activeSortColumn.sortable !== 'function') return keyedData
+    return sortKeyedTableRows(keyedData, activeSortKey, activeSortOrder, activeSortColumn.sortable)
+  }, [keyedData, activeSortKey, activeSortOrder, activeSortColumn, isSortControlled])
 
   const hasSelection =
     controlledSelectedKeys !== undefined ||
@@ -131,23 +143,27 @@ export function Table<T>({
   const selectionSummary = useMemo(
     () =>
       hasSelection
-        ? computeTableSelection(displayData, rowKey, selectedSet, rowSelectable)
+        ? computeKeyedTableSelection(displayRows, selectedSet, rowSelectable)
         : { selectableKeys: [], allSelected: false, indeterminate: false },
-    [hasSelection, displayData, rowKey, selectedSet, rowSelectable],
+    [hasSelection, displayRows, selectedSet, rowSelectable],
   )
 
   const emitSelection = (nextKeys: Array<string | number>) => {
+    if (loading) return
     if (!isSelectionControlled) {
       setInternalSelectedKeys(nextKeys)
     }
     if (onSelectedKeysChange) {
       const nextSet = new Set(nextKeys)
-      const selectedRows = data.filter((row, idx) => nextSet.has(rowKey(row, idx)))
+      const selectedRows = keyedData
+        .filter((entry) => nextSet.has(entry.key))
+        .map((entry) => entry.row)
       onSelectedKeysChange(nextKeys, selectedRows)
     }
   }
 
   const handleSortClick = (colKey: string) => {
+    if (loading) return
     const nextOrder = cycleTableSortOrder(activeSortKey, activeSortOrder, colKey)
     if (!isSortControlled) {
       setInternalSort({ key: nextOrder ? colKey : undefined, order: nextOrder })
@@ -157,22 +173,25 @@ export function Table<T>({
 
   const totalCols = columns.length + (hasSelection ? 1 : 0)
   const wrapStyle: React.CSSProperties | undefined =
-    maxHeight !== undefined ? { maxHeight, overflowY: 'auto' } : undefined
+    maxHeight !== undefined ? { maxHeight, overflowY: 'auto', ...style } : style
 
   return (
     <div
-      data-loading={loading && displayData.length > 0 ? 'true' : undefined}
+      data-loading={loading && displayRows.length > 0 ? 'true' : undefined}
       style={wrapStyle}
       className={cx('vl-table-wrap', className)}
     >
       <table
+        ref={forwardedRef}
         aria-busy={loading || undefined}
         className={cx(
           'vl-table',
           striped && 'vl-table--striped',
           dense && 'vl-table--dense',
-          (stickyHeader || maxHeight !== undefined) && stickyHeader && 'vl-table--sticky',
+          stickyHeader && 'vl-table--sticky',
+          tableClassName,
         )}
+        {...tableProps}
       >
         {caption && <caption className="vl-sr-only">{caption}</caption>}
         <thead>
@@ -218,6 +237,7 @@ export function Table<T>({
                   {isSortable ? (
                     <button
                       type="button"
+                      disabled={loading}
                       data-sorted={isSorted ? activeSortOrder : undefined}
                       className="vl-table__sort-btn vl-focusable"
                       onClick={() => handleSortClick(col.key)}
@@ -238,7 +258,7 @@ export function Table<T>({
           </tr>
         </thead>
         <tbody>
-          {loading && displayData.length === 0 ? (
+          {loading && displayRows.length === 0 ? (
             Array.from({ length: Math.max(1, loadingRows) }, (_, rIdx) => (
               <tr key={`sk-${rIdx}`} className="vl-table__skeleton-row" aria-hidden="true">
                 {hasSelection && (
@@ -256,7 +276,7 @@ export function Table<T>({
                 ))}
               </tr>
             ))
-          ) : displayData.length === 0 ? (
+          ) : displayRows.length === 0 ? (
             <tr>
               <td colSpan={totalCols} className="vl-table__empty">
                 {empty !== undefined ? (
@@ -270,20 +290,23 @@ export function Table<T>({
               </td>
             </tr>
           ) : (
-            displayData.map((row, idx) => {
-              const key = rowKey(row, idx)
+            displayRows.map((entry, idx) => {
+              const { row, key } = entry
               const isSelected = hasSelection && selectedSet.has(key)
               const canSelect = !rowSelectable || rowSelectable(row)
+              const rowInteractive = Boolean(onRowClick && !loading)
               return (
                 <tr
                   key={key}
                   data-selected={isSelected ? 'true' : undefined}
                   aria-selected={hasSelection ? isSelected : undefined}
-                  tabIndex={onRowClick ? 0 : undefined}
-                  className={cx(onRowClick && 'vl-table__row--clickable vl-focusable')}
+                  aria-disabled={onRowClick && loading ? true : undefined}
+                  tabIndex={rowInteractive ? 0 : undefined}
+                  className={cx(rowInteractive && 'vl-table__row--clickable vl-focusable')}
                   onClick={
                     onRowClick
                       ? (e) => {
+                          if (loading) return
                           const target = e.target as HTMLElement | null
                           const interactive = target?.closest(INTERACTIVE_SELECTOR)
                           if (interactive && interactive !== e.currentTarget) return
@@ -294,6 +317,7 @@ export function Table<T>({
                   onKeyDown={
                     onRowClick
                       ? (e) => {
+                          if (loading) return
                           if (e.target !== e.currentTarget) return
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -311,8 +335,10 @@ export function Table<T>({
                       <Checkbox
                         aria-label={`选择第 ${idx + 1} 行`}
                         checked={isSelected}
-                        disabled={!canSelect}
-                        onCheckedChange={() => emitSelection(toggleSingleTableKey(currentSelectedKeys, key))}
+                        disabled={loading || !canSelect}
+                        onCheckedChange={() =>
+                          emitSelection(toggleSingleTableKey(currentSelectedKeys, key))
+                        }
                       />
                     </td>
                   )}
@@ -341,3 +367,9 @@ export function Table<T>({
     </div>
   )
 }
+
+export const Table = React.forwardRef(TableInner) as (<T>(
+  props: TableProps<T> & React.RefAttributes<HTMLTableElement>,
+) => React.ReactElement | null) & { displayName?: string }
+
+Table.displayName = 'Table'

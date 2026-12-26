@@ -1,5 +1,6 @@
 import {
   cloneElement,
+  forwardRef,
   isValidElement,
   useCallback,
   useEffect,
@@ -8,6 +9,7 @@ import {
   useRef,
   useState,
   type FocusEvent,
+  type HTMLAttributes,
   type MouseEvent,
   type MutableRefObject,
   type PointerEvent,
@@ -17,10 +19,11 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useOverlayEscape } from '../../core/overlayStack'
 
 export type TooltipSide = 'top' | 'bottom' | 'left' | 'right'
 
-export interface TooltipProps {
+export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'content' | 'children'> {
   content: ReactNode
   subLabel?: ReactNode
   /** Preferred side (default: 'top'; alias `placement` also supported). */
@@ -29,7 +32,6 @@ export interface TooltipProps {
   sideOffset?: number
   delay?: number
   disabled?: boolean
-  className?: string
   children: ReactElement
 }
 
@@ -139,21 +141,34 @@ function computeTooltipPosition(
   }
 }
 
-export function Tooltip({
-  content,
-  subLabel,
-  side,
-  placement,
-  sideOffset = DEFAULT_SIDE_OFFSET,
-  delay = DEFAULT_DELAY_MS,
-  disabled = false,
-  className,
-  children,
-}: TooltipProps) {
+export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip(
+  {
+    content,
+    subLabel,
+    side,
+    placement,
+    sideOffset = DEFAULT_SIDE_OFFSET,
+    delay = DEFAULT_DELAY_MS,
+    disabled = false,
+    className,
+    style,
+    children,
+    ...rest
+  },
+  forwardedRef,
+) {
   const preferredSide: TooltipSide = side ?? placement ?? 'top'
   const tooltipId = useId()
   const triggerRef = useRef<HTMLElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement | null>(null)
+
+  const setMergedTooltipRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      tooltipRef.current = node
+      assignRef(forwardedRef, node)
+    },
+    [forwardedRef],
+  )
   const openTimerRef = useRef<number | null>(null)
   const isOpenRef = useRef(false)
 
@@ -230,14 +245,7 @@ export function Tooltip({
     if (disabled || !hasContent) closeImmediate(false)
   }, [disabled, hasContent, closeImmediate])
 
-  useEffect(() => {
-    if (!open) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeImmediate(false)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, closeImmediate])
+  useOverlayEscape(open && hasContent, () => closeImmediate(false))
 
   useEffect(() => () => closeImmediate(false), [closeImmediate])
 
@@ -303,7 +311,8 @@ export function Tooltip({
     open && hasContent && typeof document !== 'undefined'
       ? createPortal(
           <div
-            ref={tooltipRef}
+            {...rest}
+            ref={setMergedTooltipRef}
             id={tooltipId}
             role="tooltip"
             className={cx(
@@ -313,8 +322,8 @@ export function Tooltip({
             )}
             style={
               coords
-                ? { left: coords.left, top: coords.top }
-                : { left: -9999, top: -9999, visibility: 'hidden' }
+                ? { ...style, left: coords.left, top: coords.top }
+                : { ...style, left: -9999, top: -9999, visibility: 'hidden' }
             }
           >
             <div>{content}</div>
@@ -330,4 +339,4 @@ export function Tooltip({
       {portal}
     </>
   )
-}
+})

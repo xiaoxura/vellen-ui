@@ -26,22 +26,24 @@ export function getAvatarInitials(name: string): string {
   return clean.slice(0, 2).toUpperCase()
 }
 
-export function Avatar({ name, src, size = 'md', className, ...props }: AvatarProps) {
-  const [imgFailed, setImgFailed] = useState(false)
+export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
+  ({ name, src, size = 'md', className, ...props }, ref) => {
+    const [imgFailed, setImgFailed] = useState(false)
 
-  useEffect(() => {
-    setImgFailed(false)
-  }, [src])
+    useEffect(() => {
+      setImgFailed(false)
+    }, [src])
 
-  const showImg = Boolean(src && !imgFailed)
+    const showImg = Boolean(src && !imgFailed)
 
-  return (
-    <span
-      role="img"
-      aria-label={name}
-      className={cx('vl-avatar', `vl-avatar--${size}`, className)}
-      {...props}
-    >
+    return (
+      <span
+        ref={ref}
+        role="img"
+        aria-label={name}
+        className={cx('vl-avatar', `vl-avatar--${size}`, className)}
+        {...props}
+      >
       {showImg ? (
         <img
           src={src}
@@ -54,7 +56,9 @@ export function Avatar({ name, src, size = 'md', className, ...props }: AvatarPr
       )}
     </span>
   )
-}
+  },
+)
+Avatar.displayName = 'Avatar'
 
 export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   /** 超出数量时自动截断并在末尾追加 +N 计数头像 */
@@ -63,13 +67,8 @@ export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: AvatarSize
 }
 
-export function AvatarGroup({
-  max,
-  size,
-  className,
-  children,
-  ...props
-}: AvatarGroupProps) {
+export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
+  ({ max, size, className, children, ...props }, ref) => {
   const items = React.Children.toArray(children).filter(Boolean)
   const cap = max !== undefined && max > 0 ? max : items.length
   const visible = items.slice(0, cap)
@@ -85,7 +84,7 @@ export function AvatarGroup({
     : visible
 
   return (
-    <div className={cx('vl-avatar-group', className)} {...props}>
+    <div ref={ref} className={cx('vl-avatar-group', className)} {...props}>
       {sizedVisible}
       {overflowCount > 0 && (
         <Avatar
@@ -97,4 +96,6 @@ export function AvatarGroup({
       )}
     </div>
   )
-}
+  },
+)
+AvatarGroup.displayName = 'AvatarGroup'

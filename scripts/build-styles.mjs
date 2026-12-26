@@ -10,6 +10,12 @@ const distStylesDir = resolve(distDir, 'styles')
 
 const BASE_FILES = ['styles/tokens.css', 'styles/motion.css', 'styles/base.css']
 
+/**
+ * Per-component CSS bundles.
+ * Components that internally compose other vellen-ui components declare `deps`
+ * so `vellen-ui/styles/base.css` + `vellen-ui/styles/<component>.css` stays
+ * 100% self-contained, while `dist/styles.css` still emits each source file once.
+ */
 const COMPONENT_CSS_ENTRIES = [
   { name: 'button', path: 'components/Button/button.css' },
   { name: 'input', path: 'components/Input/input.css' },
@@ -22,22 +28,23 @@ const COMPONENT_CSS_ENTRIES = [
   { name: 'group', path: 'components/Group/group.css' },
   { name: 'avatar', path: 'components/Avatar/avatar.css' },
   { name: 'progress', path: 'components/Progress/progress.css' },
-  { name: 'table', path: 'components/Table/table.css' },
+  { name: 'table', path: 'components/Table/table.css', deps: ['selection'] },
   { name: 'code-block', path: 'components/CodeBlock/code-block.css' },
   { name: 'tooltip', path: 'components/Tooltip/tooltip.css' },
   { name: 'slider', path: 'components/Slider/slider.css' },
-  { name: 'pagination', path: 'components/Pagination/pagination.css' },
+  { name: 'pagination', path: 'components/Pagination/pagination.css', deps: ['button', 'select'] },
   { name: 'color-picker', path: 'components/ColorPicker/color-picker.css' },
   { name: 'date-picker', path: 'components/DatePicker/date-picker.css' },
   { name: 'accordion', path: 'components/Accordion/accordion.css' },
   { name: 'drawer', path: 'components/Drawer/drawer.css' },
   { name: 'dropdown-menu', path: 'components/DropdownMenu/dropdown-menu.css' },
+  { name: 'context-menu', path: null, deps: ['dropdown-menu'] },
   { name: 'command-palette', path: 'components/CommandPalette/command-palette.css' },
   { name: 'field', path: 'components/Field/field.css' },
   { name: 'alert', path: 'components/Alert/alert.css' },
   { name: 'empty-state', path: 'components/EmptyState/empty-state.css' },
   { name: 'popover', path: 'components/Popover/popover.css' },
-  { name: 'confirm', path: 'components/Confirm/confirm.css' },
+  { name: 'confirm', path: 'components/Confirm/confirm.css', deps: ['button', 'dialog'] },
   { name: 'tag', path: 'components/Tag/tag.css' },
   { name: 'combobox', path: 'components/Combobox/combobox.css' },
   { name: 'number-input', path: 'components/NumberInput/number-input.css' },
@@ -59,6 +66,20 @@ async function readSrc(relPath) {
   return (await readFile(resolve(srcDir, relPath), 'utf8')).trim()
 }
 
+function collectEntryCss(name, entryMap, rawMap, seen = new Set()) {
+  if (seen.has(name)) return []
+  seen.add(name)
+  const entry = entryMap.get(name)
+  if (!entry) throw new Error(`Unknown CSS entry dependency: ${name}`)
+  const chunks = []
+  for (const dep of entry.deps ?? []) {
+    chunks.push(...collectEntryCss(dep, entryMap, rawMap, seen))
+  }
+  const own = rawMap.get(name)
+  if (own) chunks.push(own)
+  return chunks
+}
+
 async function main() {
   await mkdir(distStylesDir, { recursive: true })
 
@@ -68,17 +89,27 @@ async function main() {
   )
   await writeFile(resolve(distStylesDir, 'base.css'), baseBundle, 'utf8')
 
-  const componentBundles = []
+  const entryMap = new Map(COMPONENT_CSS_ENTRIES.map((e) => [e.name, e]))
+  const rawMap = new Map()
+  const uniqueComponentBundles = []
+
   for (const entry of COMPONENT_CSS_ENTRIES) {
-    const content = await readSrc(entry.path)
-    await writeFile(resolve(distStylesDir, `${entry.name}.css`), `${content}\n`, 'utf8')
-    componentBundles.push(content)
+    if (entry.path) {
+      const content = await readSrc(entry.path)
+      rawMap.set(entry.name, content)
+      uniqueComponentBundles.push(content)
+    }
+  }
+
+  for (const entry of COMPONENT_CSS_ENTRIES) {
+    const parts = collectEntryCss(entry.name, entryMap, rawMap)
+    await writeFile(resolve(distStylesDir, `${entry.name}.css`), `${parts.join('\n\n')}\n`, 'utf8')
   }
 
   const fullStyles = [
     '/*! vellen-ui full stylesheet (tokens + motion + base + all components) */',
     ...baseParts,
-    ...componentBundles,
+    ...uniqueComponentBundles,
     '',
   ].join('\n\n')
   await writeFile(resolve(distDir, 'styles.css'), fullStyles, 'utf8')

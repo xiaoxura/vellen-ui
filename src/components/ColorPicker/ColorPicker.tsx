@@ -14,17 +14,15 @@ import { computeSelectMenuPosition, type SelectMenuPosition } from '../Select/se
 
 export type ColorPickerSize = 'sm' | 'md'
 
-export interface ColorPickerProps {
+export interface ColorPickerProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    'value' | 'defaultValue' | 'onChange' | 'type'
+  > {
   value: string
   onChange: (hex: string) => void
   presets?: readonly string[]
   size?: ColorPickerSize
-  disabled?: boolean
-  id?: string
-  title?: string
-  className?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
   'data-testid'?: string
 }
 
@@ -70,9 +68,9 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
       id,
       title,
       className,
+      onClick,
       'aria-label': ariaLabel = '选择颜色',
-      'aria-labelledby': ariaLabelledBy,
-      'data-testid': dataTestId,
+      ...buttonProps
     },
     forwardedRef,
   ) => {
@@ -252,19 +250,21 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
     return (
       <>
         <button
+          {...buttonProps}
           ref={setMergedRef}
           id={id}
           type="button"
           disabled={disabled}
           title={title ?? displayHex}
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
+          aria-label={buttonProps['aria-labelledby'] ? undefined : ariaLabel}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popoverId : undefined}
-          data-testid={dataTestId}
           className={cx('vl-color-trigger vl-focusable', `vl-color-trigger--${size}`, className)}
-          onClick={() => !disabled && setOpen((v) => !v)}
+          onClick={(e) => {
+            onClick?.(e)
+            if (!e.defaultPrevented && !disabled) setOpen((v) => !v)
+          }}
         >
           <span className="vl-color-trigger__swatch" style={{ backgroundColor: displayHex }} />
         </button>

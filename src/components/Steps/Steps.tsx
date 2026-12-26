@@ -11,26 +11,23 @@ export interface StepItem {
   disabled?: boolean
 }
 
-export interface StepsProps {
+export interface StepsProps
+  extends Omit<React.OlHTMLAttributes<HTMLOListElement>, 'onChange'> {
   items: readonly StepItem[]
   /** 0-indexed current step. */
   current?: number
   direction?: 'horizontal' | 'vertical'
   /** 传入后步骤支持点击与键盘跳转 */
   onChange?: (index: number) => void
-  className?: string
 }
 
-export function Steps({
-  items,
-  current = 0,
-  direction = 'horizontal',
-  onChange,
-  className,
-}: StepsProps) {
+export const Steps = React.forwardRef<HTMLOListElement, StepsProps>(
+  ({ items, current = 0, direction = 'horizontal', onChange, className, ...rest }, ref) => {
   return (
     <ol
+      ref={ref}
       className={cx('vl-steps', direction === 'vertical' && 'vl-steps--vertical', className)}
+      {...rest}
     >
       {items.map((item, idx) => {
         const status: StepStatus =
@@ -92,4 +89,6 @@ export function Steps({
       })}
     </ol>
   )
-}
+  },
+)
+Steps.displayName = 'Steps'

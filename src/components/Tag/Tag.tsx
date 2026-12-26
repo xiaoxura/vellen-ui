@@ -15,21 +15,26 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   closeLabel?: string
 }
 
-export function Tag({
-  tone = 'default',
-  size = 'md',
-  icon,
-  selected,
-  onSelect,
-  onClose,
-  closeLabel = '移除标签',
-  className,
-  children,
-  ...props
-}: TagProps) {
-  const interactive = Boolean(onSelect)
-  return (
-    <span
+export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
+  (
+    {
+      tone = 'default',
+      size = 'md',
+      icon,
+      selected,
+      onSelect,
+      onClose,
+      closeLabel = '移除标签',
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const interactive = Boolean(onSelect)
+    return (
+      <span
+        ref={ref}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
       aria-pressed={selected}
@@ -74,4 +79,6 @@ export function Tag({
       )}
     </span>
   )
-}
+  },
+)
+Tag.displayName = 'Tag'

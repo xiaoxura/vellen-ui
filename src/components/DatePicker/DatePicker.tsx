@@ -45,7 +45,11 @@ export type { DatePickerMode } from './datePickerUtils'
 
 export type DatePickerSize = 'xs' | 'sm' | 'md'
 
-export interface DatePickerProps {
+export interface DatePickerProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    'value' | 'defaultValue' | 'onChange' | 'type'
+  > {
   mode?: DatePickerMode
   value: string
   onChange: (value: string) => void
@@ -53,15 +57,9 @@ export interface DatePickerProps {
   max?: string
   size?: DatePickerSize
   placeholder?: string
-  disabled?: boolean
   clearable?: boolean
   error?: boolean | string
-  id?: string
-  title?: string
-  className?: string
   popoverClassName?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
   'data-testid'?: string
 }
 
@@ -96,12 +94,12 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       clearable = true,
       error,
       id,
-      title,
       className,
       popoverClassName,
+      onClick,
       'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledBy,
-      'data-testid': dataTestId,
+      'aria-invalid': ariaInvalid,
+      ...buttonProps
     },
     forwardedRef,
   ) => {
@@ -527,25 +525,26 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     return (
       <>
         <button
+          {...buttonProps}
           ref={setMergedRef}
           id={id}
           type="button"
           disabled={disabled}
-          title={title}
           aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-invalid={hasError || undefined}
+          aria-invalid={hasError ? true : ariaInvalid}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popoverId : undefined}
-          data-testid={dataTestId}
           className={cx(
             'vl-date-trigger',
             `vl-date-trigger--${size}`,
             hasError && 'vl-date-trigger--error',
             className,
           )}
-          onClick={() => !disabled && setOpen((v) => !v)}
+          onClick={(e) => {
+            onClick?.(e)
+            if (!e.defaultPrevented && !disabled) setOpen((v) => !v)
+          }}
         >
           <span className={cx('vl-date-trigger__text', !value && 'vl-date-trigger__text--placeholder')}>
             {value || placeholder || DEFAULT_PLACEHOLDERS[mode]}

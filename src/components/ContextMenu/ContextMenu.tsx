@@ -4,21 +4,25 @@ import { cx } from '../../core/cx'
 import { useOverlayEscape } from '../../core/overlayStack'
 import type { DropdownMenuEntry, DropdownMenuItem } from '../DropdownMenu/DropdownMenu'
 
-export interface ContextMenuProps {
+export interface ContextMenuProps extends React.HTMLAttributes<HTMLDivElement> {
   items: readonly DropdownMenuEntry[]
   children: React.ReactNode
-  className?: string
   menuClassName?: string
-  'aria-label'?: string
 }
 
-export function ContextMenu({
-  items,
-  children,
-  className,
-  menuClassName,
-  'aria-label': ariaLabel = '右键菜单',
-}: ContextMenuProps) {
+export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
+  (
+    {
+      items,
+      children,
+      className,
+      menuClassName,
+      onContextMenu,
+      'aria-label': ariaLabel = '右键菜单',
+      ...rest
+    },
+    ref,
+  ) => {
   const menuId = useId()
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
   const [highlightIdx, setHighlightIdx] = useState(-1)
@@ -99,7 +103,15 @@ export function ContextMenu({
   let cursor = -1
 
   return (
-    <div className={className} onContextMenu={handleContextMenu}>
+    <div
+      {...rest}
+      ref={ref}
+      className={className}
+      onContextMenu={(e) => {
+        onContextMenu?.(e)
+        if (!e.defaultPrevented) handleContextMenu(e)
+      }}
+    >
       {children}
       {open &&
         typeof document !== 'undefined' &&
@@ -153,4 +165,6 @@ export function ContextMenu({
         )}
     </div>
   )
-}
+  },
+)
+ContextMenu.displayName = 'ContextMenu'

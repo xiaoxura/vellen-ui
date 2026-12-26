@@ -11,14 +11,13 @@ export interface TimelineItem {
   tone?: TimelineTone
 }
 
-export interface TimelineProps {
+export interface TimelineProps extends React.OlHTMLAttributes<HTMLOListElement> {
   items: readonly TimelineItem[]
-  className?: string
 }
 
-export function Timeline({ items, className }: TimelineProps) {
-  return (
-    <ol className={cx('vl-timeline', className)}>
+export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
+  ({ items, className, ...rest }, ref) => (
+    <ol ref={ref} className={cx('vl-timeline', className)} {...rest}>
       {items.map((item, idx) => (
         <li
           key={item.id ?? idx}
@@ -41,5 +40,6 @@ export function Timeline({ items, className }: TimelineProps) {
         </li>
       ))}
     </ol>
-  )
-}
+  ),
+)
+Timeline.displayName = 'Timeline'

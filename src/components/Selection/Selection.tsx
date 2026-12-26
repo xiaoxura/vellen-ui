@@ -98,7 +98,8 @@ export interface RadioOption<T extends string = string> {
 
 export type RadioGroupVariant = 'default' | 'card'
 
-export interface RadioGroupProps<T extends string = string> {
+export interface RadioGroupProps<T extends string = string>
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   options: ReadonlyArray<RadioOption<T>>
   value?: T
   defaultValue?: T
@@ -107,24 +108,23 @@ export interface RadioGroupProps<T extends string = string> {
   orientation?: 'column' | 'row'
   variant?: RadioGroupVariant
   disabled?: boolean
-  className?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
 }
 
-export function RadioGroup<T extends string = string>({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  orientation = 'column',
-  variant = 'default',
-  disabled = false,
-  className,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-}: RadioGroupProps<T>) {
+function RadioGroupInner<T extends string = string>(
+  {
+    options,
+    value,
+    defaultValue,
+    onValueChange,
+    name,
+    orientation = 'column',
+    variant = 'default',
+    disabled = false,
+    className,
+    ...rest
+  }: RadioGroupProps<T>,
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+) {
   const autoName = useId()
   const groupName = name ?? autoName
   const isControlled = value !== undefined
@@ -135,9 +135,9 @@ export function RadioGroup<T extends string = string>({
 
   return (
     <div
+      {...rest}
+      ref={forwardedRef}
       role="radiogroup"
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
       aria-disabled={disabled || undefined}
       className={cx(
         'vl-radio-group',
@@ -187,3 +187,9 @@ export function RadioGroup<T extends string = string>({
     </div>
   )
 }
+
+export const RadioGroup = React.forwardRef(RadioGroupInner) as (<T extends string = string>(
+  props: RadioGroupProps<T> & React.RefAttributes<HTMLDivElement>,
+) => React.ReactElement | null) & { displayName?: string }
+
+RadioGroup.displayName = 'RadioGroup'

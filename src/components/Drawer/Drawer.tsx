@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react'
+import React, { useCallback, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
 import { CloseIcon } from '../../core/icons'
@@ -7,7 +7,7 @@ import { useBodyScrollLock, useFocusTrap, useOverlayEscape } from '../../core/ov
 export type DrawerSide = 'left' | 'right'
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl'
 
-export interface DrawerProps {
+export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   open: boolean
   onClose: () => void
   side?: DrawerSide
@@ -20,29 +20,45 @@ export interface DrawerProps {
   preventClose?: boolean
   hideHeader?: boolean
   closeLabel?: string
-  className?: string
   bodyClassName?: string
 }
 
-export function Drawer({
-  open,
-  onClose,
-  side = 'right',
-  size = 'md',
-  title,
-  description,
-  headerActions,
-  footer,
-  children,
-  preventClose = false,
-  hideHeader = false,
-  closeLabel = '关闭抽屉',
-  className,
-  bodyClassName,
-}: DrawerProps) {
-  const titleId = useId()
-  const descId = useId()
-  const panelRef = useRef<HTMLDivElement | null>(null)
+export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
+  (
+    {
+      open,
+      onClose,
+      side = 'right',
+      size = 'md',
+      title,
+      description,
+      headerActions,
+      footer,
+      children,
+      preventClose = false,
+      hideHeader = false,
+      closeLabel = '关闭抽屉',
+      className,
+      bodyClassName,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      onMouseDown,
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const titleId = useId()
+    const descId = useId()
+    const panelRef = useRef<HTMLDivElement | null>(null)
+
+    const setMergedRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        panelRef.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      },
+      [forwardedRef],
+    )
 
   useOverlayEscape(open, onClose, preventClose)
   useBodyScrollLock(open)
@@ -52,20 +68,22 @@ export function Drawer({
 
   return createPortal(
     <div
+      {...rest}
       className={cx('vl-drawer-backdrop', `vl-drawer-backdrop--${side}`)}
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) {
+        onMouseDown?.(e)
+        if (!e.defaultPrevented && e.target === e.currentTarget) {
           e.stopPropagation()
           if (!preventClose) onClose()
         }
       }}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={!hideHeader && title ? titleId : undefined}
-      aria-describedby={!hideHeader && description ? descId : undefined}
+      aria-labelledby={ariaLabelledBy ?? (!hideHeader && title ? titleId : undefined)}
+      aria-describedby={ariaDescribedBy ?? (!hideHeader && description ? descId : undefined)}
     >
       <div
-        ref={panelRef}
+        ref={setMergedRef}
         tabIndex={-1}
         className={cx(
           'vl-drawer-panel',
@@ -110,4 +128,6 @@ export function Drawer({
     </div>,
     document.body,
   )
-}
+  },
+)
+Drawer.displayName = 'Drawer'

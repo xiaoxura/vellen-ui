@@ -7,27 +7,31 @@ export interface SegmentedOption<T extends string = string> {
   disabled?: boolean
 }
 
-export interface SegmentedProps<T extends string = string> {
+export interface SegmentedProps<T extends string = string>
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   options: ReadonlyArray<SegmentedOption<T>>
   value?: T
   defaultValue?: T
   onChange?: (value: T) => void
   size?: 'sm' | 'md'
   block?: boolean
-  className?: string
-  'aria-label'?: string
 }
 
-export function Segmented<T extends string = string>({
-  options,
-  value,
-  defaultValue,
-  onChange,
-  size = 'md',
-  block = false,
-  className,
-  'aria-label': ariaLabel,
-}: SegmentedProps<T>) {
+function SegmentedInner<T extends string = string>(
+  {
+    options,
+    value,
+    defaultValue,
+    onChange,
+    size = 'md',
+    block = false,
+    className,
+    style,
+    onKeyDown,
+    ...rest
+  }: SegmentedProps<T>,
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+) {
   const isControlled = value !== undefined
   const [internal, setInternal] = useState<T>(
     () => defaultValue ?? options.find((o) => !o.disabled)?.value ?? (options[0]?.value as T),
@@ -41,6 +45,18 @@ export function Segmented<T extends string = string>({
     w: 0,
     ready: false,
   })
+
+  const setMergedRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      containerRef.current = node
+      if (typeof forwardedRef === 'function') {
+        forwardedRef(node)
+      } else if (forwardedRef) {
+        forwardedRef.current = node
+      }
+    },
+    [forwardedRef],
+  )
 
   const measure = useCallback(() => {
     const idx = options.findIndex((o) => o.value === activeValue)
@@ -67,6 +83,8 @@ export function Segmented<T extends string = string>({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    if (e.defaultPrevented) return
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') {
       return
     }
@@ -91,9 +109,9 @@ export function Segmented<T extends string = string>({
 
   return (
     <div
-      ref={containerRef}
+      {...rest}
+      ref={setMergedRef}
       role="radiogroup"
-      aria-label={ariaLabel}
       data-ready={pill.ready ? 'true' : undefined}
       className={cx(
         'vl-segmented',
@@ -103,6 +121,7 @@ export function Segmented<T extends string = string>({
       )}
       style={
         {
+          ...style,
           '--vl-seg-x': `${pill.x}px`,
           '--vl-seg-w': `${pill.w}px`,
         } as React.CSSProperties
@@ -133,3 +152,9 @@ export function Segmented<T extends string = string>({
     </div>
   )
 }
+
+export const Segmented = React.forwardRef(SegmentedInner) as (<T extends string = string>(
+  props: SegmentedProps<T> & React.RefAttributes<HTMLDivElement>,
+) => React.ReactElement | null) & { displayName?: string }
+
+Segmented.displayName = 'Segmented'

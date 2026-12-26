@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { cx } from '../../core/cx'
 import { ChevronLeftIcon, ChevronRightIcon } from '../../core/icons'
 import { Button } from '../Button/Button'
@@ -29,7 +29,7 @@ function buildPageTokens(current: number, totalPages: number): PageToken[] {
   return [1, 'ellipsis-left', current - 1, current, current + 1, 'ellipsis-right', totalPages]
 }
 
-export interface PaginationProps {
+export interface PaginationProps extends React.HTMLAttributes<HTMLElement> {
   page: number
   pageSize: number
   total: number
@@ -37,19 +37,24 @@ export interface PaginationProps {
   onPageSizeChange?: (nextSize: number) => void
   pageSizeOptions?: number[]
   compact?: boolean
-  className?: string
 }
 
-export function Pagination({
-  page,
-  pageSize,
-  total,
-  onPageChange,
-  onPageSizeChange,
-  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
-  compact = false,
-  className,
-}: PaginationProps) {
+export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
+  (
+    {
+      page,
+      pageSize,
+      total,
+      onPageChange,
+      onPageSizeChange,
+      pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+      compact = false,
+      className,
+      'aria-label': ariaLabel = '分页导航',
+      ...rest
+    },
+    ref,
+  ) => {
   const safePageSize = Math.max(1, pageSize)
   const totalPages = Math.max(1, Math.ceil(Math.max(0, total) / safePageSize))
   const isOutOfRange = page > totalPages || page < 1
@@ -82,7 +87,9 @@ export function Pagination({
 
   return (
     <nav
-      aria-label="分页导航"
+      {...rest}
+      ref={ref}
+      aria-label={ariaLabel}
       className={cx('vl-pagination', compact && 'vl-pagination--compact', className)}
     >
       <div className="vl-pagination__left">
@@ -191,4 +198,6 @@ export function Pagination({
       </div>
     </nav>
   )
-}
+  },
+)
+Pagination.displayName = 'Pagination'

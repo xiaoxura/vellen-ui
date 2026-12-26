@@ -1,7 +1,11 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { cx } from '../../core/cx'
 
-export interface NumberInputProps {
+export interface NumberInputProps
+  extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    'value' | 'defaultValue' | 'onChange' | 'size' | 'prefix' | 'type' | 'min' | 'max' | 'step'
+  > {
   value?: number
   defaultValue?: number
   onChange?: (value: number) => void
@@ -14,13 +18,8 @@ export interface NumberInputProps {
   prefix?: React.ReactNode
   /** 数值框内后置单位（如 "%"、"ms"、"GB"） */
   suffix?: React.ReactNode
-  placeholder?: string
   error?: boolean | string
   size?: 'sm' | 'md'
-  disabled?: boolean
-  id?: string
-  className?: string
-  'aria-label'?: string
 }
 
 function clampAndRound(n: number, min?: number, max?: number, precision?: number): number {
@@ -59,7 +58,12 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       disabled = false,
       id,
       className,
+      style,
+      onBlur,
+      onKeyDown,
       'aria-label': ariaLabel = '数值输入',
+      'aria-invalid': ariaInvalid,
+      ...inputProps
     },
     forwardedRef,
   ) => {
@@ -96,6 +100,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
 
     return (
       <div
+        style={style}
         className={cx(
           'vl-number',
           size === 'sm' && 'vl-number--sm',
@@ -125,28 +130,32 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         >
           {prefix && <span className="vl-number__affix vl-number__affix--prefix">{prefix}</span>}
           <input
+            {...inputProps}
             ref={setMergedRef}
             id={id}
             type="text"
             inputMode="decimal"
             role="spinbutton"
             placeholder={placeholder}
-            aria-label={ariaLabel}
-            aria-invalid={hasError || undefined}
+            aria-label={inputProps['aria-labelledby'] ? undefined : ariaLabel}
+            aria-invalid={hasError ? true : ariaInvalid}
             aria-valuenow={current}
             aria-valuemin={min}
             aria-valuemax={max}
             disabled={disabled}
             value={draft ?? formatNumber(current, precision)}
             onChange={(e) => setDraft(e.target.value)}
-            onBlur={() => {
+            onBlur={(e) => {
               if (draft !== null) {
                 const parsed = Number(draft.trim())
                 if (draft.trim() !== '' && Number.isFinite(parsed)) commit(parsed)
                 setDraft(null)
               }
+              onBlur?.(e)
             }}
             onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+              onKeyDown?.(e)
+              if (e.defaultPrevented) return
               if (e.key === 'ArrowUp') {
                 e.preventDefault()
                 commit(current + step)

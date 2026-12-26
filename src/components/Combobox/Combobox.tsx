@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
 import { CheckIcon, ChevronDownIcon, CloseIcon } from '../../core/icons'
@@ -15,7 +23,11 @@ export interface ComboboxOption {
 
 export type ComboboxSize = 'sm' | 'md'
 
-export interface ComboboxProps {
+export interface ComboboxProps
+  extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    'value' | 'defaultValue' | 'onChange' | 'size' | 'type'
+  > {
   options: readonly ComboboxOption[]
   value?: string | string[]
   defaultValue?: string | string[]
@@ -25,13 +37,7 @@ export interface ComboboxProps {
   clearable?: boolean
   error?: boolean | string
   size?: ComboboxSize
-  id?: string
-  placeholder?: string
   emptyText?: string
-  disabled?: boolean
-  className?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
 }
 
 interface IndexedOption {
@@ -104,346 +110,381 @@ function buildGroupedFiltered(
   return { filtered, blocks }
 }
 
-export function Combobox({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  multiple = false,
-  maxTagCount,
-  clearable = false,
-  error,
-  size = 'md',
-  id,
-  placeholder = '搜索并选择…',
-  emptyText = '无匹配选项',
-  disabled = false,
-  className,
-  'aria-label': ariaLabel = '可搜索选择框',
-  'aria-labelledby': ariaLabelledBy,
-}: ComboboxProps) {
-  const listboxId = useId()
-  const hasError = Boolean(error)
-  const isControlled = value !== undefined
-  const [internal, setInternal] = useState<string[]>(() => {
-    if (defaultValue === undefined) return []
-    return Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
-  })
-
-  const selectedValues = useMemo(() => {
-    if (!isControlled) return internal
-    if (Array.isArray(value)) return value
-    return value ? [value] : []
-  }, [isControlled, internal, value])
-
-  const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [highlightIdx, setHighlightIdx] = useState(0)
-  const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
-
-  const boxRef = useRef<HTMLDivElement | null>(null)
-  const inputRef = useRef<HTMLInputElement | null>(null)
-  const menuRef = useRef<HTMLDivElement | null>(null)
-
-  const { filtered, blocks } = useMemo(
-    () => buildGroupedFiltered(options, query),
-    [options, query],
-  )
-
-  const selectedLabelMap = useMemo(() => {
-    const map = new Map<string, string>()
-    for (const o of options) map.set(o.value, o.label)
-    return map
-  }, [options])
-
-  const emitValues = useCallback(
-    (next: string[]) => {
-      if (!isControlled) setInternal(next)
-      onValueChange?.(multiple ? next : (next[0] ?? ''))
+export const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
+  (
+    {
+      options,
+      value,
+      defaultValue,
+      onValueChange,
+      multiple = false,
+      maxTagCount,
+      clearable = false,
+      error,
+      size = 'md',
+      id,
+      placeholder = '搜索并选择…',
+      emptyText = '无匹配选项',
+      disabled = false,
+      className,
+      style,
+      onFocus,
+      onKeyDown,
+      'aria-label': ariaLabel = '可搜索选择框',
+      'aria-labelledby': ariaLabelledBy,
+      'aria-invalid': ariaInvalid,
+      ...inputProps
     },
-    [isControlled, multiple, onValueChange],
-  )
+    forwardedRef,
+  ) => {
+    const listboxId = useId()
+    const hasError = Boolean(error)
+    const isControlled = value !== undefined
+    const [internal, setInternal] = useState<string[]>(() => {
+      if (defaultValue === undefined) return []
+      return Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
+    })
 
-  const toggleOption = useCallback(
-    (opt: ComboboxOption) => {
-      if (opt.disabled) return
-      if (multiple) {
-        const exists = selectedValues.includes(opt.value)
-        emitValues(
-          exists ? selectedValues.filter((v) => v !== opt.value) : [...selectedValues, opt.value],
-        )
-        setQuery('')
-        inputRef.current?.focus()
-      } else {
-        emitValues([opt.value])
-        setQuery('')
-        setOpen(false)
-      }
-    },
-    [multiple, selectedValues, emitValues],
-  )
+    const selectedValues = useMemo(() => {
+      if (!isControlled) return internal
+      if (Array.isArray(value)) return value
+      return value ? [value] : []
+    }, [isControlled, internal, value])
 
-  useOverlayEscape(open, () => {
-    setOpen(false)
-    setQuery('')
-  })
+    const [open, setOpen] = useState(false)
+    const [query, setQuery] = useState('')
+    const [highlightIdx, setHighlightIdx] = useState(0)
+    const [coords, setCoords] = useState<SelectMenuPosition | null>(null)
 
-  const updatePosition = useCallback(() => {
-    const el = boxRef.current
-    if (!el || typeof window === 'undefined') return
-    setCoords(
-      computeSelectMenuPosition({
-        triggerRect: el.getBoundingClientRect(),
-        viewport: { width: window.innerWidth, height: window.innerHeight },
-        estimatedHeight: Math.min(280, Math.max(48, filtered.length * 36 + 16)),
-        measuredWidth: menuRef.current?.offsetWidth,
-      }),
+    const boxRef = useRef<HTMLDivElement | null>(null)
+    const inputRef = useRef<HTMLInputElement | null>(null)
+    const menuRef = useRef<HTMLDivElement | null>(null)
+
+    const setMergedInputRef = useCallback(
+      (node: HTMLInputElement | null) => {
+        inputRef.current = node
+        if (typeof forwardedRef === 'function') {
+          forwardedRef(node)
+        } else if (forwardedRef) {
+          forwardedRef.current = node
+        }
+      },
+      [forwardedRef],
     )
-  }, [filtered.length])
 
-  useLayoutEffect(() => {
-    if (!open) {
-      setCoords(null)
-      return
-    }
-    updatePosition()
-  }, [open, updatePosition])
+    const { filtered, blocks } = useMemo(
+      () => buildGroupedFiltered(options, query),
+      [options, query],
+    )
 
-  useEffect(() => {
-    setHighlightIdx(filtered.findIndex((o) => !o.disabled))
-  }, [filtered])
+    const selectedLabelMap = useMemo(() => {
+      const map = new Map<string, string>()
+      for (const o of options) map.set(o.value, o.label)
+      return map
+    }, [options])
 
-  useEffect(() => {
-    if (!open) return
-    const onPointerDown = (e: MouseEvent) => {
-      const target = e.target as Node | null
-      if (!target) return
-      if (boxRef.current?.contains(target) || menuRef.current?.contains(target)) return
+    const emitValues = useCallback(
+      (next: string[]) => {
+        if (!isControlled) setInternal(next)
+        onValueChange?.(multiple ? next : (next[0] ?? ''))
+      },
+      [isControlled, multiple, onValueChange],
+    )
+
+    const toggleOption = useCallback(
+      (opt: ComboboxOption) => {
+        if (opt.disabled) return
+        if (multiple) {
+          const exists = selectedValues.includes(opt.value)
+          emitValues(
+            exists ? selectedValues.filter((v) => v !== opt.value) : [...selectedValues, opt.value],
+          )
+          setQuery('')
+          inputRef.current?.focus()
+        } else {
+          emitValues([opt.value])
+          setQuery('')
+          setOpen(false)
+        }
+      },
+      [multiple, selectedValues, emitValues],
+    )
+
+    useOverlayEscape(open, () => {
       setOpen(false)
       setQuery('')
-    }
-    document.addEventListener('mousedown', onPointerDown)
-    window.addEventListener('resize', updatePosition)
-    window.addEventListener('scroll', updatePosition, true)
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown)
-      window.removeEventListener('resize', updatePosition)
-      window.removeEventListener('scroll', updatePosition, true)
-    }
-  }, [open, updatePosition])
+    })
 
-  const singleDisplayLabel =
-    !multiple && selectedValues[0]
-      ? (selectedLabelMap.get(selectedValues[0]) ?? selectedValues[0])
-      : ''
+    const updatePosition = useCallback(() => {
+      const el = boxRef.current
+      if (!el || typeof window === 'undefined') return
+      setCoords(
+        computeSelectMenuPosition({
+          triggerRect: el.getBoundingClientRect(),
+          viewport: { width: window.innerWidth, height: window.innerHeight },
+          estimatedHeight: Math.min(280, Math.max(48, filtered.length * 36 + 16)),
+          measuredWidth: menuRef.current?.offsetWidth,
+        }),
+      )
+    }, [filtered.length])
 
-  const visibleTags =
-    multiple && maxTagCount !== undefined && maxTagCount >= 0
-      ? selectedValues.slice(0, maxTagCount)
-      : selectedValues
-  const hiddenTagCount = multiple ? selectedValues.length - visibleTags.length : 0
-  const showClear = Boolean(clearable && selectedValues.length > 0 && !disabled)
+    useLayoutEffect(() => {
+      if (!open) {
+        setCoords(null)
+        return
+      }
+      updatePosition()
+    }, [open, updatePosition])
 
-  const renderOption = ({ opt, idx }: IndexedOption) => {
-    const selected = selectedValues.includes(opt.value)
-    return (
-      <button
-        key={opt.value}
-        type="button"
-        role="option"
-        disabled={opt.disabled}
-        aria-selected={selected}
-        aria-disabled={opt.disabled || undefined}
-        data-highlighted={highlightIdx === idx ? 'true' : undefined}
-        className="vl-combobox__option"
-        onMouseEnter={() => !opt.disabled && setHighlightIdx(idx)}
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={() => toggleOption(opt)}
-      >
-        <span className="vl-combobox__opt-body">
-          <span className="vl-combobox__opt-text">{opt.label}</span>
-          {opt.description && <span className="vl-combobox__opt-desc">{opt.description}</span>}
-        </span>
-        {selected && (
-          <span className="vl-combobox__opt-check">
-            <CheckIcon size={14} />
+    useEffect(() => {
+      setHighlightIdx(filtered.findIndex((o) => !o.disabled))
+    }, [filtered])
+
+    useEffect(() => {
+      if (!open) return
+      const onPointerDown = (e: MouseEvent) => {
+        const target = e.target as Node | null
+        if (!target) return
+        if (boxRef.current?.contains(target) || menuRef.current?.contains(target)) return
+        setOpen(false)
+        setQuery('')
+      }
+      document.addEventListener('mousedown', onPointerDown)
+      window.addEventListener('resize', updatePosition)
+      window.addEventListener('scroll', updatePosition, true)
+      return () => {
+        document.removeEventListener('mousedown', onPointerDown)
+        window.removeEventListener('resize', updatePosition)
+        window.removeEventListener('scroll', updatePosition, true)
+      }
+    }, [open, updatePosition])
+
+    const singleDisplayLabel =
+      !multiple && selectedValues[0]
+        ? (selectedLabelMap.get(selectedValues[0]) ?? selectedValues[0])
+        : ''
+
+    const visibleTags =
+      multiple && maxTagCount !== undefined && maxTagCount >= 0
+        ? selectedValues.slice(0, maxTagCount)
+        : selectedValues
+    const hiddenTagCount = multiple ? selectedValues.length - visibleTags.length : 0
+    const showClear = Boolean(clearable && selectedValues.length > 0 && !disabled)
+
+    const renderOption = ({ opt, idx }: IndexedOption) => {
+      const selected = selectedValues.includes(opt.value)
+      return (
+        <button
+          key={opt.value}
+          type="button"
+          role="option"
+          disabled={opt.disabled}
+          aria-selected={selected}
+          aria-disabled={opt.disabled || undefined}
+          data-highlighted={highlightIdx === idx ? 'true' : undefined}
+          className="vl-combobox__option"
+          onMouseEnter={() => !opt.disabled && setHighlightIdx(idx)}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => toggleOption(opt)}
+        >
+          <span className="vl-combobox__opt-body">
+            <span className="vl-combobox__opt-text">{opt.label}</span>
+            {opt.description && <span className="vl-combobox__opt-desc">{opt.description}</span>}
           </span>
-        )}
-      </button>
-    )
-  }
-
-  const portal =
-    open && typeof document !== 'undefined'
-      ? createPortal(
-          <div
-            ref={menuRef}
-            id={listboxId}
-            role="listbox"
-            aria-multiselectable={multiple || undefined}
-            className={cx('vl-combobox__menu', coords?.openUp && 'vl-combobox__menu--up')}
-            style={
-              coords
-                ? {
-                    top: coords.top,
-                    bottom: coords.bottom,
-                    left: coords.left,
-                    minWidth: coords.minWidth,
-                    maxWidth: coords.maxWidth,
-                    maxHeight: coords.maxHeight,
-                  }
-                : { visibility: 'hidden' }
-            }
-          >
-            {filtered.length === 0 ? (
-              <div className="vl-combobox__empty">{emptyText}</div>
-            ) : (
-              blocks.map((block, bIdx) =>
-                block.kind === 'group' ? (
-                  <div key={`g-${bIdx}-${block.group}`} role="group" aria-label={block.group}>
-                    <div className="vl-combobox__group-label">{block.group}</div>
-                    {block.items.map(renderOption)}
-                  </div>
-                ) : (
-                  renderOption(block.item)
-                ),
-              )
-            )}
-          </div>,
-          document.body,
-        )
-      : null
-
-  return (
-    <>
-      <div
-        ref={boxRef}
-        data-open={open ? 'true' : undefined}
-        data-clearable={showClear ? 'true' : undefined}
-        className={cx(
-          'vl-combobox',
-          size === 'sm' && 'vl-combobox--sm',
-          hasError && 'vl-combobox--error',
-          disabled && 'vl-combobox--disabled',
-          className,
-        )}
-        onClick={() => {
-          if (disabled) return
-          inputRef.current?.focus()
-          setOpen(true)
-        }}
-      >
-        {multiple &&
-          visibleTags.map((val) => (
-            <span key={val} className="vl-combobox__chip">
-              <span>{selectedLabelMap.get(val) ?? val}</span>
-              {!disabled && (
-                <button
-                  type="button"
-                  aria-label={`移除 ${selectedLabelMap.get(val) ?? val}`}
-                  className="vl-combobox__chip-del"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    emitValues(selectedValues.filter((v) => v !== val))
-                  }}
-                >
-                  <CloseIcon size={11} />
-                </button>
-              )}
+          {selected && (
+            <span className="vl-combobox__opt-check">
+              <CheckIcon size={14} />
             </span>
-          ))}
-        {hiddenTagCount > 0 && (
-          <span
-            className="vl-combobox__chip vl-combobox__chip--more"
-            title={selectedValues
-              .slice(visibleTags.length)
-              .map((v) => selectedLabelMap.get(v) ?? v)
-              .join(', ')}
-          >
-            +{hiddenTagCount}
-          </span>
-        )}
+          )}
+        </button>
+      )
+    }
 
-        <input
-          id={id}
-          ref={inputRef}
-          type="text"
-          role="combobox"
-          disabled={disabled}
-          aria-invalid={hasError || undefined}
-          aria-label={ariaLabelledBy ? undefined : ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-expanded={open}
-          aria-controls={open ? listboxId : undefined}
-          placeholder={
-            multiple
-              ? selectedValues.length === 0
-                ? placeholder
-                : ''
-              : singleDisplayLabel || placeholder
-          }
-          value={open ? query : multiple ? '' : singleDisplayLabel}
-          onFocus={() => !disabled && setOpen(true)}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            if (!open) setOpen(true)
+    const portal =
+      open && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id={listboxId}
+              role="listbox"
+              aria-multiselectable={multiple || undefined}
+              className={cx('vl-combobox__menu', coords?.openUp && 'vl-combobox__menu--up')}
+              style={
+                coords
+                  ? {
+                      top: coords.top,
+                      bottom: coords.bottom,
+                      left: coords.left,
+                      minWidth: coords.minWidth,
+                      maxWidth: coords.maxWidth,
+                      maxHeight: coords.maxHeight,
+                    }
+                  : { visibility: 'hidden' }
+              }
+            >
+              {filtered.length === 0 ? (
+                <div className="vl-combobox__empty">{emptyText}</div>
+              ) : (
+                blocks.map((block, bIdx) =>
+                  block.kind === 'group' ? (
+                    <div key={`g-${bIdx}-${block.group}`} role="group" aria-label={block.group}>
+                      <div className="vl-combobox__group-label">{block.group}</div>
+                      {block.items.map(renderOption)}
+                    </div>
+                  ) : (
+                    renderOption(block.item)
+                  ),
+                )
+              )}
+            </div>,
+            document.body,
+          )
+        : null
+
+    return (
+      <>
+        <div
+          ref={boxRef}
+          style={style}
+          data-open={open ? 'true' : undefined}
+          data-clearable={showClear ? 'true' : undefined}
+          className={cx(
+            'vl-combobox',
+            size === 'sm' && 'vl-combobox--sm',
+            hasError && 'vl-combobox--error',
+            disabled && 'vl-combobox--disabled',
+            className,
+          )}
+          onClick={() => {
+            if (disabled) return
+            inputRef.current?.focus()
+            setOpen(true)
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') {
-              e.preventDefault()
+        >
+          {multiple &&
+            visibleTags.map((val) => (
+              <span key={val} className="vl-combobox__chip">
+                <span>{selectedLabelMap.get(val) ?? val}</span>
+                {!disabled && (
+                  <button
+                    type="button"
+                    aria-label={`移除 ${selectedLabelMap.get(val) ?? val}`}
+                    className="vl-combobox__chip-del"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      emitValues(selectedValues.filter((v) => v !== val))
+                    }}
+                  >
+                    <CloseIcon size={11} />
+                  </button>
+                )}
+              </span>
+            ))}
+          {hiddenTagCount > 0 && (
+            <span
+              className="vl-combobox__chip vl-combobox__chip--more"
+              title={selectedValues
+                .slice(visibleTags.length)
+                .map((v) => selectedLabelMap.get(v) ?? v)
+                .join(', ')}
+            >
+              +{hiddenTagCount}
+            </span>
+          )}
+
+          <input
+            {...inputProps}
+            id={id}
+            ref={setMergedInputRef}
+            type="text"
+            role="combobox"
+            disabled={disabled}
+            aria-invalid={hasError ? true : ariaInvalid}
+            aria-label={ariaLabelledBy ? undefined : ariaLabel}
+            aria-labelledby={ariaLabelledBy}
+            aria-expanded={open}
+            aria-controls={open ? listboxId : undefined}
+            placeholder={
+              multiple
+                ? selectedValues.length === 0
+                  ? placeholder
+                  : ''
+                : singleDisplayLabel || placeholder
+            }
+            value={open ? query : multiple ? '' : singleDisplayLabel}
+            onFocus={(e) => {
+              if (!disabled) setOpen(true)
+              onFocus?.(e)
+            }}
+            onChange={(e) => {
+              setQuery(e.target.value)
               if (!open) setOpen(true)
-              else {
+            }}
+            onKeyDown={(e) => {
+              onKeyDown?.(e)
+              if (e.defaultPrevented) return
+              if (e.key === 'ArrowDown') {
+                e.preventDefault()
+                if (!open) setOpen(true)
+                else {
+                  const len = filtered.length
+                  for (let step = 1; step <= len; step += 1) {
+                    const next = (highlightIdx + step) % len
+                    if (!filtered[next]?.disabled) {
+                      setHighlightIdx(next)
+                      break
+                    }
+                  }
+                }
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault()
                 const len = filtered.length
                 for (let step = 1; step <= len; step += 1) {
-                  const next = (highlightIdx + step) % len
+                  const next = (highlightIdx - step + len) % len
                   if (!filtered[next]?.disabled) {
                     setHighlightIdx(next)
                     break
                   }
                 }
+              } else if (e.key === 'Enter' && open && highlightIdx >= 0 && filtered[highlightIdx]) {
+                e.preventDefault()
+                toggleOption(filtered[highlightIdx])
+              } else if (
+                e.key === 'Backspace' &&
+                multiple &&
+                !query &&
+                selectedValues.length > 0
+              ) {
+                emitValues(selectedValues.slice(0, -1))
               }
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault()
-              const len = filtered.length
-              for (let step = 1; step <= len; step += 1) {
-                const next = (highlightIdx - step + len) % len
-                if (!filtered[next]?.disabled) {
-                  setHighlightIdx(next)
-                  break
-                }
-              }
-            } else if (e.key === 'Enter' && open && highlightIdx >= 0 && filtered[highlightIdx]) {
-              e.preventDefault()
-              toggleOption(filtered[highlightIdx])
-            } else if (e.key === 'Backspace' && multiple && !query && selectedValues.length > 0) {
-              emitValues(selectedValues.slice(0, -1))
-            }
-          }}
-          className="vl-combobox__input"
-        />
-
-        {showClear && (
-          <button
-            type="button"
-            aria-label="清空"
-            className="vl-combobox__clear vl-focusable"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={(e) => {
-              e.stopPropagation()
-              emitValues([])
-              setQuery('')
-              inputRef.current?.focus()
             }}
-          >
-            <CloseIcon size={12} />
-          </button>
-        )}
+            className="vl-combobox__input"
+          />
 
-        <span className="vl-combobox__caret" aria-hidden="true">
-          <ChevronDownIcon size={14} />
-        </span>
-      </div>
-      {portal}
-    </>
-  )
-}
+          {showClear && (
+            <button
+              type="button"
+              aria-label="清空"
+              className="vl-combobox__clear vl-focusable"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                e.stopPropagation()
+                emitValues([])
+                setQuery('')
+                inputRef.current?.focus()
+              }}
+            >
+              <CloseIcon size={12} />
+            </button>
+          )}
+
+          <span className="vl-combobox__caret" aria-hidden="true">
+            <ChevronDownIcon size={14} />
+          </span>
+        </div>
+        {portal}
+      </>
+    )
+  },
+)
+Combobox.displayName = 'Combobox'

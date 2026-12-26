@@ -15,34 +15,30 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   control?: React.ReactNode
 }
 
-export function Row({
-  label,
-  description,
-  leading,
-  control,
-  className,
-  onClick,
-  ...props
-}: RowProps) {
-  const interactive = Boolean(onClick)
-  return (
-    <div
-      role={interactive ? 'button' : undefined}
-      tabIndex={interactive ? 0 : undefined}
-      className={cx('vl-row', interactive && 'vl-row--interactive vl-focusable', className)}
-      onClick={onClick}
-      onKeyDown={
-        interactive
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                onClick?.(e as unknown as React.MouseEvent<HTMLDivElement>)
+export const Row = React.forwardRef<HTMLDivElement, RowProps>(
+  ({ label, description, leading, control, className, onClick, onKeyDown, ...props }, ref) => {
+    const interactive = Boolean(onClick)
+    return (
+      <div
+        ref={ref}
+        role={interactive ? 'button' : undefined}
+        tabIndex={interactive ? 0 : undefined}
+        className={cx('vl-row', interactive && 'vl-row--interactive vl-focusable', className)}
+        onClick={onClick}
+        onKeyDown={
+          interactive
+            ? (e) => {
+                onKeyDown?.(e)
+                if (e.defaultPrevented) return
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  onClick?.(e as unknown as React.MouseEvent<HTMLDivElement>)
+                }
               }
-            }
-          : undefined
-      }
-      {...props}
-    >
+            : onKeyDown
+        }
+        {...props}
+      >
       {leading && <span className="vl-row__lead">{leading}</span>}
       <span className="vl-row__main">
         <span className="vl-row__label">{label}</span>
@@ -51,4 +47,6 @@ export function Row({
       {control && <span className="vl-row__control">{control}</span>}
     </div>
   )
-}
+  },
+)
+Row.displayName = 'Row'

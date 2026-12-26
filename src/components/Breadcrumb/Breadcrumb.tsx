@@ -8,21 +8,15 @@ export interface BreadcrumbItem {
   onClick?: () => void
 }
 
-export interface BreadcrumbProps {
+export interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {
   items: readonly BreadcrumbItem[]
   separator?: React.ReactNode
-  className?: string
-  'aria-label'?: string
 }
 
-export function Breadcrumb({
-  items,
-  separator,
-  className,
-  'aria-label': ariaLabel = '面包屑导航',
-}: BreadcrumbProps) {
-  return (
-    <nav aria-label={ariaLabel} className={cx('vl-breadcrumb', className)}>
+export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
+  ({ items, separator, className, 'aria-label': ariaLabel = '面包屑导航', ...rest }, ref) => {
+    return (
+      <nav {...rest} ref={ref} aria-label={ariaLabel} className={cx('vl-breadcrumb', className)}>
       <ol className="vl-breadcrumb__list">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1
@@ -64,4 +58,6 @@ export function Breadcrumb({
       </ol>
     </nav>
   )
-}
+  },
+)
+Breadcrumb.displayName = 'Breadcrumb'

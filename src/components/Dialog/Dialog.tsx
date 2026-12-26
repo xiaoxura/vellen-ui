@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react'
+import React, { useCallback, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
 import { CloseIcon } from '../../core/icons'
@@ -6,7 +6,7 @@ import { useBodyScrollLock, useFocusTrap, useOverlayEscape } from '../../core/ov
 
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 
-export interface DialogProps {
+export interface DialogProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   open: boolean
   onClose: () => void
   title?: React.ReactNode
@@ -14,36 +14,50 @@ export interface DialogProps {
   headerActions?: React.ReactNode
   footer?: React.ReactNode
   children: React.ReactNode
-  className?: string
   bodyClassName?: string
   size?: DialogSize
   hideHeader?: boolean
   preventClose?: boolean
   disableBodyScroll?: boolean
   closeLabel?: string
-  'aria-labelledby'?: string
 }
 
-export function Dialog({
-  open,
-  onClose,
-  title,
-  description,
-  headerActions,
-  footer,
-  children,
-  className,
-  bodyClassName,
-  size = 'md',
-  hideHeader = false,
-  preventClose = false,
-  disableBodyScroll = false,
-  closeLabel = '关闭',
-  'aria-labelledby': ariaLabelledBy,
-}: DialogProps) {
-  const titleId = useId()
-  const descId = useId()
-  const panelRef = useRef<HTMLDivElement | null>(null)
+export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
+  (
+    {
+      open,
+      onClose,
+      title,
+      description,
+      headerActions,
+      footer,
+      children,
+      className,
+      bodyClassName,
+      size = 'md',
+      hideHeader = false,
+      preventClose = false,
+      disableBodyScroll = false,
+      closeLabel = '关闭',
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      onMouseDown,
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const titleId = useId()
+    const descId = useId()
+    const panelRef = useRef<HTMLDivElement | null>(null)
+
+    const setMergedRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        panelRef.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      },
+      [forwardedRef],
+    )
 
   useOverlayEscape(open, onClose, preventClose)
   useBodyScrollLock(open)
@@ -53,9 +67,11 @@ export function Dialog({
 
   return createPortal(
     <div
+      {...rest}
       className="vl-dialog-backdrop"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) {
+        onMouseDown?.(e)
+        if (!e.defaultPrevented && e.target === e.currentTarget) {
           e.stopPropagation()
           if (!preventClose) onClose()
         }
@@ -63,10 +79,10 @@ export function Dialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby={ariaLabelledBy ?? (!hideHeader && title ? titleId : undefined)}
-      aria-describedby={!hideHeader && description ? descId : undefined}
+      aria-describedby={ariaDescribedBy ?? (!hideHeader && description ? descId : undefined)}
     >
       <div
-        ref={panelRef}
+        ref={setMergedRef}
         tabIndex={-1}
         className={cx('vl-dialog-panel', `vl-dialog-panel--${size}`, className)}
       >
@@ -114,4 +130,6 @@ export function Dialog({
     </div>,
     document.body,
   )
-}
+  },
+)
+Dialog.displayName = 'Dialog'

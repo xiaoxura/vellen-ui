@@ -1,20 +1,17 @@
 import React, { useState } from 'react'
 import { cx } from '../../core/cx'
 
-export interface SliderProps {
+export interface SliderProps
+  extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    'value' | 'defaultValue' | 'onChange' | 'type' | 'min' | 'max' | 'step'
+  > {
   min?: number
   max?: number
   step?: number
   value?: number
   defaultValue?: number
   onChange?: (value: number) => void
-  disabled?: boolean
-  id?: string
-  name?: string
-  className?: string
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
   'data-testid'?: string
 }
 
@@ -28,13 +25,14 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
       defaultValue = min,
       onChange,
       disabled = false,
-      id,
-      name,
       className,
-      'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledBy,
-      'aria-describedby': ariaDescribedBy,
-      'data-testid': dataTestId,
+      style,
+      onFocus,
+      onBlur,
+      onPointerDown,
+      onPointerUp,
+      onPointerCancel,
+      ...inputProps
     },
     ref,
   ) => {
@@ -51,6 +49,7 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
 
     return (
       <div
+        style={style}
         className={cx(
           'vl-slider',
           disabled && 'vl-slider--disabled',
@@ -70,32 +69,40 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
         />
 
         <input
+          {...inputProps}
           ref={ref}
-          id={id}
-          name={name}
           type="range"
           min={min}
           max={max}
           step={step}
           value={current}
           disabled={disabled}
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-describedby={ariaDescribedBy}
-          data-testid={dataTestId}
           onChange={(e) => {
             const next = Number(e.target.value)
             if (!isControlled) setInternal(next)
             onChange?.(next)
           }}
-          onFocus={() => setFocused(true)}
-          onBlur={() => {
+          onFocus={(e) => {
+            setFocused(true)
+            onFocus?.(e)
+          }}
+          onBlur={(e) => {
             setFocused(false)
             setDragging(false)
+            onBlur?.(e)
           }}
-          onPointerDown={() => setDragging(true)}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
+          onPointerDown={(e) => {
+            setDragging(true)
+            onPointerDown?.(e)
+          }}
+          onPointerUp={(e) => {
+            setDragging(false)
+            onPointerUp?.(e)
+          }}
+          onPointerCancel={(e) => {
+            setDragging(false)
+            onPointerCancel?.(e)
+          }}
           className="vl-slider__native"
         />
       </div>

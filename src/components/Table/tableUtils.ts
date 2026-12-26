@@ -1,5 +1,22 @@
 export type TableSortOrder = 'asc' | 'desc' | null
 
+export interface KeyedTableRow<T> {
+  row: T
+  originalIndex: number
+  key: string | number
+}
+
+export function buildKeyedTableRows<T>(
+  rows: ReadonlyArray<T>,
+  rowKey: (row: T, index: number) => string | number,
+): Array<KeyedTableRow<T>> {
+  return rows.map((row, originalIndex) => ({
+    row,
+    originalIndex,
+    key: rowKey(row, originalIndex),
+  }))
+}
+
 export function cycleTableSortOrder(
   currentKey: string | undefined,
   currentOrder: TableSortOrder | undefined,
@@ -18,12 +35,12 @@ function compareUnknownValues(a: unknown, b: unknown): number {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' })
 }
 
-export function sortTableRows<T>(
-  rows: ReadonlyArray<T>,
+export function sortKeyedTableRows<T>(
+  rows: ReadonlyArray<KeyedTableRow<T>>,
   sortKey: string | undefined,
   sortOrder: TableSortOrder | undefined,
   sortable: boolean | ((a: T, b: T) => number) | undefined,
-): ReadonlyArray<T> {
+): ReadonlyArray<KeyedTableRow<T>> {
   if (!sortKey || !sortOrder || !sortable || rows.length <= 1) return rows
 
   const compare =
@@ -36,13 +53,21 @@ export function sortTableRows<T>(
         }
 
   const direction = sortOrder === 'desc' ? -1 : 1
-  return rows
-    .map((item, idx) => ({ item, idx }))
-    .sort((left, right) => {
-      const diff = compare(left.item, right.item) * direction
-      return diff !== 0 ? diff : left.idx - right.idx
-    })
-    .map((entry) => entry.item)
+  return [...rows].sort((left, right) => {
+    const diff = compare(left.row, right.row) * direction
+    return diff !== 0 ? diff : left.originalIndex - right.originalIndex
+  })
+}
+
+export function sortTableRows<T>(
+  rows: ReadonlyArray<T>,
+  sortKey: string | undefined,
+  sortOrder: TableSortOrder | undefined,
+  sortable: boolean | ((a: T, b: T) => number) | undefined,
+): ReadonlyArray<T> {
+  if (!sortKey || !sortOrder || !sortable || rows.length <= 1) return rows
+  const keyed = rows.map((row, originalIndex) => ({ row, originalIndex, key: originalIndex }))
+  return sortKeyedTableRows(keyed, sortKey, sortOrder, sortable).map((entry) => entry.row)
 }
 
 export interface TableSelectionSummary {
@@ -51,18 +76,17 @@ export interface TableSelectionSummary {
   indeterminate: boolean
 }
 
-export function computeTableSelection<T>(
-  rows: ReadonlyArray<T>,
-  rowKey: (row: T, index: number) => string | number,
+export function computeKeyedTableSelection<T>(
+  rows: ReadonlyArray<KeyedTableRow<T>>,
   selectedSet: ReadonlySet<string | number>,
   rowSelectable?: (row: T) => boolean,
 ): TableSelectionSummary {
   const selectableKeys: Array<string | number> = []
-  rows.forEach((row, idx) => {
-    if (!rowSelectable || rowSelectable(row)) {
-      selectableKeys.push(rowKey(row, idx))
+  for (const entry of rows) {
+    if (!rowSelectable || rowSelectable(entry.row)) {
+      selectableKeys.push(entry.key)
     }
-  })
+  }
 
   if (selectableKeys.length === 0) {
     return { selectableKeys, allSelected: false, indeterminate: false }

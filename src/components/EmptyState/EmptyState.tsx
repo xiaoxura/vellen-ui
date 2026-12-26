@@ -9,21 +9,18 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   compact?: boolean
 }
 
-export function EmptyState({
-  icon,
-  title,
-  description,
-  action,
-  compact = false,
-  className,
-  ...props
-}: EmptyStateProps) {
-  return (
-    <div className={cx('vl-empty', compact && 'vl-empty--compact', className)} {...props}>
+export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
+  ({ icon, title, description, action, compact = false, className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cx('vl-empty', compact && 'vl-empty--compact', className)}
+      {...props}
+    >
       {icon && <div className="vl-empty__icon">{icon}</div>}
       <h3 className="vl-empty__title">{title}</h3>
       {description && <p className="vl-empty__desc">{description}</p>}
       {action && <div className="vl-empty__action">{action}</div>}
     </div>
-  )
-}
+  ),
+)
+EmptyState.displayName = 'EmptyState'
