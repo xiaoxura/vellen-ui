@@ -1,486 +1,172 @@
 import type React from 'react'
 import {
-  Accordion,
-  Alert,
-  Avatar,
-  AvatarGroup,
-  Badge,
-  Breadcrumb,
-  Button,
-  Checkbox,
-  ColorPicker,
-  DatePicker,
-  Divider,
-  Group,
-  Input,
-  LiveDot,
-  NumberInput,
-  Progress,
-  Row,
-  Segmented,
-  Select,
-  Slider,
-  SlidingNav,
-  Spinner,
-  Steps,
-  Switch,
-  Tabs,
-  Tag,
-  ThemeToggle,
-} from 'vellen-ui'
+  AccordionDocPage,
+  CodeBlockDocPage,
+  TimelineDocPage,
+} from './data-display/AccordionTimelineCodeDocPages'
 import {
-  ButtonDocPage,
-  InputDocPage,
-  SelectDocPage,
-  SelectionDocPage,
+  AvatarDocPage,
+  BadgeDocPage,
+  TagDocPage,
+} from './data-display/BadgeTagAvatarDocPages'
+import {
+  CardDocPage,
+  DescriptionListDocPage,
+  GroupDocPage,
+} from './data-display/CardGroupDescDocPages'
+import { TableDocPage } from './data-display/TableDocPage'
+import {
+  AlertDocPage,
+  ConfirmDocPage,
+  ToastDocPage,
+} from './feedback/AlertsPromptsDocPages'
+import {
+  EmptyStateDocPage,
+  ProgressDocPage,
+  SkeletonDocPage,
+  SpinnerDocPage,
+} from './feedback/StatesProgressDocPages'
+import { ButtonDocPage, FieldDocPage } from './forms/ButtonFieldDocPages'
+import { NumberInputDocPage, PinInputDocPage } from './forms/NumericPinDocPages'
+import { ComboboxDocPage, SelectDocPage } from './forms/SelectComboboxDocPages'
+import {
+  CheckboxDocPage,
+  RadioGroupDocPage,
   SwitchDocPage,
-} from './FormCoreDocPages'
-import { SegmentedDocPage, SlidingNavDocPage, TabsDocPage } from './NavCoreDocPages'
-import { DataDocPage, DisplayDocPage, GroupDocPage, OverlayDocPage } from './DisplayDataDocPages'
-import { GettingStartedPage, ThemingPage } from './GuidePages'
-import { MotionGuidePage } from './MotionGuidePage'
+} from './forms/SelectionSwitchDocPages'
+import { InputDocPage, SecretInputDocPage } from './forms/TextInputsDocPages'
+import {
+  GettingStartedPage,
+  MotionGuidePage,
+} from './guides/GettingStartedAndMotionPages'
+import { ThemingPage } from './guides/ThemingGuidePage'
+import {
+  BreadcrumbDocPage,
+  StepsDocPage,
+} from './navigation/BreadcrumbStepsDocPages'
+import {
+  DividerDocPage,
+  PaginationDocPage,
+} from './navigation/PaginationDividerDocPages'
+import {
+  SegmentedDocPage,
+  TabsDocPage,
+} from './navigation/SegmentedTabsDocPages'
+import {
+  SlidingNavDocPage,
+  ThemeToggleDocPage,
+} from './navigation/SlidingAndThemeDocPages'
+import {
+  CommandPaletteDocPage,
+  TooltipDocPage,
+} from './overlays/CommandTooltipDocPages'
+import {
+  ContextMenuDocPage,
+  DropdownMenuDocPage,
+} from './overlays/DropdownContextDocPages'
+import {
+  DialogDocPage,
+  DrawerDocPage,
+  PopoverDocPage,
+} from './overlays/ModalPopoverDocPages'
 import {
   ColorPickerDocPage,
   DatePickerDocPage,
-  PaginationDocPage,
+} from './pickers/DateColorPickerDocPages'
+import {
+  FileDropDocPage,
   SliderDocPage,
-  TooltipDocPage,
-} from './PickersDocPages'
-import {
-  AccordionDocPage,
-  CommandPaletteDocPage,
-  DrawerDocPage,
-  DropdownMenuDocPage,
-} from './ExtraOverlayDocPages'
-import {
-  ComboboxDocPage,
-  FieldDocPage,
-  FileDropTagDocPage,
-  NumberPinDocPage,
-} from './FormExtraDocPages'
-import {
-  FeedbackExtraDocPage,
-  NavigationDisplayExtraDocPage,
-  PopoverContextDocPage,
-} from './FeedbackDisplayDocPages'
+} from './pickers/SliderFileDropDocPages'
+
+export type DocGroupName =
+  | '开始'
+  | '表单与输入'
+  | '选择器与上传'
+  | '导航与结构'
+  | '数据与展示'
+  | '浮层与菜单'
+  | '反馈与状态'
 
 export interface DocPageMeta {
   path: string
   title: string
   subtitle?: string
-  group: '开始' | '表单与操作' | '导航与切换' | '数据与展示' | '浮层与反馈'
+  group: DocGroupName
   render: () => React.ReactNode
-  preview?: () => React.ReactNode
 }
 
-export const DOC_GROUPS: ReadonlyArray<DocPageMeta['group']> = [
+export const DOC_GROUPS: readonly DocGroupName[] = [
   '开始',
-  '表单与操作',
-  '导航与切换',
+  '表单与输入',
+  '选择器与上传',
+  '导航与结构',
   '数据与展示',
-  '浮层与反馈',
+  '浮层与菜单',
+  '反馈与状态',
 ]
 
 export const DOC_PAGES: readonly DocPageMeta[] = [
-  {
-    path: '/docs/getting-started',
-    title: '快速开始',
-    subtitle: 'Install',
-    group: '开始',
-    render: () => <GettingStartedPage />,
-  },
-  {
-    path: '/docs/theming',
-    title: '主题与多项目定制',
-    subtitle: 'Theming',
-    group: '开始',
-    render: () => <ThemingPage />,
-  },
-  {
-    path: '/docs/motion',
-    title: '动效与浮层栈',
-    subtitle: 'Motion & Stack',
-    group: '开始',
-    render: () => <MotionGuidePage />,
-  },
-  {
-    path: '/docs/button',
-    title: 'Button 按钮',
-    subtitle: 'Button',
-    group: '表单与操作',
-    render: () => <ButtonDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Button size="sm" variant="primary">主按钮</Button>
-        <Button size="sm" variant="secondary">次要</Button>
-        <Button size="sm" variant="subtle">强调</Button>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/input',
-    title: 'Input 输入框',
-    subtitle: 'Input · SecretInput',
-    group: '表单与操作',
-    render: () => <InputDocPage />,
-    preview: () => (
-      <div style={{ width: 200 }}>
-        <Input size="sm" defaultValue="vellen-ui" readOnly />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/select',
-    title: 'Select 下拉选择',
-    subtitle: 'Select',
-    group: '表单与操作',
-    render: () => <SelectDocPage />,
-    preview: () => (
-      <div style={{ width: 180 }}>
-        <Select size="sm" defaultValue="a" options={[{ value: 'a', label: '清行主题' }]} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/switch',
-    title: 'Switch 开关',
-    subtitle: 'Switch',
-    group: '表单与操作',
-    render: () => <SwitchDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Switch defaultChecked />
-        <Switch />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/selection',
-    title: 'Checkbox & Radio',
-    subtitle: 'Selection',
-    group: '表单与操作',
-    render: () => <SelectionDocPage />,
-    preview: () => (
-      <div className="u-stack-sm">
-        <Checkbox defaultChecked label="启用语义变量" readOnly />
-        <Checkbox label="仅暗色主题" readOnly />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/date-picker',
-    title: 'DatePicker 日期时间',
-    subtitle: 'Date · Month · Time',
-    group: '表单与操作',
-    render: () => <DatePickerDocPage />,
-    preview: () => (
-      <div style={{ width: 170 }}>
-        <DatePicker size="sm" value="2026-12-23" onChange={() => {}} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/color-picker',
-    title: 'ColorPicker 颜色选择',
-    subtitle: 'ColorPicker',
-    group: '表单与操作',
-    render: () => <ColorPickerDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <ColorPicker size="sm" value="#0169CC" onChange={() => {}} />
-        <ColorPicker size="sm" value="#1F6E58" onChange={() => {}} />
-        <ColorPicker size="sm" value="#B8522E" onChange={() => {}} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/slider',
-    title: 'Slider 滑块',
-    subtitle: 'Slider',
-    group: '表单与操作',
-    render: () => <SliderDocPage />,
-    preview: () => (
-      <div style={{ width: 180 }}>
-        <Slider value={62} onChange={() => {}} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/field',
-    title: 'Field 表单项',
-    subtitle: 'Label · Error',
-    group: '表单与操作',
-    render: () => <FieldDocPage />,
-    preview: () => (
-      <div style={{ width: 190 }}>
-        <div className="u-label" style={{ marginBottom: 4 }}>项目名称 *</div>
-        <Input size="sm" defaultValue="vellen-ui" readOnly />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/combobox',
-    title: 'Combobox 搜索选择',
-    subtitle: 'Single · Multi',
-    group: '表单与操作',
-    render: () => <ComboboxDocPage />,
-    preview: () => (
-      <div className="u-row" style={{ gap: 4 }}>
-        <Tag tone="accent">React ×</Tag>
-        <Tag tone="accent">Vite ×</Tag>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/number-pin',
-    title: 'Number & PinInput',
-    subtitle: 'Stepper · OTP',
-    group: '表单与操作',
-    render: () => <NumberPinDocPage />,
-    preview: () => <NumberInput size="sm" defaultValue={8} />,
-  },
-  {
-    path: '/docs/file-drop-tag',
-    title: 'FileDrop & Tag',
-    subtitle: 'Upload · Tag',
-    group: '表单与操作',
-    render: () => <FileDropTagDocPage />,
-    preview: () => (
-      <div className="u-row" style={{ gap: 6 }}>
-        <Tag tone="accent">Tokens</Tag>
-        <Tag tone="verified">0 deps</Tag>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/sliding-nav',
-    title: 'SlidingNav & 主题切换',
-    subtitle: 'SlidingNav · ThemeToggle',
-    group: '导航与切换',
-    render: () => <SlidingNavDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <SlidingNav style={{ display: 'flex', gap: 2 }}>
-          <span className="site-nav__link" aria-current="page">首页</span>
-          <span className="site-nav__link">组件</span>
-        </SlidingNav>
-        <ThemeToggle />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/segmented',
-    title: 'Segmented 分段控制',
-    subtitle: 'Segmented',
-    group: '导航与切换',
-    render: () => <SegmentedDocPage />,
-    preview: () => (
-      <Segmented
-        size="sm"
-        defaultValue="a"
-        options={[
-          { value: 'a', label: '小样' },
-          { value: 'b', label: '工作台' },
-          { value: 'c', label: '看板' },
-        ]}
-      />
-    ),
-  },
-  {
-    path: '/docs/tabs',
-    title: 'Tabs 标签页',
-    subtitle: 'Tabs',
-    group: '导航与切换',
-    render: () => <TabsDocPage />,
-    preview: () => (
-      <Tabs
-        defaultValue="a"
-        items={[
-          { value: 'a', label: '概览' },
-          { value: 'b', label: '属性' },
-          { value: 'c', label: '源码' },
-        ]}
-      />
-    ),
-  },
-  {
-    path: '/docs/pagination',
-    title: 'Pagination 分页',
-    subtitle: 'Pagination',
-    group: '导航与切换',
-    render: () => <PaginationDocPage />,
-    preview: () => (
-      <div className="u-row" style={{ gap: 4 }}>
-        <Badge variant="outline">1</Badge>
-        <Badge variant="accent">2</Badge>
-        <Badge variant="outline">3</Badge>
-        <span className="u-muted">… 12</span>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/structure',
-    title: 'Breadcrumb · Steps · Timeline',
-    subtitle: 'Structure & DL',
-    group: '导航与切换',
-    render: () => <NavigationDisplayExtraDocPage />,
-    preview: () => (
-      <div className="u-stack-sm" style={{ width: 210 }}>
-        <Breadcrumb items={[{ label: '首页' }, { label: '详情' }]} />
-        <Divider />
-        <Steps current={1} items={[{ title: '一' }, { title: '二' }]} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/group',
-    title: 'Group & Row',
-    subtitle: 'Settings List',
-    group: '数据与展示',
-    render: () => <GroupDocPage />,
-    preview: () => (
-      <div style={{ width: 210 }}>
-        <Group>
-          <Row label="云同步" control={<Switch size="sm" defaultChecked />} />
-        </Group>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/accordion',
-    title: 'Accordion 折叠面板',
-    subtitle: 'Accordion',
-    group: '数据与展示',
-    render: () => <AccordionDocPage />,
-    preview: () => (
-      <div style={{ width: 210 }}>
-        <Accordion items={[{ id: '1', title: '折叠说明项', content: '内容' }]} />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/display',
-    title: 'Card · Badge · Avatar',
-    subtitle: 'Display',
-    group: '数据与展示',
-    render: () => <DisplayDocPage />,
-    preview: () => (
-      <div className="u-stack-sm" style={{ alignItems: 'center' }}>
-        <AvatarGroup>
-          <Avatar name="林知微" size="sm" />
-          <Avatar name="周明" size="sm" />
-          <Avatar name="陈思" size="sm" />
-        </AvatarGroup>
-        <div className="u-row">
-          <Badge variant="verified"><LiveDot />在线</Badge>
-          <Badge variant="accent">Pro</Badge>
-        </div>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/data',
-    title: 'Table · Progress · Code',
-    subtitle: 'Data',
-    group: '数据与展示',
-    render: () => <DataDocPage />,
-    preview: () => (
-      <div style={{ width: 200 }}>
-        <Progress label="构建完成度" value={76} showValue size="sm" />
-      </div>
-    ),
-  },
-  {
-    path: '/docs/overlays',
-    title: 'Dialog & Toast',
-    subtitle: 'Dialog · Toast',
-    group: '浮层与反馈',
-    render: () => <OverlayDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Badge variant="verified">已保存</Badge>
-        <Button size="xs" variant="outline">Dialog</Button>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/drawer',
-    title: 'Drawer 抽屉',
-    subtitle: 'Left · Right',
-    group: '浮层与反馈',
-    render: () => <DrawerDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Button size="xs" variant="secondary">右侧抽屉</Button>
-        <Badge variant="outline">overlayStack</Badge>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/dropdown-menu',
-    title: 'DropdownMenu 菜单',
-    subtitle: 'Menu',
-    group: '浮层与反馈',
-    render: () => <DropdownMenuDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Button size="xs" variant="secondary">更多操作 ▾</Button>
-        <Badge variant="code">⌘D</Badge>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/command-palette',
-    title: 'CommandPalette 命令',
-    subtitle: '⌘K Spotlight',
-    group: '浮层与反馈',
-    render: () => <CommandPaletteDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Badge variant="code">⌘K</Badge>
-        <span className="u-muted">快速检索命令…</span>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/tooltip',
-    title: 'Tooltip 浮层提示',
-    subtitle: 'Warm-group Portal',
-    group: '浮层与反馈',
-    render: () => <TooltipDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Badge variant="code">⌘S</Badge>
-        <Button size="xs" variant="secondary">Hover 提示</Button>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/feedback',
-    title: 'Alert · Empty · confirm',
-    subtitle: 'Spinner · Alert',
-    group: '浮层与反馈',
-    render: () => <FeedbackExtraDocPage />,
-    preview: () => (
-      <div className="u-stack-sm" style={{ width: 205 }}>
-        <Alert tone="verified" title="校验通过" />
-        <div className="u-row" style={{ justifyContent: 'center' }}>
-          <Spinner size="sm" label="加载中" />
-        </div>
-      </div>
-    ),
-  },
-  {
-    path: '/docs/popover-context',
-    title: 'Popover & ContextMenu',
-    subtitle: 'Popover · Right-click',
-    group: '浮层与反馈',
-    render: () => <PopoverContextDocPage />,
-    preview: () => (
-      <div className="u-row">
-        <Button size="xs" variant="secondary">Popover</Button>
-        <Badge variant="outline">右键菜单</Badge>
-      </div>
-    ),
-  },
+  /* —— 1. 开始 (3 页) —— */
+  { path: '/docs/getting-started', title: '快速开始', subtitle: 'Getting Started', group: '开始', render: () => <GettingStartedPage /> },
+  { path: '/docs/theming', title: '主题与多项目定制', subtitle: '6-Color Tokens', group: '开始', render: () => <ThemingPage /> },
+  { path: '/docs/motion', title: '动效与浮层栈', subtitle: 'Spring & Stack', group: '开始', render: () => <MotionGuidePage /> },
+
+  /* —— 2. 表单与输入 (11 页) —— */
+  { path: '/docs/button', title: 'Button 按钮', subtitle: 'Button', group: '表单与输入', render: () => <ButtonDocPage /> },
+  { path: '/docs/field', title: 'Field 表单项', subtitle: 'Field', group: '表单与输入', render: () => <FieldDocPage /> },
+  { path: '/docs/input', title: 'Input & Textarea', subtitle: 'Input · Textarea', group: '表单与输入', render: () => <InputDocPage /> },
+  { path: '/docs/secret-input', title: 'SecretInput 密钥', subtitle: 'Anti-Autofill', group: '表单与输入', render: () => <SecretInputDocPage /> },
+  { path: '/docs/number-input', title: 'NumberInput 步进', subtitle: 'Precision · Unit', group: '表单与输入', render: () => <NumberInputDocPage /> },
+  { path: '/docs/pin-input', title: 'PinInput 验证码', subtitle: 'OTP · License', group: '表单与输入', render: () => <PinInputDocPage /> },
+  { path: '/docs/select', title: 'Select 下拉选择', subtitle: 'Select', group: '表单与输入', render: () => <SelectDocPage /> },
+  { path: '/docs/combobox', title: 'Combobox 搜索选择', subtitle: 'Single · Multi', group: '表单与输入', render: () => <ComboboxDocPage /> },
+  { path: '/docs/checkbox', title: 'Checkbox 复选框', subtitle: 'Indeterminate', group: '表单与输入', render: () => <CheckboxDocPage /> },
+  { path: '/docs/radio-group', title: 'RadioGroup 单选组', subtitle: 'Default · Card', group: '表单与输入', render: () => <RadioGroupDocPage /> },
+  { path: '/docs/switch', title: 'Switch 开关', subtitle: 'Spring Switch', group: '表单与输入', render: () => <SwitchDocPage /> },
+
+  /* —— 3. 选择器与上传 (4 页) —— */
+  { path: '/docs/date-picker', title: 'DatePicker 日期时间', subtitle: 'Date · Month · Time', group: '选择器与上传', render: () => <DatePickerDocPage /> },
+  { path: '/docs/color-picker', title: 'ColorPicker 调色器', subtitle: 'HEX · Presets', group: '选择器与上传', render: () => <ColorPickerDocPage /> },
+  { path: '/docs/slider', title: 'Slider 滑块', subtitle: 'Range Slider', group: '选择器与上传', render: () => <SliderDocPage /> },
+  { path: '/docs/file-drop', title: 'FileDrop 拖拽上传', subtitle: 'Guard & Queue', group: '选择器与上传', render: () => <FileDropDocPage /> },
+
+  /* —— 4. 导航与结构 (8 页) —— */
+  { path: '/docs/sliding-nav', title: 'SlidingNav 滑块导航', subtitle: 'SlidingPill', group: '导航与结构', render: () => <SlidingNavDocPage /> },
+  { path: '/docs/theme-toggle', title: 'ThemeToggle 换肤', subtitle: 'View Transition', group: '导航与结构', render: () => <ThemeToggleDocPage /> },
+  { path: '/docs/segmented', title: 'Segmented 分段控制', subtitle: 'Segmented', group: '导航与结构', render: () => <SegmentedDocPage /> },
+  { path: '/docs/tabs', title: 'Tabs 标签页', subtitle: 'Tabs · Extra', group: '导航与结构', render: () => <TabsDocPage /> },
+  { path: '/docs/breadcrumb', title: 'Breadcrumb 面包屑', subtitle: 'Breadcrumb', group: '导航与结构', render: () => <BreadcrumbDocPage /> },
+  { path: '/docs/steps', title: 'Steps 步骤条', subtitle: 'Steps', group: '导航与结构', render: () => <StepsDocPage /> },
+  { path: '/docs/pagination', title: 'Pagination 分页', subtitle: 'Pagination', group: '导航与结构', render: () => <PaginationDocPage /> },
+  { path: '/docs/divider', title: 'Divider 分割线', subtitle: '1px Hairline', group: '导航与结构', render: () => <DividerDocPage /> },
+
+  /* —— 5. 数据与展示 (10 页) —— */
+  { path: '/docs/table', title: 'Table 数据表格', subtitle: 'Sort · Select · Skeleton', group: '数据与展示', render: () => <TableDocPage /> },
+  { path: '/docs/card', title: 'Card 复合卡片', subtitle: 'Paper Elevation', group: '数据与展示', render: () => <CardDocPage /> },
+  { path: '/docs/group', title: 'Group & Row', subtitle: 'Settings Group', group: '数据与展示', render: () => <GroupDocPage /> },
+  { path: '/docs/description-list', title: 'DescriptionList 描述', subtitle: 'Metadata Grid', group: '数据与展示', render: () => <DescriptionListDocPage /> },
+  { path: '/docs/accordion', title: 'Accordion 折叠面板', subtitle: '0fr → 1fr Grid', group: '数据与展示', render: () => <AccordionDocPage /> },
+  { path: '/docs/timeline', title: 'Timeline 时间轴', subtitle: 'Audit Trail', group: '数据与展示', render: () => <TimelineDocPage /> },
+  { path: '/docs/badge', title: 'Badge & LiveDot', subtitle: 'Status Pill', group: '数据与展示', render: () => <BadgeDocPage /> },
+  { path: '/docs/tag', title: 'Tag 交互标签', subtitle: 'Filter & Close', group: '数据与展示', render: () => <TagDocPage /> },
+  { path: '/docs/avatar', title: 'Avatar & Group', subtitle: 'Fallback · +N', group: '数据与展示', render: () => <AvatarDocPage /> },
+  { path: '/docs/code-block', title: 'CodeBlock 代码块', subtitle: 'Lines · Highlight', group: '数据与展示', render: () => <CodeBlockDocPage /> },
+
+  /* —— 6. 浮层与菜单 (7 页) —— */
+  { path: '/docs/dialog', title: 'Dialog 对话框', subtitle: 'Modal Stack', group: '浮层与菜单', render: () => <DialogDocPage /> },
+  { path: '/docs/drawer', title: 'Drawer 侧滑抽屉', subtitle: 'Left · Right', group: '浮层与菜单', render: () => <DrawerDocPage /> },
+  { path: '/docs/popover', title: 'Popover 气泡卡片', subtitle: 'Inline Card', group: '浮层与菜单', render: () => <PopoverDocPage /> },
+  { path: '/docs/dropdown-menu', title: 'DropdownMenu 菜单', subtitle: 'Action Menu', group: '浮层与菜单', render: () => <DropdownMenuDocPage /> },
+  { path: '/docs/context-menu', title: 'ContextMenu 右键', subtitle: 'Pointer Menu', group: '浮层与菜单', render: () => <ContextMenuDocPage /> },
+  { path: '/docs/command-palette', title: 'CommandPalette 命令', subtitle: '⌘K Spotlight', group: '浮层与菜单', render: () => <CommandPaletteDocPage /> },
+  { path: '/docs/tooltip', title: 'Tooltip 浮层提示', subtitle: '350ms Warm-group', group: '浮层与菜单', render: () => <TooltipDocPage /> },
+
+  /* —— 7. 反馈与状态 (7 页) —— */
+  { path: '/docs/alert', title: 'Alert 内联提示', subtitle: '4 Tones', group: '反馈与状态', render: () => <AlertDocPage /> },
+  { path: '/docs/toast', title: 'Toast 轻提示通知', subtitle: 'Dedupe · Pause', group: '反馈与状态', render: () => <ToastDocPage /> },
+  { path: '/docs/confirm', title: 'Confirm 确认弹窗', subtitle: 'await confirm()', group: '反馈与状态', render: () => <ConfirmDocPage /> },
+  { path: '/docs/empty-state', title: 'EmptyState 空状态', subtitle: 'Guided Empty', group: '反馈与状态', render: () => <EmptyStateDocPage /> },
+  { path: '/docs/progress', title: 'Progress 进度条', subtitle: 'Spring Progress', group: '反馈与状态', render: () => <ProgressDocPage /> },
+  { path: '/docs/skeleton', title: 'Skeleton 骨架屏', subtitle: 'Zero-CLS Shimmer', group: '反馈与状态', render: () => <SkeletonDocPage /> },
+  { path: '/docs/spinner', title: 'Spinner 加载指示', subtitle: 'Reduced-Motion Safe', group: '反馈与状态', render: () => <SpinnerDocPage /> },
 ]

@@ -50,6 +50,7 @@ import '../../src/components/Card/card.css'
 import '../../src/components/Dialog/dialog.css'
 import '../../src/components/Toast/toast.css'
 import './site.css'
+import './doc/doc.css'
 import './home/home.css'
 
 import { VellenProvider } from 'vellen-ui'

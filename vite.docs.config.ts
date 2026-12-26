@@ -17,5 +17,16 @@ export default defineConfig({
   build: {
     outDir: resolve(__dirname, 'dist-docs'),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) return 'vendor'
+          if (id.includes('/src/components/') || id.includes('/src/core/')) return 'vellen-ui'
+          if (id.includes('/docs/src/home/')) return 'docs-home'
+          if (id.includes('/docs/src/pages/')) return 'docs-pages'
+          return undefined
+        },
+      },
+    },
   },
 })

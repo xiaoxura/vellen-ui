@@ -1,466 +1,431 @@
 import { useState } from 'react'
 import {
-  Accordion,
-  Avatar,
-  AvatarGroup,
   Badge,
   Button,
   Card,
   CardContent,
-  Checkbox,
   CodeBlock,
-  ColorPicker,
+  Combobox,
   DatePicker,
   Dialog,
-  Drawer,
-  DropdownMenu,
-  Group,
-  Input,
-  LiveDot,
-  Progress,
-  RadioGroup,
-  Row,
+  Field,
+  NumberInput,
+  Popover,
   SecretInput,
   Segmented,
   Select,
-  Skeleton,
-  Slider,
+  SlidingTabs,
   Switch,
   Table,
-  Tabs,
-  Tooltip,
-  VELLEN_THEMES,
+  confirm,
+  getOverlayStackDepth,
   toast,
   useVellen,
   type ButtonStatus,
 } from 'vellen-ui'
+import { href } from '../router'
 
-const DEPLOYMENTS = [
-  { id: 'REL-42', env: 'Production', latency: '42 ms', status: 'verified' as const },
-  { id: 'REL-41', env: 'Staging', latency: '68 ms', status: 'accent' as const },
-  { id: 'REL-40', env: 'Preview', latency: '112 ms', status: 'warning' as const },
+const DERIVED_CHIPS = [
+  { name: '--vl-accent', varExpr: 'var(--vl-accent)', kind: '输入' },
+  { name: '--vl-bg', varExpr: 'var(--vl-bg)', kind: '输入' },
+  { name: '--vl-surface', varExpr: 'var(--vl-surface)', kind: '输入' },
+  { name: '--vl-text', varExpr: 'var(--vl-text)', kind: '输入' },
+  { name: '--vl-accent-soft', varExpr: 'var(--vl-accent-soft)', kind: '派生' },
+  { name: '--vl-accent-border', varExpr: 'var(--vl-accent-border)', kind: '派生' },
+  { name: '--vl-text-muted', varExpr: 'var(--vl-text-muted)', kind: '派生' },
+  { name: '--vl-text-subtle', varExpr: 'var(--vl-text-subtle)', kind: '派生' },
+  { name: '--vl-border-strong', varExpr: 'var(--vl-border-strong)', kind: '派生' },
+  { name: '--vl-verified-soft', varExpr: 'var(--vl-verified-soft)', kind: '派生' },
+  { name: '--vl-warning-soft', varExpr: 'var(--vl-warning-soft)', kind: '派生' },
+  { name: '--vl-danger-soft', varExpr: 'var(--vl-danger-soft)', kind: '派生' },
+]
+
+interface SpecRow {
+  id: string
+  pkg: string
+  gzip: number
+  role: string
+}
+
+const BUNDLE_SPECS: readonly SpecRow[] = [
+  { id: 's-base', pkg: 'styles/base.css', gzip: 2.9, role: 'Tokens + 物理弹簧 + 焦点环' },
+  { id: 's-table', pkg: 'styles/table.css', gzip: 1.8, role: '三态排序 + 半选多选 + 骨架' },
+  { id: 's-themes', pkg: 'themes.css', gzip: 2.1, role: '16 套浅暗纸墨 6 色预设' },
+  { id: 's-tw', pkg: 'tailwind.css', gzip: 0.6, role: 'Tailwind v4 @theme inline 桥接' },
+  { id: 's-full', pkg: 'styles.css (全量)', gzip: 16.4, role: '全部 42 个组件 @layer 合集' },
 ]
 
 export function Showcase() {
-  const { theme, setTheme } = useVellen()
-  const [submitStatus, setSubmitStatus] = useState<ButtonStatus>('idle')
-  const [following, setFollowing] = useState(false)
-  const [autoSync, setAutoSync] = useState(true)
-  const [strictCheck, setStrictCheck] = useState(true)
-  const [region, setRegion] = useState('sg')
-  const [plan, setPlan] = useState('team')
-  const [viewMode, setViewMode] = useState('live')
-  const [modalOpen, setModalOpen] = useState(false)
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [dueDate, setDueDate] = useState('2026-12-23')
-  const [accentPick, setAccentPick] = useState('#0169CC')
-  const [sliderVal, setSliderVal] = useState(64)
+  const { motion, setMotion } = useVellen()
+  const [springTab, setSpringTab] = useState<'soft' | 'standard' | 'snappy'>('standard')
+  const [okStatus, setOkStatus] = useState<ButtonStatus>('idle')
+  const [errStatus, setErrStatus] = useState<ButtonStatus>('idle')
+  const [autoSign, setAutoSign] = useState(true)
 
-  const handleSave = () => {
-    setSubmitStatus('loading')
+  const [rateLimit, setRateLimit] = useState(1500)
+  const [secretVal, setSecretVal] = useState('whsec_vellen_90a1f8c2e4')
+  const [selectedMods, setSelectedMods] = useState<string[]>(['table', 'dialog', 'combobox'])
+
+  const [stackDialogOpen, setStackDialogOpen] = useState(false)
+  const [nestedCluster, setNestedCluster] = useState('cn-east')
+  const [nestedDate, setNestedDate] = useState('2026-12-28')
+
+  const triggerOk = () => {
+    if (okStatus !== 'idle') return
+    setOkStatus('loading')
     window.setTimeout(() => {
-      setSubmitStatus('success')
-      toast.success('凭证已安全写入本地配置', {
-        action: { label: '撤销', onClick: () => toast.info('已恢复上一版本') },
-      })
-      window.setTimeout(() => setSubmitStatus('idle'), 1500)
-    }, 800)
+      setOkStatus('success')
+      window.setTimeout(() => setOkStatus('idle'), 1600)
+    }, 700)
+  }
+
+  const triggerErr = () => {
+    if (errStatus !== 'idle') return
+    setErrStatus('loading')
+    window.setTimeout(() => {
+      setErrStatus('error')
+      window.setTimeout(() => setErrStatus('idle'), 1600)
+    }, 700)
   }
 
   return (
-    <div className="home-grid">
-      {/* Tile 1: Quick Credential Card */}
-      <Card>
+    <div className="bento-grid">
+      {/* —— Unit 1: 6 -> 28 Semantic Derivation Inspector —— */}
+      <Card className="bento-span-7">
         <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">快速接入凭证</h3>
-            <Badge variant="verified">
-              <LiveDot tone="success" />
-              TLS
-            </Badge>
-          </div>
-          <div className="u-stack-sm">
-            <label className="u-label" htmlFor="sc-proj">工作区标识</label>
-            <Input id="sc-proj" defaultValue="vellen-app-prod" size="sm" />
-          </div>
-          <div className="u-stack-sm">
-            <label className="u-label" htmlFor="sc-key">API Secret（防误填）</label>
-            <SecretInput id="sc-key" size="sm" defaultValue="vl_sk_98a7b6c5d4e3" />
-          </div>
-          <Checkbox defaultChecked label="仅在受信任域名下启用" />
-          <Button block status={submitStatus} onClick={handleSave}>
-            保存并验证连接
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* Tile 2: Team Profile Card */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="u-between">
-            <div className="u-row">
-              <Avatar name="林知微" size="lg" />
-              <div>
-                <div style={{ fontWeight: 650, fontSize: 15 }}>林知微</div>
-                <div className="u-muted">@linzhiwei · 设计工程组</div>
-              </div>
+          <div className="bento-head" style={{ marginBottom: 0 }}>
+            <div>
+              <h2 className="bento-title">01 · 6 基础色 → 28+ 语义令牌实时推演</h2>
+              <span className="u-muted">
+                每个主题仅声明 6 个基础 HEX，其余描边、次级墨色与三色状态底均由原生 CSS color-mix() 实时合成
+              </span>
             </div>
-            <Button
-              size="sm"
-              variant={following ? 'secondary' : 'primary'}
-              onClick={() => {
-                setFollowing((v) => !v)
-                toast.info(following ? '已取消关注' : '已关注林知微')
-              }}
-            >
-              {following ? '已关注' : '关注'}
+            <Button size="xs" variant="ghost" href={href('/docs/theming')}>
+              定制指南 →
             </Button>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: 8,
-              padding: '10px 12px',
-              borderRadius: 'var(--vl-radius-control)',
-              backgroundColor: 'var(--vl-surface)',
-              border: '1px solid var(--vl-border)',
-            }}
-          >
-            <div>
-              <div className="u-muted" style={{ fontSize: 11 }}>项目数</div>
-              <div className="vl-tabular-nums" style={{ fontWeight: 700, fontSize: 16 }}>24</div>
-            </div>
-            <div>
-              <div className="u-muted" style={{ fontSize: 11 }}>发布次数</div>
-              <div className="vl-tabular-nums" style={{ fontWeight: 700, fontSize: 16 }}>1,420</div>
-            </div>
-            <div>
-              <div className="u-muted" style={{ fontSize: 11 }}>协作者</div>
-              <div className="vl-tabular-nums" style={{ fontWeight: 700, fontSize: 16 }}>14</div>
-            </div>
-          </div>
-
-          <div className="u-between">
-            <AvatarGroup>
-              <Avatar name="周明" size="sm" />
-              <Avatar name="陈思" size="sm" />
-              <Avatar name="许宁" size="sm" />
-              <Avatar name="+9" size="sm" />
-            </AvatarGroup>
-            <Tooltip content="最近 24 小时活跃协作者">
-              <Badge variant="outline">实时协作中</Badge>
-            </Tooltip>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Tile 3: Group & Row Settings */}
-      <Group>
-        <Row
-          label="自动云端同步"
-          description="编辑停止 2 秒后写入远端快照"
-          control={<Switch checked={autoSync} onCheckedChange={setAutoSync} />}
-        />
-        <Row
-          label="发布前静态检查"
-          description="阻断存在类型错误或测试失败的构建"
-          control={<Switch checked={strictCheck} onCheckedChange={setStrictCheck} />}
-        />
-        <Row
-          label="默认区域"
-          control={
-            <div style={{ width: 128 }}>
-              <Select
-                size="xs"
-                aria-label="默认区域"
-                value={region}
-                onValueChange={setRegion}
-                options={[
-                  { value: 'sg', label: '新加坡' },
-                  { value: 'jp', label: '东京' },
-                  { value: 'us', label: '美西' },
-                ]}
-              />
-            </div>
-          }
-        />
-      </Group>
-
-      {/* Tile 4: Deployment Table Micro-View */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">最近发布记录</h3>
-            <Badge variant="code">3 / 3</Badge>
-          </div>
-          <Table
-            rowKey={(r) => r.id}
-            data={DEPLOYMENTS}
-            columns={[
-              { key: 'id', header: '版本', render: (r) => <span className="vl-mono">{r.id}</span> },
-              { key: 'env', header: '环境', render: (r) => r.env },
-              {
-                key: 'latency',
-                header: '耗时',
-                align: 'right',
-                render: (r) => <Badge variant={r.status}>{r.latency}</Badge>,
-              },
-            ]}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Tile 5: Progress & Quotas */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">本月资源配额</h3>
-            <Badge variant="accent">Pro</Badge>
-          </div>
-          <Progress label="构建分钟数" value={78} showValue />
-          <Progress label="静态资产存储" value={42} showValue tone="verified" />
-          <Progress label="带宽配额" value={88} showValue tone="warning" />
-        </CardContent>
-      </Card>
-
-      {/* Tile 6: Radio Plan Selection */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">部署形态</h3>
-            <span className="u-muted">可随时切换</span>
-          </div>
-          <RadioGroup
-            aria-label="部署形态"
-            value={plan}
-            onValueChange={setPlan}
-            options={[
-              { value: 'single', label: '单节点独立版', description: '零外部数据库依赖，开箱即跑' },
-              { value: 'team', label: '团队协作版', description: '含统一认证、审计日志与对象存储' },
-            ]}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Tile 7: Quick Install CodeBlock */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">两行引入</h3>
-            <Badge variant="default">0 deps</Badge>
-          </div>
-          <CodeBlock
-            filename="main.tsx"
-            code={`import 'vellen-ui/styles.css'
-import 'vellen-ui/themes.css'
-import { Button } from 'vellen-ui'`}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Tile 8: Tabs + Skeleton Preview */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="u-between">
-            <h3 className="tile-title">状态视图</h3>
-            <Segmented
-              size="sm"
-              aria-label="加载状态"
-              value={viewMode}
-              onChange={setViewMode}
-              options={[
-                { value: 'live', label: '就绪' },
-                { value: 'skeleton', label: '骨架' },
-              ]}
-            />
-          </div>
-          {viewMode === 'skeleton' ? (
-            <div className="u-stack-sm" style={{ padding: '4px 0' }}>
-              <div className="u-row">
-                <Skeleton width={32} height={32} circle />
-                <div className="u-stack-sm" style={{ flex: 1 }}>
-                  <Skeleton width="55%" height={12} />
-                  <Skeleton width="35%" height={10} />
+          <div className="token-derivation-grid">
+            {DERIVED_CHIPS.map((chip) => (
+              <div key={chip.name} className="token-chip">
+                <span className="token-chip__dot" style={{ backgroundColor: chip.varExpr }} />
+                <div style={{ minWidth: 0 }}>
+                  <div className="token-chip__name" title={chip.name}>
+                    {chip.name.replace('--vl-', '')}
+                  </div>
+                  <div className="u-muted" style={{ fontSize: 10.5 }}>
+                    {chip.kind}
+                  </div>
                 </div>
               </div>
-              <Skeleton height={12} />
-              <Skeleton width="82%" height={12} />
-            </div>
-          ) : (
-            <Tabs
-              defaultValue="summary"
-              items={[
-                {
-                  value: 'summary',
-                  label: '摘要',
-                  content: (
-                    <p className="u-muted" style={{ margin: 0, lineHeight: 1.6 }}>
-                      采用语义令牌与 <code className="vl-mono">@layer components</code>，业务项目使用 Tailwind v4 覆盖样式零冲突。
-                    </p>
-                  ),
-                },
-                {
-                  value: 'tokens',
-                  label: '色阶',
-                  content: (
-                    <div className="u-row">
-                      <Badge variant="default">bg</Badge>
-                      <Badge variant="default">surface</Badge>
-                      <Badge variant="accent">accent</Badge>
-                      <Badge variant="verified">verified</Badge>
-                    </div>
-                  ),
-                },
-              ]}
-            />
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Tile 9: Overlays & Toast Triggers */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">反馈与浮层</h3>
-            <span className="u-muted">点击体验弹簧动效</span>
-          </div>
-          <div className="u-row">
-            <Button size="sm" variant="subtle" onClick={() => setModalOpen(true)}>
-              对话框
-            </Button>
-            <Button size="sm" variant="secondary" onClick={() => setDrawerOpen(true)}>
-              抽屉
-            </Button>
-            <DropdownMenu
-              trigger={
-                <Button size="sm" variant="outline">
-                  菜单 ▾
-                </Button>
-              }
-              items={[
-                { id: 'export', label: '导出配置', shortcut: '⌘E', onSelect: () => toast.success('配置已导出') },
-                { id: 'warn', label: '检查依赖', onSelect: () => toast.warning('有 2 项待确认') },
-                { kind: 'separator' },
-                { id: 'err', label: '模拟异常', danger: true, onSelect: () => toast.error('同步失败，请重试') },
-              ]}
-            />
-          </div>
-          <Accordion
-            variant="plain"
-            items={[
-              {
-                id: 'faq',
-                title: '快捷折叠说明',
-                content: '支持单开/多开，采用 0fr → 1fr 柔和弹簧展开。',
-              },
-            ]}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Tile 10: Instant Theme Swatches */}
-      <Card>
-        <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">一键换肤（16 套内置）</h3>
-            <Badge variant="code">{theme}</Badge>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {VELLEN_THEMES.map((item) => (
-              <Tooltip key={item.id} content={`${item.name} · ${item.description}`}>
-                <button
-                  type="button"
-                  aria-label={`切换到${item.name}主题`}
-                  aria-pressed={theme === item.id}
-                  onClick={() => setTheme(item.id)}
-                  className="vl-focusable"
-                  style={{
-                    width: 26,
-                    height: 26,
-                    borderRadius: 7,
-                    padding: 0,
-                    cursor: 'pointer',
-                    backgroundColor: item.swatches.bg,
-                    border:
-                      theme === item.id
-                        ? '2px solid var(--vl-accent)'
-                        : '1px solid var(--vl-border-strong)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 10,
-                      height: 10,
-                      borderRadius: 999,
-                      backgroundColor: item.swatches.accent,
-                    }}
-                  />
-                </button>
-              </Tooltip>
             ))}
           </div>
         </CardContent>
       </Card>
 
-      {/* Tile 11: Pickers & Slider Micro-Control */}
-      <Card>
+      {/* —— Unit 2: Physical Spring & Process Morph Lab —— */}
+      <Card className="bento-span-5">
         <CardContent className="u-stack">
-          <div className="tile-head">
-            <h3 className="tile-title">日期、取色与滑块</h3>
-            <Badge variant="code">{sliderVal}%</Badge>
-          </div>
-          <div className="u-row" style={{ flexWrap: 'nowrap' }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <DatePicker size="sm" aria-label="截止日期" value={dueDate} onChange={setDueDate} />
+          <div className="bento-head" style={{ marginBottom: 0 }}>
+            <h2 className="bento-title">02 · CSS linear() 物理弹簧与过程态</h2>
+            <div className="u-row" style={{ gap: 6 }}>
+              <span className="u-muted" style={{ fontSize: 11.5 }}>减弱动效</span>
+              <Switch
+                size="sm"
+                checked={motion === 'reduced'}
+                onCheckedChange={(r) => setMotion(r ? 'reduced' : 'full')}
+                aria-label="切换减弱动效模式"
+              />
             </div>
-            <ColorPicker size="sm" aria-label="自定义强调色" value={accentPick} onChange={setAccentPick} />
           </div>
-          <Slider aria-label="采样权重" value={sliderVal} onChange={setSliderVal} />
+
+          <SlidingTabs
+            pillVariant="soft"
+            role="tablist"
+            aria-label="三档弹簧曲线"
+            style={{
+              display: 'flex',
+              padding: 3,
+              borderRadius: 'var(--vl-radius-control)',
+              border: '1px solid var(--vl-border)',
+              backgroundColor: 'var(--vl-surface)',
+            }}
+          >
+            {(
+              [
+                ['soft', '柔和 0% 过冲'],
+                ['standard', '标准 ~3% 过冲'],
+                ['snappy', '清脆回弹'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={springTab === id}
+                className="stage-tab-btn vl-focusable"
+                style={{ flex: 1, justifyContent: 'center', padding: '5px 8px', fontSize: 12 }}
+                onClick={() => setSpringTab(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </SlidingTabs>
+
+          <div className="u-row">
+            <Button
+              size="sm"
+              variant="primary"
+              status={okStatus}
+              statusText={okStatus === 'loading' ? '构建中…' : '对勾描边完成'}
+              onClick={triggerOk}
+            >
+              成功态落笔
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              status={errStatus}
+              statusText={errStatus === 'loading' ? '连接中…' : '连接拒绝'}
+              onClick={triggerErr}
+            >
+              失败态轻抖
+            </Button>
+          </div>
+
+          <div className="u-between">
+            <Segmented
+              size="sm"
+              defaultValue="esm"
+              options={[
+                { value: 'esm', label: 'ESM' },
+                { value: 'cjs', label: 'CJS' },
+                { value: 'css', label: 'CSS' },
+              ]}
+            />
+            <div className="u-row" style={{ gap: 8 }}>
+              <span className="u-muted">自动加签</span>
+              <Switch checked={autoSign} onCheckedChange={setAutoSign} aria-label="自动加签" />
+            </div>
+          </div>
         </CardContent>
       </Card>
 
-      <Drawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        size="sm"
-        title="侧边抽屉示例"
-        description="按 Escape 或点击遮罩关闭。"
-      >
-        <p className="u-muted" style={{ margin: 0, lineHeight: 1.65 }}>
-          Drawer 与 Dialog、Select、DatePicker、CommandPalette 共享同一套全局 <code className="vl-mono">overlayStack</code>。
-        </p>
-      </Drawer>
+      {/* —— Unit 3: Anti-Autofill Credentials & Stepper Controls —— */}
+      <Card className="bento-span-6">
+        <CardContent className="u-stack">
+          <div className="bento-head" style={{ marginBottom: 0 }}>
+            <div>
+              <h2 className="bento-title">03 · 防误填密钥、精度步进与折叠多选</h2>
+              <span className="u-muted">
+                SecretInput 采用 -webkit-text-security 阻断浏览器保存密码弹窗
+              </span>
+            </div>
+            <Badge size="sm" variant="code">NO_AUTOFILL</Badge>
+          </div>
 
-      <Dialog
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title="确认归档工作区"
-        description="归档后仍可在只读历史中查阅，随时支持恢复。"
-        size="sm"
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setModalOpen(false)}>取消</Button>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setModalOpen(false)
-                toast.success('已归档选定条目')
-              }}
-            >
-              确认归档
+          <div className="u-grid-2">
+            <Field label="Webhook 签名密钥" htmlFor="bento-secret">
+              <SecretInput
+                id="bento-secret"
+                size="sm"
+                mono
+                value={secretVal}
+                onChange={(e) => setSecretVal(e.target.value)}
+              />
+            </Field>
+            <Field label="网关限流配额" htmlFor="bento-qps">
+              <NumberInput
+                id="bento-qps"
+                size="sm"
+                min={100}
+                max={9000}
+                step={100}
+                suffix="req/s"
+                value={rateLimit}
+                onChange={setRateLimit}
+              />
+            </Field>
+          </div>
+
+          <Field label="按需引入组件包（maxTagCount=2 自动折叠 +N）" htmlFor="bento-combo">
+            <Combobox
+              id="bento-combo"
+              size="sm"
+              multiple
+              clearable
+              maxTagCount={2}
+              value={selectedMods}
+              onValueChange={(v) => setSelectedMods(v as string[])}
+              options={[
+                { value: 'table', label: 'table.css', group: '数据展示', description: '排序与半选表格' },
+                { value: 'dialog', label: 'dialog.css', group: '浮层体系', description: '模态框与焦点锁' },
+                { value: 'combobox', label: 'combobox.css', group: '表单控件', description: '多选搜索框' },
+                { value: 'date-picker', label: 'date-picker.css', group: '选择器', description: '零依赖月历' },
+              ]}
+            />
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* —— Unit 4: Sortable CSS Bundle Micro-Table —— */}
+      <Card className="bento-span-6" padding="none">
+        <div style={{ padding: '14px 16px 10px' }} className="u-between">
+          <div>
+            <h2 className="bento-title">04 · 构建分包体积微表（点击表头实时排序）</h2>
+            <span className="u-muted">升级版 Table 原生支持三态列排序与等宽数值右对齐</span>
+          </div>
+          <Button size="xs" variant="ghost" href={href('/docs/table')}>
+            Table 文档 →
+          </Button>
+        </div>
+        <Table
+          dense
+          rowKey={(r) => r.id}
+          defaultSortKey="gzip"
+          defaultSortOrder="asc"
+          data={BUNDLE_SPECS}
+          columns={[
+            {
+              key: 'pkg',
+              header: '样式入口',
+              sortable: (a, b) => a.pkg.localeCompare(b.pkg),
+              render: (r) => <code className="vl-mono" style={{ fontSize: 12 }}>{r.pkg}</code>,
+            },
+            {
+              key: 'role',
+              header: '包含能力',
+              ellipsis: true,
+              render: (r) => <span className="u-muted">{r.role}</span>,
+            },
+            {
+              key: 'gzip',
+              header: 'Gzip',
+              align: 'right',
+              width: 96,
+              sortable: (a, b) => a.gzip - b.gzip,
+              render: (r) => <span className="vl-mono">{r.gzip.toFixed(1)} KB</span>,
+            },
+          ]}
+        />
+      </Card>
+
+      {/* —— Unit 5: Global LIFO overlayStack Test Bench —— */}
+      <Card className="bento-span-5">
+        <CardContent className="u-stack">
+          <div className="bento-head" style={{ marginBottom: 0 }}>
+            <h2 className="bento-title">05 · 全局 overlayStack 栈顶隔离</h2>
+            <Badge size="sm" variant="outline">10 类浮层统一管理</Badge>
+          </div>
+
+          <p className="u-muted" style={{ margin: 0, lineHeight: 1.6 }}>
+            在模态框内继续展开下拉框、日历或二次确认框时，按 <code className="vl-mono">Escape</code>{' '}
+            严格仅关闭最顶层浮层，绝不穿透误关外层表单。
+          </p>
+
+          <div className="u-row">
+            <Button size="sm" variant="secondary" onClick={() => setStackDialogOpen(true)}>
+              实测嵌套浮层出栈
             </Button>
-          </>
-        }
-      >
-        <p className="u-muted" style={{ margin: 0, lineHeight: 1.65 }}>
-          Dialog 自动接入全局 <code className="vl-mono">overlayStack</code>，嵌套浮层按 Escape 仅关闭栈顶并精准恢复原焦点。
-        </p>
-      </Dialog>
+
+            <Popover
+              width={250}
+              trigger={<Button size="sm" variant="outline">就近气泡 Popover</Button>}
+            >
+              {({ close }) => (
+                <div className="u-stack-sm">
+                  <strong style={{ fontSize: 13 }}>非模态轻量批注卡</strong>
+                  <span className="u-muted">点击外部或按 ESC 立即出栈并归还焦点。</span>
+                  <Button size="xs" variant="primary" onClick={close}>
+                    明白了
+                  </Button>
+                </div>
+              )}
+            </Popover>
+          </div>
+
+          <Dialog
+            open={stackDialogOpen}
+            onClose={() => setStackDialogOpen(false)}
+            title="嵌套浮层栈实测（第 1 层 Dialog）"
+            description="请展开下方任意选择器（第 2 层）并按下键盘 Escape。"
+            footer={
+              <>
+                <Button variant="ghost" onClick={() => setStackDialogOpen(false)}>
+                  关闭弹窗
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: '确认提交演练？（第 2 层 Confirm）',
+                      description: '此时按 Escape 只会关闭本确认框，底层 Dialog 不会受影响。',
+                    })
+                    if (ok) {
+                      toast.success('栈顶隔离校验通过')
+                      setStackDialogOpen(false)
+                    }
+                  }}
+                >
+                  再叠一层 confirm()
+                </Button>
+              </>
+            }
+          >
+            <div className="u-stack">
+              <Badge variant="code">当前栈深：{Math.max(1, getOverlayStackDepth())}</Badge>
+              <div className="u-grid-2">
+                <Select
+                  value={nestedCluster}
+                  onValueChange={setNestedCluster}
+                  options={[
+                    { value: 'cn-east', label: '华东双活节点' },
+                    { value: 'ap-sg', label: '新加坡边缘节点' },
+                  ]}
+                />
+                <DatePicker value={nestedDate} onChange={setNestedDate} />
+              </div>
+            </div>
+          </Dialog>
+        </CardContent>
+      </Card>
+
+      {/* —— Unit 6: @layer components Zero-!important Override —— */}
+      <Card className="bento-span-7">
+        <CardContent className="u-stack">
+          <div className="bento-head" style={{ marginBottom: 0 }}>
+            <div>
+              <h2 className="bento-title">06 · 原生 @layer components 零 !important 覆盖</h2>
+              <span className="u-muted">
+                全库 0 处 !important，宿主普通样式或 Tailwind CSS v4 @layer utilities 天然更高优先级
+              </span>
+            </div>
+            <Badge size="sm" variant="verified">Tailwind v4 Ready</Badge>
+          </div>
+
+          <div className="u-between">
+            <div className="u-row">
+              <Button size="sm" variant="primary">
+                默认几何圆角
+              </Button>
+              <Button size="sm" variant="primary" className="showcase-custom-pill">
+                无 !important 胶囊覆写
+              </Button>
+            </div>
+            <span className="vl-mono u-muted" style={{ fontSize: 11.5 }}>
+              components &lt; unlayered / utilities
+            </span>
+          </div>
+
+          <CodeBlock
+            language="tsx"
+            highlightLines={[3]}
+            code={`// vellen-ui 组件样式全部处于 @layer components
+<Button variant="primary">默认圆角</Button>
+<Button variant="primary" className="rounded-full px-5">Tailwind v4 直接覆盖</Button>`}
+          />
+        </CardContent>
+      </Card>
     </div>
   )
 }
