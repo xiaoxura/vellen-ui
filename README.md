@@ -1,23 +1,25 @@
 # vellen-ui
 
-温润扁平、零第三方运行时依赖的 React 组件库。以柔和明度差替代密集框线，基于 6 色 `color-mix()` 语义派生、原生 CSS `@layer components` 与 `linear()` 物理弹簧构建。
+温润扁平、零第三方运行时依赖的 React 组件库。以柔和明度差替代密集框线，基于 6 色 `color-mix()` 语义派生、原生 CSS `@layer components` 与 `linear()` 物理弹簧构建，覆盖 **59 组基础与 AI 交互组件**、**16 套浅深主题** 与 **4 套完整示例应用**。
 
+[![npm version](https://img.shields.io/npm/v/vellen-ui?style=flat-square&color=2563eb)](https://www.npmjs.com/package/vellen-ui)
 [![React](https://img.shields.io/badge/React-%3E%3D18-149eca?style=flat-square)](https://react.dev)
 [![Zero Runtime Dependencies](https://img.shields.io/badge/dependencies-0-1f6e58?style=flat-square)](./package.json)
 [![CSS Layer](https://img.shields.io/badge/CSS-%40layer%20components-2b5b84?style=flat-square)](./src/styles/tokens.css)
 [![Built-in Themes](https://img.shields.io/badge/themes-16%20Paper%20%26%20Ink-b8522e?style=flat-square)](./src/styles/themes.css)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x%20Strict-3178c6?style=flat-square)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x%20Strict-3178c6?style=flat-square)](./tsconfig.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0169cc?style=flat-square)](./LICENSE)
 
 ---
 
 ## 核心特性
 
-- **零第三方运行时依赖**：`dependencies` 为空，仅依赖 `react >= 18` 与 `react-dom >= 18`，内置控制图标与状态机自洽维护。
-- **温润无框视觉层次**：微灰画布、亮白舞台、纯白浮起卡片与无边框浅灰填充凹槽（Filled Well）自然分层；支持 `comfortable`（默认 40px）与 `compact`（36px）两档几何密度，以及 `superellipse(1.75)` 超椭圆圆角渐进增强。
-- **6 色派生与 16 套内置主题**：只需提供 6 个基础颜色变量，其余文字阶、填充槽、柔和底色及可读前景色（`--vl-*-text`）均由 CSS `color-mix()` 自动生成；内置 12 套浅色与 4 套深色主题，均通过 WCAG AA（`>= 4.5:1`）对比度校准。
-- **原生 `@layer components` 与零 `!important`**：组件源码不隐式导入 CSS、默认不污染宿主 `html`/`body`；搭配 Tailwind CSS v4 时可直接用 `className` 覆盖任意尺寸、圆角与颜色。
-- **统一浮层栈与无障碍动效**：11 类弹窗、下拉与提示统一接入 `overlayStack`（支持多层嵌套 `Escape` 逐层关闭、滚动计数锁定与焦点归还）；所有动画时长乘以 `var(--vl-ms)`，自动响应系统「减弱动态效果」设置。
+- **零第三方运行时依赖**：`dependencies` 为空，仅依赖 `react >= 18` 与 `react-dom >= 18`，内置控制图标、日期计算、浮层栈与弹簧状态机全部自洽维护。
+- **柔和胶囊几何与四层明度**：默认单行控件采用胶囊圆角（`--vl-radius-field`，支持一键覆盖为固定圆角），卡片与浮层采用 1px 发丝线与 `superellipse(1.75)` 超椭圆渐进增强；支持 `comfortable`（40px）与 `compact`（36px）两档密度。
+- **全库物理弹簧微动效**：基于 CSS `linear()` 弹簧曲线打造一致手感——按钮/复选框/滑块/评分的弹性回弹、表格/导航/菜单/文件树的悬停平滑跟随背板、`Tooltip` 跨按钮 FLIP 滑行、`Toast` FLIP 堆叠与 `Drawer` 底部面板下拉手势；所有时长乘以 `var(--vl-ms)`，自动适配系统「减弱动态效果」。
+- **6 色派生与 16 套内置主题**：覆盖 6 个核心颜色变量即可由 CSS `color-mix()` 自动推导完整语义色阶与高对比前景色（`--vl-*-text`）；内置 12 套浅色与 4 套深色主题，均通过 WCAG AA（`>= 4.5:1`）自动化对比度测试。
+- **原生 `@layer components` 与零 `!important`**：组件源码不隐式引入 CSS、默认不污染宿主 `html`/`body`；搭配 Tailwind CSS v4 时可直接用 `className` 无冲突覆盖任意样式。
+- **完整 AI 与特色交互原语**：原生内置思考过程 `Thinking`、文生图显影 `ImageGeneration`、提示词框 `PromptInput`、工具调用链 `ToolCall`、流式文本 `StreamingText`、快捷建议 `SuggestionChips` 与逐位定位密码确认框 `PasswordConfirm`。
 
 ---
 
@@ -27,16 +29,8 @@
 
 ```bash
 npm install vellen-ui
-```
-
-本地多项目工作区联调可直接使用文件引用：
-
-```json
-{
-  "dependencies": {
-    "vellen-ui": "file:../vellen-ui"
-  }
-}
+# 或
+pnpm add vellen-ui
 ```
 
 ### 入口配置
@@ -98,7 +92,7 @@ export function App() {
 | `vellen-ui/themes.css` | 内置 16 套浅色与深色主题（12 浅 + 4 暗） |
 | `vellen-ui/page.css` | 可选页面级 `html`/`body` 画布底色、选区高亮与细滚动条 |
 | `vellen-ui/tailwind.css` | Tailwind CSS v4 `@theme inline` 语义颜色与字体桥接 |
-| `vellen-ui/styles/base.css` | 按需引入时的前置基础包（令牌、动效与焦点环） |
+| `vellen-ui/styles/base.css` | 按需引入时的前置基础包（令牌、动效、焦点环与共享悬停背板） |
 | `vellen-ui/styles/<name>.css` | 56 份单组件样式（如 `button.css`、`table.css`、`password-confirm.css`） |
 
 按需最小引入示例：
@@ -106,7 +100,7 @@ export function App() {
 ```tsx
 import 'vellen-ui/styles/base.css'
 import 'vellen-ui/styles/button.css'
-import 'vellen-ui/styles/table.css'
+import 'vellen-ui/styles/password-confirm.css'
 ```
 
 ---
@@ -115,7 +109,7 @@ import 'vellen-ui/styles/table.css'
 
 ### 自定义 6 色主题
 
-覆盖以下 6 个基础变量即可生成完整的浅色或深色界面色阶：
+覆盖以下 6 个基础变量即可生成完整的浅色或深色界面色阶（也可仅覆盖 `--vl-accent` 快速换品牌色）：
 
 ```css
 :root {
@@ -152,14 +146,25 @@ import 'vellen-ui/styles/table.css'
 
 | 分类 | 组件与原语 | 说明 |
 | --- | --- | --- |
-| **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `PasswordConfirm` · `NumberInput` · `PinInput` · `HotkeyInput` / `Kbd` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | 深墨 `primary` 与品牌色 `accent` 按钮及原位状态反馈；全系无框填充输入框与选择器；`PasswordConfirm` 逐位光束比对与绿波确认；`SecretInput` 防密码管理器误弹窗；`Textarea` 自动增高；`Combobox` 多选折叠 `+N` |
-| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `Rating` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；支持小数只读展示的星级评分；带格式、大小、数量前置校验的文件拖拽上传 |
-| **导航与结构** | `SlidingNav` · `SlidingTabs` · `ThemeToggle` · `Segmented` · `Tabs` · `Breadcrumb` · `Steps` · `Pagination` · `Divider` | 不绑定路由的弹簧滑块容器；指针坐标圆形扩散日夜切换；支持右侧操作区的标签页、可点击步骤条与等宽分页 |
-| **数据与展示** | `Table` · `Card` · `Group` / `Row` · `DescriptionList` · `Accordion` · `Timeline` · `Badge` / `LiveDot` · `Tag` · `Avatar` / `AvatarGroup` · `CodeBlock` | 三态列排序、半选多选、吸顶表头与骨架屏表格；纯 CSS 无跳动折叠面板；自动提取中英文首字缩写且零裂图回退的头像与头像组；带行号高亮的代码块 |
-| **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 全部接入 `overlayStack` 并支持视口边缘自动翻转；`ContextMenu` 支持键盘 `Shift+F10` 居中唤起；`Tooltip` 支持相邻工具栏 350ms 内零延迟瞬切 |
+| **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `PasswordConfirm` · `NumberInput` · `PinInput` · `HotkeyInput` / `Kbd` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | 弹性回弹与原位状态变形按钮；`PasswordConfirm` 等宽逐位光束比对、一键明文对比与绿波确认；`SecretInput` 防密码管理器误弹窗；`HotkeyInput` 交互式快捷键录制；`Select` / `Combobox` 悬停跟随背板 |
+| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `Rating` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；软胶囊形变滑块；支持小数只读展示的星级评分；带前置校验与拖入浮起反馈的文件上传 |
+| **导航与结构** | `SlidingNav` / `NavGroup` / `NavItem` · `SlidingTabs` · `ThemeToggle` · `Segmented` · `Tabs` · `Breadcrumb` · `Steps` · `Pagination` · `Divider` · `SplitPane` | 弹簧激活滑块 + 悬停跟随背板导航（支持图标收起态）；指针坐标圆形扩散日夜切换；可拖拽与键盘微调的水平/垂直分栏容器 `SplitPane` |
+| **数据与展示** | `Table` · `Card` · `Group` / `Row` · `DescriptionList` · `Accordion` · `Timeline` · `Badge` / `LiveDot` · `Tag` · `Avatar` / `AvatarGroup` · `CodeBlock` · `Tree` · `Image` | 带行悬停跟随、排序、多选与骨架屏的数据表格；WAI-ARIA 悬停跟随文件树 `Tree`；自带比例裁切、失败回退与 Lightbox 缩放灯箱的 `Image`；中英文首字头像组与行号高亮代码块 |
+| **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 全部接入 `overlayStack` 与视口边缘翻转；`Drawer` 支持 `left` / `right` / `bottom` 底部面板手势下拉关闭；五大菜单共享悬停跟随背板；`Tooltip` 支持 400ms 热切换 FLIP 滑行与 `shortcut` 角标 |
 | **AI 交互** | `Thinking` · `ImageGeneration` · `PromptInput` · `ToolCall` · `StreamingText` · `SuggestionChips` | 流式思考折叠卡片、弥散光晕文生图过渡与去模糊显影、自适应 AI 提示词输入框、工具调用状态链、流式光标文本与快捷建议胶囊 |
-| **反馈与状态** | `Alert` · `ToastViewport` / `toast` · `ConfirmViewport` / `confirm` · `EmptyState` · `Progress` · `Skeleton` · `Spinner` | 4 种柔和色调内联横幅；800ms 去重与悬停暂停的命令式 `toast`；`await confirm()` 异步确认框；减弱动效友好的进度、骨架与加载指示器 |
+| **反馈与状态** | `Alert` · `ToastViewport` / `toast` · `ConfirmViewport` / `confirm` · `EmptyState` · `Progress` / `ProgressRing` · `Skeleton` · `Spinner` | 居中对齐 + 弹性入场 + FLIP 重排的命令式 `toast`；`await confirm()` 异步确认框；线性与环形进度 `ProgressRing`；支持多行文本、圆形与扫光/呼吸模式的独立 `Skeleton` |
 | **上下文与 Hooks** | `VellenProvider` · `useVellen` · `VELLEN_THEMES` · `useOverlayEscape` · `useBodyScrollLock` · `useFocusTrap` · `getOverlayStackDepth` | 主题、密度、动效上下文及全局叠层管理 Hooks，可供业务自定义弹层直接复用 |
+
+---
+
+## 交互式文档站与示例应用
+
+文档站内置 **62 页独立组件与指南文档**（含在线调色工坊与组件总览），以及 **4 套完整交互式示例应用** + **2 个业务场景页**：
+
+- **数据分析看板**：时间范围切换联动指标卡、SVG 趋势图、渠道分布与可排序客户表。
+- **邮箱**：三栏收件箱，支持文件夹筛选、搜索、加星、归档、撤销轻提示与写信弹窗。
+- **电商商城**：商品列表、详情规格、跨页面同步的购物车抽屉与结账流程。
+- **AI 对话与生图工作台**：串联 `Thinking`、`ToolCall`、`StreamingText`、`ImageGeneration`、`PromptInput`、`SplitPane`、`Tree`、`Image` 与 `ProgressRing` 的完整 AI 创作工作台。
 
 ---
 
@@ -170,8 +175,8 @@ npm install
 
 npm run dev         # 启动本地交互式文档站（默认 http://127.0.0.1:5179）
 npm run typecheck   # 运行 TypeScript 类型检查（覆盖 src/ 与 docs/src/）
-npm test            # 运行单元测试与 60+ 张文档 API 契约测试
-npm run build       # 构建库产物（dist/ ESM、CJS、.d.ts 与全量/按需 CSS）
+npm test            # 运行 34 组单元测试与全量文档 API 契约校验
+npm run build       # 构建库产物（dist/ ESM、CJS、.d.ts 与 57 份样式入口）
 npm run build:docs  # 构建静态文档站产物至 dist-docs/
 ```
 

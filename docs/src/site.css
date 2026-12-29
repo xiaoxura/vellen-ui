@@ -194,6 +194,7 @@
   border-radius: 9999px;
   background: transparent;
   color: var(--vl-text-muted);
+  text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
   transition:

@@ -108,6 +108,10 @@ describe('docs site architecture, routing & 62-page suite', () => {
     )
     expect(screen.getByRole('link', { name: '组件' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: '文档' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'GitHub 开源仓库' })).toHaveAttribute(
+      'href',
+      'https://github.com/xiaoxura/vellen-ui',
+    )
     expect(screen.queryByRole('link', { name: '首页' })).toBeNull()
     expect(screen.getByRole('group', { name: '快捷切换主题色' }).querySelectorAll('button')).toHaveLength(7)
     fireEvent.click(screen.getByRole('button', { name: '切换主题：林地' }))
