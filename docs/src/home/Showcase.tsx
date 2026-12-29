@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   AvatarGroup, Avatar, Badge, Button, Checkbox, Divider, DropdownMenu, Field, Input, LiveDot,
-  PinInput, RadioGroup, Rating, Segmented, Select, Slider, Spinner, Switch, Tabs, Progress, Tooltip,
-  toast, type ButtonStatus,
+  PinInput, RadioGroup, Rating, Segmented, Select, SidestepSlider, Slider, Spinner, Switch, Tabs,
+  Progress, Tooltip, toast, type ButtonStatus, type SidestepLetterMotion,
 } from 'vellen-ui'
 import {
   BagIcon, ClipIcon, CommentIcon, HeartIcon, ImageIcon, KeyIcon, LinkIcon, MailIcon, MoreIcon,
@@ -33,6 +33,7 @@ export function Showcase() {
   const [quiet, setQuiet] = useState(true)
   const [billing, setBilling] = useState('year')
   const [price, setPrice] = useState(680)
+  const [sidestepMotion, setSidestepMotion] = useState<SidestepLetterMotion>('slide')
   const [faved, setFaved] = useState(false)
   const [cartHop, setCartHop] = useState(0)
   const [toolAction, setToolAction] = useState('')
@@ -120,6 +121,29 @@ export function Showcase() {
           <Slider min={0} max={2000} step={20} value={price} onChange={setPrice} aria-label="价格上限" />
           <div className="micro-scale"><span>¥0</span><span>¥2000</span></div>
         </div>
+      </MicroCard>
+
+      <MicroCard title="侧步滑块" extra="双击复位">
+        <SidestepSlider
+          label="画面亮度"
+          unit="%"
+          defaultValue={64}
+          letterMotion={sidestepMotion}
+          height={52}
+          textSize={15}
+        />
+        <Segmented
+          block
+          size="sm"
+          aria-label="侧步让位动效"
+          value={sidestepMotion}
+          onChange={setSidestepMotion}
+          options={[
+            { value: 'slide', label: '滑移' },
+            { value: 'hop', label: '跃过' },
+            { value: 'roll', label: '翻滚' },
+          ]}
+        />
       </MicroCard>
 
       <MicroCard media={<MugArt />}>

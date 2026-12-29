@@ -34,6 +34,7 @@ const COMPONENT_CSS_ENTRIES = [
   { name: 'code-block', path: 'components/CodeBlock/code-block.css' },
   { name: 'tooltip', path: 'components/Tooltip/tooltip.css' },
   { name: 'slider', path: 'components/Slider/slider.css' },
+  { name: 'sidestep-slider', path: 'components/SidestepSlider/sidestep-slider.css' },
   { name: 'rating', path: 'components/Rating/rating.css' },
   { name: 'thinking', path: 'components/Thinking/thinking.css' },
   { name: 'image-generation', path: 'components/ImageGeneration/image-generation.css' },

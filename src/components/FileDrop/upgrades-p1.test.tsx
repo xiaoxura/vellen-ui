@@ -554,7 +554,7 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
     }
 
     const componentCssFiles = collectCssFiles(join(srcRoot, 'components'))
-    expect(componentCssFiles).toHaveLength(55)
+    expect(componentCssFiles).toHaveLength(56)
     for (const file of componentCssFiles) {
       const headers = extractTopLevelHeaders(readFileSync(file, 'utf8'))
       expect(

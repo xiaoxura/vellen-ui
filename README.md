@@ -147,7 +147,7 @@ import 'vellen-ui/styles/password-confirm.css'
 | 分类 | 组件与原语 | 说明 |
 | --- | --- | --- |
 | **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `PasswordConfirm` · `NumberInput` · `PinInput` · `HotkeyInput` / `Kbd` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | 弹性回弹与原位状态变形按钮；`PasswordConfirm` 等宽逐位光束比对、一键明文对比与绿波确认；`SecretInput` 防密码管理器误弹窗；`HotkeyInput` 交互式快捷键录制；`Select` / `Combobox` 悬停跟随背板 |
-| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `Rating` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；软胶囊形变滑块；支持小数只读展示的星级评分；带前置校验与拖入浮起反馈的文件上传 |
+| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `SidestepSlider` · `Rating` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；软胶囊形变滑块；逐字波纹让位与双色裁切触觉滑块；支持小数只读展示的星级评分；带前置校验与拖入浮起反馈的文件上传 |
 | **导航与结构** | `SlidingNav` / `NavGroup` / `NavItem` · `SlidingTabs` · `ThemeToggle` · `Segmented` · `Tabs` · `Breadcrumb` · `Steps` · `Pagination` · `Divider` · `SplitPane` | 弹簧激活滑块 + 悬停跟随背板导航（支持图标收起态）；指针坐标圆形扩散日夜切换；可拖拽与键盘微调的水平/垂直分栏容器 `SplitPane` |
 | **数据与展示** | `Table` · `Card` · `Group` / `Row` · `DescriptionList` · `Accordion` · `Timeline` · `Badge` / `LiveDot` · `Tag` · `Avatar` / `AvatarGroup` · `CodeBlock` · `Tree` · `Image` | 带行悬停跟随、排序、多选与骨架屏的数据表格；WAI-ARIA 悬停跟随文件树 `Tree`；自带比例裁切、失败回退与 Lightbox 缩放灯箱的 `Image`；中英文首字头像组与行号高亮代码块 |
 | **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 全部接入 `overlayStack` 与视口边缘翻转；`Drawer` 支持 `left` / `right` / `bottom` 底部面板手势下拉关闭；五大菜单共享悬停跟随背板；`Tooltip` 支持 400ms 热切换 FLIP 滑行与 `shortcut` 角标 |

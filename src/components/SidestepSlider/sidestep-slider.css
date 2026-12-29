@@ -1,0 +1,144 @@
+@layer components {
+  .vl-sidestep {
+    --vl-sidestep-track: var(--vl-well-2);
+    --vl-sidestep-fill: var(--vl-accent);
+    --vl-sidestep-ink: var(--vl-text);
+    --vl-sidestep-on-fill: var(--vl-accent-fg);
+    --vl-sidestep-handle: var(--vl-sidestep-on-fill);
+    --vl-sidestep-ring: var(--vl-sidestep-ink);
+
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 120px;
+    font-family: var(--vl-font-ui);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .vl-sidestep--dragging {
+    cursor: grabbing;
+  }
+
+  .vl-sidestep--disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .vl-sidestep__measure {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: pre;
+    line-height: 1;
+    height: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-sidestep__measure-row {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .vl-sidestep__ring {
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: 1.75px solid var(--vl-sidestep-ring);
+    opacity: 0;
+  }
+
+  .vl-sidestep__frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--vl-sidestep-track);
+    color: var(--vl-sidestep-ink);
+    line-height: 1;
+    transition: background-color var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-sidestep:not(.vl-sidestep--disabled):hover .vl-sidestep__frame {
+      background-color: color-mix(in srgb, var(--vl-sidestep-track) 94%, var(--vl-sidestep-ink));
+    }
+  }
+
+  .vl-sidestep__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vl-sidestep__layer--track {
+    color: var(--vl-sidestep-ink);
+  }
+
+  .vl-sidestep__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    overflow: hidden;
+    background-color: var(--vl-sidestep-fill);
+    color: var(--vl-sidestep-on-fill);
+    pointer-events: none;
+    will-change: width;
+    transition:
+      background-color var(--vl-dur-3) var(--vl-ease-out),
+      color var(--vl-dur-3) var(--vl-ease-out);
+  }
+
+  .vl-sidestep__layer--fill {
+    color: var(--vl-sidestep-on-fill);
+  }
+
+  .vl-sidestep__glyph {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    white-space: pre;
+    line-height: 1;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .vl-sidestep__glyph--value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-sidestep__stop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vl-sidestep__handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: var(--vl-sidestep-handle);
+    pointer-events: none;
+    will-change: transform, width, height;
+    transition: background-color var(--vl-dur-3) var(--vl-ease-out);
+  }
+}

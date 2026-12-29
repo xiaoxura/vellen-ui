@@ -29,6 +29,7 @@ import {
   Select,
   Skeleton,
   Rating,
+  SidestepSlider,
   Slider,
   SlidingNav,
   Spinner,
@@ -150,6 +151,20 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
   '/docs/slider': () => (
     <div style={{ width: 184 }}>
       <Slider value={68} onChange={() => {}} />
+    </div>
+  ),
+  '/docs/sidestep-slider': () => (
+    <div style={{ width: 204 }}>
+      <SidestepSlider
+        label="亮度"
+        unit="%"
+        value={64}
+        onChange={() => {}}
+        height={40}
+        textSize={13}
+        gap={8}
+        roundness={50}
+      />
     </div>
   ),
   '/docs/rating': () => <Rating readOnly value={4} size="lg" />,

@@ -78,6 +78,7 @@ import {
   FileDropDocPage,
   SliderDocPage,
 } from './pickers/SliderFileDropDocPages'
+import { SidestepSliderDocPage } from './pickers/SidestepSliderDocPage'
 import { RatingDocPage } from './pickers/RatingDocPage'
 import {
   HotkeyDocPage,
@@ -150,6 +151,7 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/date-picker', title: 'DatePicker 日期时间', subtitle: 'DatePicker', group: '选择器与上传', render: () => <DatePickerDocPage /> },
   { path: '/docs/color-picker', title: 'ColorPicker 调色器', subtitle: 'ColorPicker', group: '选择器与上传', render: () => <ColorPickerDocPage /> },
   { path: '/docs/slider', title: 'Slider 滑块', subtitle: 'Slider', group: '选择器与上传', render: () => <SliderDocPage /> },
+  { path: '/docs/sidestep-slider', title: 'SidestepSlider 让位滑块', subtitle: 'SidestepSlider', group: '选择器与上传', render: () => <SidestepSliderDocPage /> },
   { path: '/docs/rating', title: 'Rating 评分', subtitle: 'Rating', group: '选择器与上传', render: () => <RatingDocPage /> },
   { path: '/docs/file-drop', title: 'FileDrop 拖拽上传', subtitle: 'FileDrop', group: '选择器与上传', render: () => <FileDropDocPage /> },
 

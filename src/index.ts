@@ -116,6 +116,12 @@ export { Tooltip, type TooltipProps, type TooltipSide } from './components/Toolt
 
 export { Slider, type SliderProps } from './components/Slider/Slider'
 
+export {
+  SidestepSlider,
+  type SidestepLetterMotion,
+  type SidestepSliderProps,
+} from './components/SidestepSlider/SidestepSlider'
+
 export { Rating, type RatingProps, type RatingSize } from './components/Rating/Rating'
 
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination'

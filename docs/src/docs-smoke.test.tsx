@@ -14,16 +14,16 @@ import { Home } from './home/Home'
 import { DOC_GROUPS, DOC_PAGES } from './pages/registry'
 import { LEGACY_ROUTE_REDIRECTS, resolveRoutePath } from './router'
 
-describe('docs site architecture, routing & 62-page suite', () => {
-  it('registers 62 distinct pages across 8 groups and maps all 59 component gallery previews', () => {
+describe('docs site architecture, routing & 63-page suite', () => {
+  it('registers 63 distinct pages across 8 groups and maps all 60 component gallery previews', () => {
     expect(DOC_GROUPS).toHaveLength(8)
-    expect(DOC_PAGES).toHaveLength(62)
+    expect(DOC_PAGES).toHaveLength(63)
 
     const uniquePaths = new Set(DOC_PAGES.map((p) => p.path))
-    expect(uniquePaths.size).toBe(62)
+    expect(uniquePaths.size).toBe(63)
 
     const componentPages = DOC_PAGES.filter((p) => p.group !== '开始')
-    expect(componentPages).toHaveLength(59)
+    expect(componentPages).toHaveLength(60)
     for (const page of componentPages) {
       expect(typeof GALLERY_PREVIEWS[page.path]).toBe('function')
     }
@@ -153,8 +153,9 @@ describe('docs site architecture, routing & 62-page suite', () => {
       </VellenProvider>,
     )
 
-    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(27)
+    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(28)
     expect(view.container.querySelectorAll('.micro-card--media')).toHaveLength(2)
+    expect(screen.getByRole('slider', { name: '画面亮度' })).toHaveAttribute('aria-valuenow', '64')
     expect(screen.getByText('林夏')).toBeInTheDocument()
     expect(screen.getByText('净收入')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: '切换站点主题色' })).toBeInTheDocument()
@@ -196,7 +197,7 @@ describe('docs site architecture, routing & 62-page suite', () => {
     }
   })
 
-  it('renders Component Gallery and all 62 individual documentation pages cleanly', () => {
+  it('renders Component Gallery and all 63 individual documentation pages cleanly', () => {
     const gallery = render(
       <VellenProvider>
         <Gallery />
