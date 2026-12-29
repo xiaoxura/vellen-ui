@@ -24,7 +24,7 @@
 }
 
 .site-header__inner {
-  max-width: 1380px;
+  max-width: 1440px;
   min-height: 60px;
   margin: 0 auto;
   padding: 0 clamp(14px, 3vw, 36px);
@@ -63,6 +63,7 @@
 
 .site-nav {
   --vl-nav-pill-radius: 9999px;
+  --vl-nav-pill-corner: round;
   --vl-nav-pill-bg: var(--vl-fill);
   display: flex;
   align-items: center;
@@ -84,14 +85,17 @@
   flex-shrink: 0;
   transition:
     color var(--vl-dur-2) var(--vl-ease-out),
-    background-color var(--vl-dur-2) var(--vl-ease-out);
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
 }
 
 @media (hover: hover) {
   .site-nav__link:hover:not([aria-current="page"]) {
     color: var(--vl-text);
-    background-color: color-mix(in srgb, var(--vl-fill) 62%, transparent);
   }
+}
+
+.site-nav__link:active {
+  transform: scale(0.97);
 }
 
 .site-nav__link[aria-current="page"] {
@@ -230,7 +234,7 @@
 
 /* —— Component Gallery Page —— */
 .gal-main {
-  max-width: 1380px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 24px clamp(16px, 3vw, 36px) 84px;
 }
@@ -264,11 +268,21 @@
 }
 
 .gal-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   margin: 0 0 14px;
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 17px;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--vl-text);
+}
+
+.gal-group__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vl-text-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 .gal-grid {
@@ -335,7 +349,7 @@
 
 /* —— Two-Column Floating Inner Docs Shell —— */
 .docs-shell {
-  max-width: 1380px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 16px clamp(16px, 3vw, 36px) 96px;
   display: grid;
@@ -359,11 +373,16 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  padding: 20px 14px;
+  padding: 18px 12px;
   border-radius: var(--vl-radius-panel);
-  background-color: var(--vl-card);
-  border: 1px solid var(--vl-border);
-  box-shadow: var(--vl-shadow-card);
+  background-color: color-mix(in srgb, var(--vl-text) 2.2%, var(--vl-bg));
+  border: 1px solid var(--vl-hairline);
+  box-shadow: inset 0 1.5px 0 var(--vl-hi);
+}
+
+[data-vl-color-mode="dark"] .docs-sidebar,
+[data-color-mode="dark"] .docs-sidebar {
+  background-color: var(--vl-surface);
 }
 
 @media (max-width: 920px) {
@@ -395,8 +414,7 @@
 }
 
 .docs-sidebar__nav {
-  --vl-nav-pill-radius: 10px;
-  --vl-nav-pill-bg: var(--vl-fill);
+  --vl-nav-pill-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -423,23 +441,26 @@
 .docs-link {
   display: flex;
   align-items: center;
-  height: 34px;
+  height: 36px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--vl-text-muted);
   text-decoration: none;
   font-size: 13.5px;
   font-weight: 500;
   transition:
     color var(--vl-dur-1) var(--vl-ease-out),
-    background-color var(--vl-dur-1) var(--vl-ease-out);
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
 }
 
 @media (hover: hover) {
   .docs-link:hover:not([aria-current="page"]) {
     color: var(--vl-text);
-    background-color: color-mix(in srgb, var(--vl-fill) 55%, transparent);
   }
+}
+
+.docs-link:active {
+  transform: scale(0.985);
 }
 
 .docs-link[aria-current="page"] {
@@ -448,7 +469,8 @@
 }
 
 .docs-sidebar__nav:not([data-ready="true"]) .docs-link[aria-current="page"] {
-  background-color: var(--vl-fill);
+  background-color: var(--vl-card-elevated);
+  box-shadow: inset 0 0 0 1px var(--vl-hairline);
 }
 
 /* —— Theme Picker Dialog Grid —— */

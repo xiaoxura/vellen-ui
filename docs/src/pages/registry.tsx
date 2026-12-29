@@ -77,6 +77,17 @@ import {
   FileDropDocPage,
   SliderDocPage,
 } from './pickers/SliderFileDropDocPages'
+import { RatingDocPage } from './pickers/RatingDocPage'
+import {
+  ImageGenerationDocPage,
+  ThinkingDocPage,
+} from './ai/ThinkingAndImageDocPages'
+import {
+  PromptInputDocPage,
+  StreamingTextDocPage,
+  SuggestionChipsDocPage,
+  ToolCallDocPage,
+} from './ai/PromptAndAgentDocPages'
 
 export type DocGroupName =
   | '开始'
@@ -86,6 +97,7 @@ export type DocGroupName =
   | '数据与展示'
   | '浮层与菜单'
   | '反馈与状态'
+  | 'AI 交互'
 
 export interface DocPageMeta {
   path: string
@@ -103,6 +115,7 @@ export const DOC_GROUPS: readonly DocGroupName[] = [
   '数据与展示',
   '浮层与菜单',
   '反馈与状态',
+  'AI 交互',
 ]
 
 export const DOC_PAGES: readonly DocPageMeta[] = [
@@ -124,10 +137,11 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/radio-group', title: 'RadioGroup 单选组', subtitle: 'RadioGroup', group: '表单与输入', render: () => <RadioGroupDocPage /> },
   { path: '/docs/switch', title: 'Switch 开关', subtitle: 'Switch', group: '表单与输入', render: () => <SwitchDocPage /> },
 
-  /* —— 3. 选择器与上传 (4 页) —— */
+  /* —— 3. 选择器与上传 (5 页) —— */
   { path: '/docs/date-picker', title: 'DatePicker 日期时间', subtitle: 'DatePicker', group: '选择器与上传', render: () => <DatePickerDocPage /> },
   { path: '/docs/color-picker', title: 'ColorPicker 调色器', subtitle: 'ColorPicker', group: '选择器与上传', render: () => <ColorPickerDocPage /> },
   { path: '/docs/slider', title: 'Slider 滑块', subtitle: 'Slider', group: '选择器与上传', render: () => <SliderDocPage /> },
+  { path: '/docs/rating', title: 'Rating 评分', subtitle: 'Rating', group: '选择器与上传', render: () => <RatingDocPage /> },
   { path: '/docs/file-drop', title: 'FileDrop 拖拽上传', subtitle: 'FileDrop', group: '选择器与上传', render: () => <FileDropDocPage /> },
 
   /* —— 4. 导航与结构 (8 页) —— */
@@ -169,4 +183,12 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/progress', title: 'Progress 进度条', subtitle: 'Progress', group: '反馈与状态', render: () => <ProgressDocPage /> },
   { path: '/docs/skeleton', title: 'Skeleton 骨架屏', subtitle: 'Skeleton', group: '反馈与状态', render: () => <SkeletonDocPage /> },
   { path: '/docs/spinner', title: 'Spinner 加载指示', subtitle: 'Spinner', group: '反馈与状态', render: () => <SpinnerDocPage /> },
+
+  /* —— 8. AI 交互 (6 页) —— */
+  { path: '/docs/thinking', title: 'Thinking 思考过程', subtitle: 'Thinking', group: 'AI 交互', render: () => <ThinkingDocPage /> },
+  { path: '/docs/image-generation', title: 'ImageGeneration 图片生成', subtitle: 'ImageGeneration', group: 'AI 交互', render: () => <ImageGenerationDocPage /> },
+  { path: '/docs/prompt-input', title: 'PromptInput 提示词输入', subtitle: 'PromptInput', group: 'AI 交互', render: () => <PromptInputDocPage /> },
+  { path: '/docs/tool-call', title: 'ToolCall 工具调用', subtitle: 'ToolCall', group: 'AI 交互', render: () => <ToolCallDocPage /> },
+  { path: '/docs/streaming-text', title: 'StreamingText 流式文本', subtitle: 'StreamingText', group: 'AI 交互', render: () => <StreamingTextDocPage /> },
+  { path: '/docs/suggestion-chips', title: 'SuggestionChips 快捷建议', subtitle: 'SuggestionChips', group: 'AI 交互', render: () => <SuggestionChipsDocPage /> },
 ]

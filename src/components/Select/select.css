@@ -21,23 +21,23 @@
     height: var(--vl-h-xs);
     padding: 0 10px;
     font-size: var(--vl-font-size-xs);
-    border-radius: var(--vl-radius-sm);
+    border-radius: var(--vl-radius-field);
     gap: 6px;
   }
 
   .vl-select--sm {
     height: var(--vl-h-sm);
-    padding: 0 11px;
+    padding: 0 13px;
     font-size: var(--vl-font-size-sm);
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     gap: 6px;
   }
 
   .vl-select--md {
     height: var(--vl-h-md);
-    padding: 0 14px;
+    padding: 0 16px;
     font-size: var(--vl-font-size-md);
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     gap: 8px;
   }
 

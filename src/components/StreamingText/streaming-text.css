@@ -1,0 +1,52 @@
+@layer components {
+  .vl-streaming {
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-md);
+    line-height: var(--vl-leading-prose);
+    color: var(--vl-text);
+    word-break: break-word;
+  }
+
+  .vl-streaming--prewrap {
+    white-space: pre-wrap;
+  }
+
+  .vl-streaming__cursor {
+    display: inline-block;
+    vertical-align: -0.12em;
+    margin-left: 3px;
+    background-color: var(--vl-accent);
+    animation: vl-stream-blink calc(1050ms * var(--vl-ms)) ease-in-out infinite;
+  }
+
+  .vl-streaming__cursor--dot {
+    width: 8px;
+    height: 8px;
+    vertical-align: 0.04em;
+    margin-left: 5px;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 3px var(--vl-accent-soft);
+  }
+
+  .vl-streaming__cursor--bar {
+    width: 2px;
+    height: 1.05em;
+    border-radius: 2px;
+  }
+
+  .vl-streaming__cursor--block {
+    width: 0.55em;
+    height: 1.05em;
+    border-radius: 3px;
+    opacity: 0.78;
+  }
+
+  @keyframes vl-stream-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+}

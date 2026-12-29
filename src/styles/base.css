@@ -52,22 +52,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Continuous curvature superellipse progressive enhancement for non-pill rounded rectangles */
+  /* Continuous curvature superellipse progressive enhancement for boxed surfaces */
   @supports (corner-shape: superellipse(1.75)) {
-    .vl-btn:not(.vl-btn--pill),
-    .vl-input:not(.vl-input--grouped),
     .vl-textarea,
-    .vl-input-group,
-    .vl-select,
-    .vl-combobox,
-    .vl-number,
     .vl-pin__cell,
-    .vl-date-trigger,
-    .vl-color-trigger,
-    .vl-color-trigger__swatch,
-    .vl-segmented,
-    .vl-segmented__pill,
-    .vl-segmented__item,
     .vl-card,
     .vl-table-wrap,
     .vl-group,
@@ -87,9 +75,42 @@
     .vl-menu,
     .vl-dialog-panel,
     .vl-cmd-panel,
+    .vl-thinking--card,
+    .vl-imggen,
+    .vl-prompt,
+    .vl-toolcall,
+    .vl-suggestions--grid .vl-suggestions__item,
     .vl-toast,
     .vl-tooltip {
       corner-shape: superellipse(1.75);
+    }
+
+    /* Single-line controls follow --vl-radius-field. A superellipse on a capsule squares
+       it off, so they use --vl-corner-field (round by default); set it to
+       superellipse(1.75) together with a fixed --vl-radius-field for squircle controls. */
+    .vl-btn,
+    .vl-input:not(.vl-input--grouped),
+    .vl-input-group,
+    .vl-select,
+    .vl-combobox,
+    .vl-number,
+    .vl-date-trigger,
+    .vl-color-trigger,
+    .vl-color-trigger__swatch,
+    .vl-segmented,
+    .vl-segmented__pill,
+    .vl-segmented__item {
+      corner-shape: var(--vl-corner-field, round);
+    }
+
+    .vl-btn.vl-btn--pill {
+      corner-shape: round;
+    }
+
+    .vl-sliding-nav > .vl-sliding-nav__pill,
+    .vl-sliding-nav > .vl-sliding-nav__hover,
+    .vl-nav-item {
+      corner-shape: var(--vl-nav-pill-corner, superellipse(1.75));
     }
   }
 }

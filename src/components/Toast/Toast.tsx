@@ -1,12 +1,6 @@
-import { useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { cx } from '../../core/cx'
-import {
-  AlertCircleIcon,
-  AlertTriangleIcon,
-  CheckCircleIcon,
-  CloseIcon,
-  InfoCircleIcon,
-} from '../../core/icons'
+import { CloseIcon } from '../../core/icons'
 
 export type ToastType = 'success' | 'info' | 'warning' | 'error'
 
@@ -50,7 +44,7 @@ const DEFAULT_DURATIONS: Record<ToastType, number> = {
 
 const MAX_VISIBLE_TOASTS = 4
 const DEDUPE_WINDOW_MS = 800
-const EXIT_ANIMATION_MS = 160
+const EXIT_ANIMATION_MS = 180
 
 let items: ToastItem[] = []
 let seq = 0
@@ -222,7 +216,6 @@ function showToast(type: ToastType, rawMessage: string, opts?: ToastOptions): st
   seq += 1
   const id = opts?.id || `vl-toast-${seq}`
   let next: ToastItem[] = [
-    ...items,
     {
       id,
       type,
@@ -233,12 +226,13 @@ function showToast(type: ToastType, rawMessage: string, opts?: ToastOptions): st
       action: opts?.action,
       lastTriggeredAt: now,
     },
+    ...items,
   ]
 
   const activeItems = next.filter((item) => !item.closing)
   if (activeItems.length > MAX_VISIBLE_TOASTS) {
     const evictIds = new Set(
-      activeItems.slice(0, activeItems.length - MAX_VISIBLE_TOASTS).map((item) => item.id),
+      activeItems.slice(MAX_VISIBLE_TOASTS).map((item) => item.id),
     )
     for (const evictId of evictIds) {
       clearAutoTimer(evictId)
@@ -284,63 +278,123 @@ export const toast = {
   },
 }
 
-const ICONS: Record<ToastType, typeof CheckCircleIcon> = {
-  success: CheckCircleIcon,
-  info: InfoCircleIcon,
-  warning: AlertTriangleIcon,
-  error: AlertCircleIcon,
+function ToastGlyph({ type }: { type: ToastType }) {
+  return (
+    <svg className="vl-toast__glyph" viewBox="0 0 20 20" aria-hidden="true">
+      {type === 'success' && <path pathLength={1} d="M5 10.5l3.2 3.2L15 6.8" />}
+      {type === 'info' && (
+        <>
+          <path pathLength={1} d="M10 9.2v5.2" />
+          <path pathLength={1} d="M10 5.8v.1" />
+        </>
+      )}
+      {type === 'warning' && (
+        <>
+          <path pathLength={1} d="M10 5.4v5.6" />
+          <path pathLength={1} d="M10 14.4v.1" />
+        </>
+      )}
+      {type === 'error' && (
+        <>
+          <path pathLength={1} d="M6.2 6.2l7.6 7.6" />
+          <path pathLength={1} d="M13.8 6.2l-7.6 7.6" />
+        </>
+      )}
+    </svg>
+  )
 }
 
 export function ToastViewport() {
   const list = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+  const slotNodesRef = useRef(new Map<string, HTMLDivElement>())
+  const prevTopsRef = useRef(new Map<string, number>())
+
+  useLayoutEffect(() => {
+    const prevTops = prevTopsRef.current
+    const nextTops = new Map<string, number>()
+
+    const rootStyles =
+      typeof window !== 'undefined' ? window.getComputedStyle(document.documentElement) : null
+    const motionScale = rootStyles ? parseFloat(rootStyles.getPropertyValue('--vl-ms') || '1') : 1
+    const springEasing =
+      rootStyles?.getPropertyValue('--vl-spring').trim() || 'cubic-bezier(0.3, 1.28, 0.5, 1)'
+
+    for (const item of list) {
+      const node = slotNodesRef.current.get(item.id)
+      if (!node) continue
+      const currentTop = node.offsetTop
+      nextTops.set(item.id, currentTop)
+
+      const prevTop = prevTops.get(item.id)
+      if (prevTop !== undefined && motionScale > 0 && typeof node.animate === 'function') {
+        const dy = prevTop - currentTop
+        if (Math.abs(dy) >= 0.5) {
+          node.animate(
+            [{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }],
+            { duration: Math.round(420 * motionScale), easing: springEasing },
+          )
+        }
+      }
+    }
+
+    prevTopsRef.current = nextTops
+  }, [list])
+
   if (list.length === 0) return null
 
   return (
     <div aria-live="polite" aria-relevant="additions text" className="vl-toast-viewport">
       {list.map((item) => {
-        const Icon = ICONS[item.type]
         const role = item.type === 'error' || item.type === 'warning' ? 'alert' : 'status'
 
         return (
           <div
             key={item.id}
-            role={role}
-            aria-atomic="true"
-            data-testid={item.testId ?? `vl-toast-${item.type}`}
-            onMouseEnter={() => pauseToast(item.id)}
-            onMouseLeave={() => resumeToast(item.id)}
-            className={cx(
-              'vl-toast',
-              `vl-toast--${item.type}`,
-              item.closing ? 'vl-toast--exit' : 'vl-toast--enter',
-            )}
+            ref={(el) => {
+              if (el) slotNodesRef.current.set(item.id, el)
+              else slotNodesRef.current.delete(item.id)
+            }}
+            className="vl-toast-slot"
           >
-            <span className="vl-toast__icon">
-              <Icon size={16} />
-            </span>
-            <span className="vl-toast__message" title={item.message}>
-              {item.message}
-            </span>
-            {item.action && (
+            <div
+              role={role}
+              aria-atomic="true"
+              data-testid={item.testId ?? `vl-toast-${item.type}`}
+              onMouseEnter={() => pauseToast(item.id)}
+              onMouseLeave={() => resumeToast(item.id)}
+              className={cx(
+                'vl-toast',
+                `vl-toast--${item.type}`,
+                item.closing ? 'vl-toast--exit' : 'vl-toast--enter',
+              )}
+            >
+              <span className="vl-toast__icon">
+                <ToastGlyph type={item.type} />
+              </span>
+              <span className="vl-toast__message" title={item.message}>
+                {item.message}
+              </span>
+              {item.action && (
+                <button
+                  type="button"
+                  className="vl-toast__action vl-focusable"
+                  onClick={() => {
+                    item.action?.onClick()
+                    dismissToast(item.id)
+                  }}
+                >
+                  {item.action.label}
+                </button>
+              )}
               <button
                 type="button"
-                className="vl-toast__action vl-focusable"
-                onClick={() => {
-                  item.action?.onClick()
-                  dismissToast(item.id)
-                }}
+                aria-label="关闭提示"
+                className="vl-toast__close vl-focusable"
+                onClick={() => dismissToast(item.id)}
               >
-                {item.action.label}
+                <CloseIcon size={14} />
               </button>
-            )}
-            <button
-              type="button"
-              aria-label="关闭提示"
-              className="vl-toast__close vl-focusable"
-              onClick={() => dismissToast(item.id)}
-            >
-              <CloseIcon size={14} />
-            </button>
+            </div>
           </div>
         )
       })}

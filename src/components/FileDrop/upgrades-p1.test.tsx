@@ -328,9 +328,10 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
     expect(tokensCss).toContain('--vl-ink-fg:')
     expect(tokensCss).toContain('--vl-h-md: 40px;')
     expect(tokensCss).toContain('--vl-radius-control: 12px;')
-    expect(tokensCss).toContain('--vl-radius-card: 18px;')
-    expect(tokensCss).toContain('--vl-radius-panel: 22px;')
-    expect(tokensCss).toContain('--vl-radius-stage: 26px;')
+    expect(tokensCss).toContain('--vl-radius-field: var(--vl-radius-pill);')
+    expect(tokensCss).toContain('--vl-radius-card: 22px;')
+    expect(tokensCss).toContain('--vl-radius-panel: 26px;')
+    expect(tokensCss).toContain('--vl-radius-stage: 30px;')
     expect(tokensCss).toContain('[data-vl-density="compact"]')
 
     expect(baseCss).toContain('@supports (corner-shape: superellipse(1.75))')
@@ -553,7 +554,7 @@ function wcagContrast(a: [number, number, number], b: [number, number, number]):
     }
 
     const componentCssFiles = collectCssFiles(join(srcRoot, 'components'))
-    expect(componentCssFiles).toHaveLength(42)
+    expect(componentCssFiles).toHaveLength(49)
     for (const file of componentCssFiles) {
       const headers = extractTopLevelHeaders(readFileSync(file, 'utf8'))
       expect(

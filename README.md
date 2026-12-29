@@ -90,7 +90,7 @@ export function App() {
 
 ## 样式入口与按需加载
 
-除全量样式表外，`dist/styles/` 还提供 `base.css` 与 **43 份独立单组件 CSS**（内部已自动包含复用的子组件样式）：
+除全量样式表外，`dist/styles/` 还提供 `base.css` 与 **50 份独立单组件 CSS**（内部已自动包含复用的子组件样式）：
 
 | 导出路径 | 说明 |
 | --- | --- |
@@ -153,10 +153,11 @@ import 'vellen-ui/styles/table.css'
 | 分类 | 组件与原语 | 说明 |
 | --- | --- | --- |
 | **表单与输入** | `Button` · `Field` · `Input` · `Textarea` · `SecretInput` · `NumberInput` · `PinInput` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` | 深墨 `primary` 与品牌色 `accent` 按钮及原位状态反馈；全系无框填充输入框与选择器；`SecretInput` 防密码管理器误弹窗；`Textarea` 自动增高；`Combobox` 多选折叠 `+N` |
-| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；带格式、大小、数量前置校验的文件拖拽上传 |
+| **选择器与上传** | `DatePicker` · `ColorPicker` · `Slider` · `Rating` · `FileDrop` | 零日期库 `date` / `month` / `time` 选择器；24 色预设 + HEX + 系统吸管取色；支持小数只读展示的星级评分；带格式、大小、数量前置校验的文件拖拽上传 |
 | **导航与结构** | `SlidingNav` · `SlidingTabs` · `ThemeToggle` · `Segmented` · `Tabs` · `Breadcrumb` · `Steps` · `Pagination` · `Divider` | 不绑定路由的弹簧滑块容器；指针坐标圆形扩散日夜切换；支持右侧操作区的标签页、可点击步骤条与等宽分页 |
 | **数据与展示** | `Table` · `Card` · `Group` / `Row` · `DescriptionList` · `Accordion` · `Timeline` · `Badge` / `LiveDot` · `Tag` · `Avatar` / `AvatarGroup` · `CodeBlock` | 三态列排序、半选多选、吸顶表头与骨架屏表格；纯 CSS 无跳动折叠面板；自动提取中英文首字缩写且零裂图回退的头像与头像组；带行号高亮的代码块 |
 | **浮层与菜单** | `Dialog` · `Drawer` · `Popover` · `DropdownMenu` · `ContextMenu` · `CommandPalette` · `Tooltip` | 全部接入 `overlayStack` 并支持视口边缘自动翻转；`ContextMenu` 支持键盘 `Shift+F10` 居中唤起；`Tooltip` 支持相邻工具栏 350ms 内零延迟瞬切 |
+| **AI 交互** | `Thinking` · `ImageGeneration` · `PromptInput` · `ToolCall` · `StreamingText` · `SuggestionChips` | 流式思考折叠卡片、弥散光晕文生图过渡与去模糊显影、自适应 AI 提示词输入框、工具调用状态链、流式光标文本与快捷建议胶囊 |
 | **反馈与状态** | `Alert` · `ToastViewport` / `toast` · `ConfirmViewport` / `confirm` · `EmptyState` · `Progress` · `Skeleton` · `Spinner` | 4 种柔和色调内联横幅；800ms 去重与悬停暂停的命令式 `toast`；`await confirm()` 异步确认框；减弱动效友好的进度、骨架与加载指示器 |
 | **上下文与 Hooks** | `VellenProvider` · `useVellen` · `VELLEN_THEMES` · `useOverlayEscape` · `useBodyScrollLock` · `useFocusTrap` · `getOverlayStackDepth` | 主题、密度、动效上下文及全局叠层管理 Hooks，可供业务自定义弹层直接复用 |
 

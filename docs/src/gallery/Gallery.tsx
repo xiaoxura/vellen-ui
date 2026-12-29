@@ -63,7 +63,10 @@ export function Gallery() {
 
       {groups.map(({ group, items }) => (
         <section key={group} className="gal-group">
-          <h2 className="gal-group__title">{group}</h2>
+          <h2 className="gal-group__title">
+            {group}
+            <span className="gal-group__count">{items.length}</span>
+          </h2>
           <div className="gal-grid">
             {items.map((item) => (
               <a key={item.path} href={href(item.path)} className="gal-card vl-focusable">

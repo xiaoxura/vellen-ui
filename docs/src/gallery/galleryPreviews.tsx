@@ -27,6 +27,7 @@ import {
   Segmented,
   Select,
   Skeleton,
+  Rating,
   Slider,
   SlidingNav,
   Spinner,
@@ -35,7 +36,13 @@ import {
   Tabs,
   Tag,
   ThemeToggle,
+  ImageGeneration,
+  PromptInput,
+  StreamingText,
+  SuggestionChips,
+  Thinking,
   Timeline,
+  ToolCall,
 } from 'vellen-ui'
 import { InboxIcon, SearchIcon, UploadCloudIcon } from '../../../src/core/icons'
 
@@ -129,6 +136,7 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
       <Slider value={68} onChange={() => {}} />
     </div>
   ),
+  '/docs/rating': () => <Rating readOnly value={4} size="lg" />,
   '/docs/file-drop': () => (
     <div className="u-row" style={{ gap: 8 }}>
       <UploadCloudIcon size={18} />
@@ -342,4 +350,32 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
     </div>
   ),
   '/docs/spinner': () => <Spinner size="sm" label="正在加载…" />,
+  '/docs/thinking': () => (
+    <div style={{ width: 210 }}>
+      <Thinking status="thinking" duration={3.2} />
+    </div>
+  ),
+  '/docs/image-generation': () => (
+    <div style={{ width: 176 }}>
+      <ImageGeneration status="generating" aspectRatio="16 / 10" stage="细化光影…" progress={64} />
+    </div>
+  ),
+  '/docs/prompt-input': () => (
+    <div style={{ width: 210 }}>
+      <PromptInput defaultValue="总结今天的设计评审" />
+    </div>
+  ),
+  '/docs/tool-call': () => (
+    <div style={{ width: 212 }}>
+      <ToolCall name="web_search" status="success" duration={280} />
+    </div>
+  ),
+  '/docs/streaming-text': () => (
+    <div style={{ width: 200 }}>
+      <StreamingText text="正在生成设计方案" streaming cursor="dot" />
+    </div>
+  ),
+  '/docs/suggestion-chips': () => (
+    <SuggestionChips size="sm" items={['总结要点', '换个风格']} />
+  ),
 }

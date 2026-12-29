@@ -2,8 +2,40 @@
   .vl-sliding-nav {
     position: relative;
     isolation: isolate;
+    min-width: 0;
   }
 
+  /* Gliding hover backdrop sitting quietly behind hovered nav items */
+  .vl-sliding-nav > .vl-sliding-nav__hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -2;
+    margin: 0;
+    pointer-events: none;
+    border-radius: var(--vl-nav-pill-radius, var(--vl-radius-control));
+    background-color: var(--vl-nav-hover-bg, color-mix(in srgb, var(--vl-text) 5%, transparent));
+    transform: translate3d(var(--vl-nav-hx, 0px), var(--vl-nav-hy, 0px), 0);
+    width: var(--vl-nav-hw, 0px);
+    height: var(--vl-nav-hh, 0px);
+    opacity: 0;
+    transition:
+      transform calc(170ms * var(--vl-ms)) var(--vl-ease-out),
+      width calc(170ms * var(--vl-ms)) var(--vl-ease-out),
+      height calc(170ms * var(--vl-ms)) var(--vl-ease-out),
+      opacity calc(120ms * var(--vl-ms)) var(--vl-ease-out);
+    will-change: transform, width, height, opacity;
+  }
+
+  .vl-sliding-nav[data-hover="true"] > .vl-sliding-nav__hover {
+    opacity: 1;
+  }
+
+  .vl-sliding-nav[data-hover-jump="true"] > .vl-sliding-nav__hover {
+    transition: none;
+  }
+
+  /* Spring-driven active indicator pill */
   .vl-sliding-nav > .vl-sliding-nav__pill {
     position: absolute;
     top: 0;
@@ -13,7 +45,7 @@
     pointer-events: none;
     border-radius: var(--vl-nav-pill-radius, var(--vl-radius-control));
     background-color: var(--vl-nav-pill-bg, var(--vl-fill));
-    box-shadow: none;
+    box-shadow: var(--vl-nav-pill-shadow, none);
     transform: translate3d(var(--vl-nav-x, 0px), var(--vl-nav-y, 0px), 0);
     width: var(--vl-nav-w, 0px);
     height: var(--vl-nav-h, 0px);
@@ -31,6 +63,209 @@
       opacity var(--vl-dur-2) var(--vl-ease-out);
   }
 
+  .vl-sliding-nav > .vl-sliding-nav__pill--raised {
+    background-color: var(--vl-nav-pill-bg, var(--vl-card-elevated));
+    box-shadow:
+      inset 0 0 0 1px var(--vl-hairline),
+      inset 0 1px 0 var(--vl-hi),
+      0 1px 2px rgb(15 18 28 / 0.04);
+  }
+
+  .vl-sliding-nav > .vl-sliding-nav__pill--soft {
+    background-color: var(--vl-nav-pill-bg, var(--vl-accent-soft));
+    box-shadow: none;
+  }
+
+  /* —— Optional Structured NavGroup & NavItem —— */
+  .vl-nav-group {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .vl-nav-group + .vl-nav-group,
+  .vl-nav-item + .vl-nav-group {
+    margin-top: 12px;
+  }
+
+  .vl-nav-group__label {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    min-width: 0;
+    font-family: var(--vl-font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-nav-group__label > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-nav-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--vl-nav-pill-radius, var(--vl-radius-control));
+    background: transparent;
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-md);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--vl-text-muted);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  @media (hover: hover) {
+    .vl-nav-item:hover:not(:disabled):not([aria-disabled="true"]) {
+      color: var(--vl-text);
+    }
+
+    .vl-sliding-nav:not([data-hover-enabled="true"]) .vl-nav-item:hover:not(:disabled):not([aria-disabled="true"]):not([aria-current="page"]) {
+      background-color: var(--vl-hover);
+    }
+  }
+
+  .vl-nav-item:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.985);
+    transition-duration: var(--vl-dur-1);
+  }
+
+  .vl-nav-item[aria-current="page"] {
+    color: var(--vl-text);
+    font-weight: 600;
+  }
+
+  .vl-sliding-nav:not([data-ready="true"]) .vl-nav-item[aria-current="page"] {
+    background-color: var(--vl-fill);
+  }
+
+  .vl-nav-item--sub {
+    height: 31px;
+    padding-left: 28px;
+    font-size: var(--vl-font-size-sm);
+  }
+
+  .vl-nav-item:disabled,
+  .vl-nav-item[aria-disabled="true"] {
+    color: var(--vl-text-subtle);
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .vl-nav-item__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .vl-nav-item__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.35;
+  }
+
+  .vl-nav-item__badge {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--vl-text-subtle);
+  }
+
+  /* —— Collapsed icon-rail mode —— */
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-item {
+    position: relative;
+    justify-content: center;
+    width: 40px;
+    gap: 0;
+    padding: 0;
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-item__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-item:not(:has(.vl-nav-item__icon)) .vl-nav-item__label {
+    position: static;
+    width: 1.2em;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+    text-overflow: clip;
+    text-align: center;
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-item__badge {
+    display: none;
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-item[data-has-badge="true"]::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--vl-accent);
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-group__label {
+    height: 14px;
+    padding: 0 8px;
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-group__label::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--vl-hairline);
+  }
+
+  .vl-sliding-nav[data-collapsed="true"] .vl-nav-group__label > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* —— SlidingTabs —— */
   .vl-sliding-tabs {
     position: relative;
     isolation: isolate;

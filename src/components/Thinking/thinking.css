@@ -1,0 +1,236 @@
+@layer components {
+  .vl-thinking {
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--vl-font-ui);
+    color: var(--vl-text);
+  }
+
+  .vl-thinking--card {
+    border-radius: var(--vl-radius-box);
+    border: 1px solid var(--vl-hairline);
+    background-color: var(--vl-card);
+    box-shadow: inset 0 1px 0 var(--vl-hi);
+  }
+
+  .vl-thinking--subtle {
+    border-radius: var(--vl-radius-control);
+    background-color: transparent;
+  }
+
+  .vl-thinking__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--vl-text-muted);
+    font-family: inherit;
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-thinking--subtle .vl-thinking__trigger {
+    width: auto;
+    min-height: 32px;
+    padding: 5px 10px 5px 8px;
+    border-radius: var(--vl-radius-pill);
+  }
+
+  .vl-thinking__trigger--static {
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    button.vl-thinking__trigger:hover {
+      color: var(--vl-text);
+      background-color: var(--vl-hover);
+    }
+  }
+
+  .vl-thinking__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-thinking--thinking .vl-thinking__icon {
+    color: var(--vl-accent);
+    animation: vl-thinking-pulse calc(1900ms * var(--vl-ms)) var(--vl-ease-in-out, ease-in-out) infinite;
+  }
+
+  .vl-thinking--done .vl-thinking__icon {
+    color: var(--vl-verified-text);
+  }
+
+  .vl-thinking--error .vl-thinking__icon {
+    color: var(--vl-danger-text);
+  }
+
+  .vl-thinking__title {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-thinking--subtle .vl-thinking__title {
+    flex: 0 1 auto;
+  }
+
+  .vl-thinking--thinking .vl-thinking__title {
+    background-image: linear-gradient(
+      110deg,
+      var(--vl-text-muted) 25%,
+      var(--vl-text) 50%,
+      var(--vl-text-muted) 75%
+    );
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: vl-thinking-shimmer calc(2000ms * var(--vl-ms)) linear infinite;
+  }
+
+  [data-vl-motion="reduced"] .vl-thinking--thinking .vl-thinking__title,
+  [data-motion="reduced"] .vl-thinking--thinking .vl-thinking__title {
+    animation: none;
+    background-image: none;
+    color: var(--vl-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-vl-motion="full"]):not([data-motion="full"]) .vl-thinking--thinking .vl-thinking__title {
+      animation: none;
+      background-image: none;
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-thinking__duration {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-fill);
+    color: var(--vl-text-subtle);
+    font-family: var(--vl-font-code);
+    font-size: 11px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vl-thinking__chevron {
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+    transition: transform var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-thinking[data-open="true"] .vl-thinking__chevron {
+    transform: rotate(180deg);
+  }
+
+  .vl-thinking__collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--vl-dur-3) var(--vl-ease-out);
+  }
+
+  .vl-thinking[data-open="true"] .vl-thinking__collapse {
+    grid-template-rows: 1fr;
+  }
+
+  .vl-thinking__collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .vl-thinking__body {
+    margin: 0 14px 14px 20px;
+    padding-left: 14px;
+    border-left: 2px solid var(--vl-border-strong);
+    color: var(--vl-text-muted);
+    font-size: var(--vl-font-size-sm);
+    line-height: var(--vl-leading-prose);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vl-thinking--subtle .vl-thinking__body {
+    margin: 6px 4px 4px 15px;
+  }
+
+  .vl-thinking__prose {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .vl-thinking__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .vl-thinking__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .vl-thinking__step-dot {
+    width: 6px;
+    height: 6px;
+    margin-top: 7px;
+    border-radius: 9999px;
+    background-color: var(--vl-border-strong);
+    flex-shrink: 0;
+  }
+
+  .vl-thinking--thinking .vl-thinking__step:last-child .vl-thinking__step-dot {
+    background-color: var(--vl-accent);
+    box-shadow: 0 0 0 3px var(--vl-accent-soft);
+  }
+
+  .vl-thinking__step-text {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  @keyframes vl-thinking-shimmer {
+    0% {
+      background-position: 110% 0;
+    }
+    100% {
+      background-position: -110% 0;
+    }
+  }
+
+  @keyframes vl-thinking-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.58;
+      transform: scale(0.92);
+    }
+  }
+}

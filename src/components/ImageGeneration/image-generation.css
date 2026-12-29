@@ -1,0 +1,348 @@
+@layer components {
+  .vl-imggen {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--vl-radius-card);
+    border: 1px solid var(--vl-hairline);
+    background-color: var(--vl-fill);
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    isolation: isolate;
+  }
+
+  .vl-imggen--idle {
+    border-style: dashed;
+    border-color: var(--vl-border-strong);
+    background-color: color-mix(in srgb, var(--vl-fill) 65%, var(--vl-card));
+  }
+
+  .vl-imggen--error {
+    background-color: color-mix(in srgb, var(--vl-danger-soft) 55%, var(--vl-card));
+    border-color: var(--vl-danger-border);
+  }
+
+  .vl-imggen__preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(22px) saturate(1.15);
+    transform: scale(1.08);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  /* Ambient diffusion aura blobs — token-mixed so all 16 themes stay soft */
+  .vl-imggen__aura {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--vl-accent) 12%, var(--vl-card)),
+      color-mix(in srgb, var(--vl-fill) 85%, var(--vl-card))
+    );
+  }
+
+  .vl-imggen__orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(36px);
+    opacity: 0.72;
+    will-change: transform;
+  }
+
+  .vl-imggen__orb--1 {
+    width: 68%;
+    height: 68%;
+    top: -18%;
+    left: -14%;
+    background: color-mix(in srgb, var(--vl-accent) 36%, transparent);
+    animation: vl-imggen-drift-1 calc(5400ms * var(--vl-ms)) ease-in-out infinite alternate;
+  }
+
+  .vl-imggen__orb--2 {
+    width: 62%;
+    height: 62%;
+    right: -14%;
+    bottom: -16%;
+    background: color-mix(in srgb, var(--vl-verified) 28%, transparent);
+    animation: vl-imggen-drift-2 calc(6200ms * var(--vl-ms)) ease-in-out infinite alternate;
+  }
+
+  .vl-imggen__orb--3 {
+    width: 48%;
+    height: 48%;
+    top: 28%;
+    left: 34%;
+    background: color-mix(in srgb, var(--vl-accent) 22%, var(--vl-warning) 16%);
+    animation: vl-imggen-drift-3 calc(4800ms * var(--vl-ms)) ease-in-out infinite alternate;
+  }
+
+  .vl-imggen__sweep {
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      color-mix(in srgb, #FFFFFF 36%, transparent) 50%,
+      transparent 65%
+    );
+    transform: translateX(-60%);
+    animation: vl-imggen-sweep calc(2600ms * var(--vl-ms)) var(--vl-ease-out) infinite;
+  }
+
+  [data-vl-color-mode="dark"] .vl-imggen__sweep,
+  [data-color-mode="dark"] .vl-imggen__sweep {
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.11) 50%,
+      transparent 65%
+    );
+  }
+
+  .vl-imggen__center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: calc(100% - 32px);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .vl-imggen--has-prompt .vl-imggen__center {
+    padding-bottom: 48px;
+  }
+
+  .vl-imggen__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: var(--vl-radius-pill);
+    border: 1px solid var(--vl-hairline);
+    background-color: color-mix(in srgb, var(--vl-card) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px -4px rgb(15 18 28 / 0.08);
+    font-size: var(--vl-font-size-xs);
+    font-weight: 500;
+    color: var(--vl-text);
+  }
+
+  .vl-imggen__spark {
+    color: var(--vl-accent);
+    flex-shrink: 0;
+    animation: vl-imggen-spark calc(1800ms * var(--vl-ms)) ease-in-out infinite;
+  }
+
+  .vl-imggen__stage {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vl-imggen__percent {
+    font-family: var(--vl-font-code);
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--vl-accent-text);
+  }
+
+  .vl-imggen__bar {
+    width: min(168px, 70vw);
+    height: 4px;
+    border-radius: var(--vl-radius-pill);
+    background-color: color-mix(in srgb, var(--vl-text) 12%, var(--vl-card));
+    overflow: hidden;
+  }
+
+  .vl-imggen__bar-fill {
+    height: 100%;
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-accent);
+    transition: width var(--vl-dur-3) var(--vl-ease-out);
+  }
+
+  .vl-imggen__bar-fill--indeterminate {
+    width: 42%;
+    animation: vl-imggen-glide calc(1500ms * var(--vl-ms)) ease-in-out infinite;
+  }
+
+  .vl-imggen__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: vl-imggen-reveal calc(560ms * var(--vl-ms)) var(--vl-ease-out) both;
+  }
+
+  .vl-imggen__actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: var(--vl-radius-pill);
+    border: 1px solid var(--vl-hairline);
+    background-color: color-mix(in srgb, var(--vl-card) 84%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: opacity var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-imggen__actions {
+      opacity: 0;
+    }
+
+    .vl-imggen:hover .vl-imggen__actions,
+    .vl-imggen:focus-within .vl-imggen__actions {
+      opacity: 1;
+    }
+  }
+
+  .vl-imggen__idle-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--vl-radius-control);
+    background-color: var(--vl-fill);
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-imggen__idle-text {
+    font-size: var(--vl-font-size-sm);
+    color: var(--vl-text-muted);
+  }
+
+  .vl-imggen__error-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    background-color: var(--vl-danger-soft);
+    color: var(--vl-danger-text);
+  }
+
+  .vl-imggen__error-text {
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+    color: var(--vl-danger-text);
+  }
+
+  .vl-imggen__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--vl-h-sm);
+    padding: 0 14px;
+    border: 1px solid var(--vl-hairline);
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-card);
+    color: var(--vl-text);
+    font-family: inherit;
+    font-size: var(--vl-font-size-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  @media (hover: hover) {
+    .vl-imggen__retry:hover {
+      background-color: var(--vl-fill);
+    }
+  }
+
+  .vl-imggen__retry:active {
+    transform: scale(0.96);
+  }
+
+  .vl-imggen__prompt {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 7px 12px;
+    border-radius: var(--vl-radius-control);
+    border: 1px solid var(--vl-hairline);
+    background-color: color-mix(in srgb, var(--vl-card) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: var(--vl-font-size-xs);
+    color: var(--vl-text-muted);
+    line-height: 1.4;
+  }
+
+  .vl-imggen__prompt-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @keyframes vl-imggen-drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(18%, 14%) scale(1.12); }
+  }
+
+  @keyframes vl-imggen-drift-2 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-16%, -12%) scale(1.1); }
+  }
+
+  @keyframes vl-imggen-drift-3 {
+    from { transform: translate(-6%, 8%) scale(0.96); }
+    to { transform: translate(10%, -10%) scale(1.08); }
+  }
+
+  @keyframes vl-imggen-sweep {
+    0% { transform: translateX(-65%); }
+    100% { transform: translateX(65%); }
+  }
+
+  @keyframes vl-imggen-spark {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.88); }
+  }
+
+  @keyframes vl-imggen-glide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+  }
+
+  @keyframes vl-imggen-reveal {
+    from {
+      opacity: 0.55;
+      filter: blur(16px);
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+  }
+}

@@ -1,0 +1,434 @@
+/* ==========================================================================
+ * vellen-ui docs · Home component showcase: masonry, micro-cards, artwork
+ * Strictly uses --vl-* semantic tokens & var(--vl-ms)-scaled motion durations.
+ * Decorative illustration hues are mixed with --vl-card so they follow dark mode.
+ * ========================================================================== */
+
+/* —— Multi-column masonry of micro-cards —— */
+.showcase-masonry {
+  column-count: 4;
+  column-gap: var(--tray-gap, 12px);
+}
+
+@media (max-width: 1180px) {
+  .showcase-masonry {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .showcase-masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 540px) {
+  .showcase-masonry {
+    column-count: 1;
+  }
+}
+
+.micro-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin: 0 0 var(--tray-gap, 12px);
+  border-radius: var(--vl-radius-card);
+  border: 1px solid var(--vl-hairline);
+  background-color: var(--vl-card);
+  box-shadow: inset 0 1.5px 0 var(--vl-hi);
+  overflow: hidden;
+  animation: micro-card-rise calc(520ms * var(--vl-ms)) var(--vl-ease-out) both;
+  animation-delay: calc(min(var(--card-i, 0), 16) * 28ms * var(--vl-ms));
+}
+
+@keyframes micro-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+.micro-card__inner {
+  padding: 18px;
+}
+
+.micro-card__media {
+  line-height: 0;
+}
+
+.micro-card__media .art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 240;
+}
+
+.micro-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+  margin-bottom: 12px;
+}
+
+.micro-card__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--vl-text-muted);
+}
+
+.micro-card__extra {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* —— Shared micro typography —— */
+.micro-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--vl-text-muted);
+}
+
+.micro-label {
+  font-size: 12.5px;
+  color: var(--vl-text-muted);
+}
+
+.micro-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-metric {
+  margin-top: 2px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vl-text);
+}
+
+.micro-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--vl-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--vl-font-size-md);
+  cursor: pointer;
+}
+
+.micro-sync {
+  display: flex;
+  align-items: center;
+  color: var(--vl-text-muted);
+}
+
+/* —— Product card —— */
+.micro-product__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--vl-text);
+}
+
+.micro-product__meta {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--vl-text-muted);
+}
+
+.micro-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.micro-stars__text {
+  font-size: 12.5px;
+  color: var(--vl-text-muted);
+}
+
+.micro-price {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-fav.is-on {
+  color: var(--vl-accent);
+}
+
+/* —— Avatars (decorative tones, derived from the card color for dark mode) —— */
+.micro-avatar {
+  color: #FFFFFF;
+}
+
+.micro-avatar--blue { background-color: color-mix(in srgb, #4F7CFF 88%, var(--vl-card)); }
+.micro-avatar--amber { background-color: color-mix(in srgb, #F5A524 92%, var(--vl-card)); }
+.micro-avatar--pink { background-color: color-mix(in srgb, #F2668B 90%, var(--vl-card)); }
+.micro-avatar--green { background-color: color-mix(in srgb, #2DB47A 90%, var(--vl-card)); }
+.micro-avatar--violet { background-color: color-mix(in srgb, #9B6BFF 90%, var(--vl-card)); }
+
+/* —— Sign-up card —— */
+.micro-signup__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--vl-radius-control);
+  background-color: var(--vl-accent-soft);
+  color: var(--vl-accent-text);
+}
+
+.micro-signup__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* —— Toolbar & tabs —— */
+.micro-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  color: var(--vl-text-muted);
+}
+
+.micro-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-top: 12px;
+}
+
+/* —— Profile card with soft blurred cover —— */
+.micro-cover {
+  height: 96px;
+  background:
+    radial-gradient(60% 120% at 12% 10%, color-mix(in srgb, #A98BFF 34%, var(--vl-card)) 0%, transparent 70%),
+    radial-gradient(50% 120% at 62% 100%, color-mix(in srgb, #FF7FA3 34%, var(--vl-card)) 0%, transparent 72%),
+    radial-gradient(40% 110% at 96% 0%, color-mix(in srgb, #7FC4FF 40%, var(--vl-card)) 0%, transparent 70%),
+    linear-gradient(90deg, color-mix(in srgb, var(--vl-accent) 8%, var(--vl-card)), color-mix(in srgb, #FF7FA3 10%, var(--vl-card)));
+}
+
+.micro-profile__avatar {
+  position: relative;
+  width: fit-content;
+  margin: -48px 0 -2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background-color: var(--vl-card);
+  line-height: 0;
+}
+
+.micro-profile__status {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #22C55E;
+  box-shadow: 0 0 0 3px var(--vl-card);
+}
+
+.micro-profile__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.micro-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.micro-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.micro-stats dt {
+  font-size: 12px;
+  color: var(--vl-text-muted);
+}
+
+.micro-stats dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-icon-btn.vl-btn--icon {
+  width: var(--vl-h-md);
+  height: var(--vl-h-md);
+  flex-shrink: 0;
+}
+
+/* —— Progress ring —— */
+.micro-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.micro-progress__bars {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ring {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ring__track,
+.ring__bar {
+  fill: none;
+  stroke-width: 11;
+}
+
+.ring__track {
+  stroke: var(--vl-well-2);
+}
+
+.ring__bar {
+  stroke: var(--vl-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--vl-dur-4) var(--vl-ease-out);
+}
+
+.ring__value {
+  position: relative;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— Theme dots —— */
+.micro-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* —— Gallery thumbnails —— */
+.micro-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.micro-gallery__item {
+  padding: 0;
+  border: 0;
+  border-radius: var(--vl-radius-box);
+  overflow: hidden;
+  line-height: 0;
+  cursor: pointer;
+  background: none;
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    box-shadow var(--vl-dur-2) var(--vl-ease-out),
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+}
+
+.micro-gallery__item[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--vl-card), 0 0 0 4px var(--vl-accent);
+}
+
+.micro-gallery__item:active {
+  transform: scale(0.97);
+}
+
+.micro-gallery__item .art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* —— Illustration palette (all token-derived) —— */
+.art-bg-accent { fill: color-mix(in srgb, var(--vl-accent) 12%, var(--vl-card)); }
+.art-blob-accent { fill: color-mix(in srgb, var(--vl-accent) 20%, var(--vl-card)); }
+.art-accent { fill: color-mix(in srgb, var(--vl-accent) 82%, var(--vl-card)); }
+.art-accent-deep { fill: color-mix(in srgb, var(--vl-accent) 70%, var(--vl-text)); stroke: color-mix(in srgb, var(--vl-accent) 70%, var(--vl-text)); }
+.art-coffee { fill: color-mix(in srgb, #6B4226 80%, var(--vl-card)); }
+.art-label { fill: color-mix(in srgb, #FFFFFF 88%, var(--vl-accent)); }
+.art-plate { fill: color-mix(in srgb, var(--vl-text) 4%, var(--vl-card)); }
+.art-plate-rim { fill: color-mix(in srgb, var(--vl-text) 9%, var(--vl-card)); }
+.art-shadow { fill: color-mix(in srgb, var(--vl-accent) 22%, var(--vl-text) 10%); opacity: 0.18; }
+.art-steam {
+  fill: none;
+  stroke: color-mix(in srgb, var(--vl-accent) 30%, var(--vl-card));
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.art-thumb--lamp { --art-hue: #E9A55B; }
+.art-thumb--plant { --art-hue: #3FA56E; }
+.art-thumb--camera { --art-hue: #5A7DFF; }
+.art-thumb__bg { fill: color-mix(in srgb, var(--art-hue) 14%, var(--vl-card)); }
+.art-thumb__blob { fill: color-mix(in srgb, var(--art-hue) 22%, var(--vl-card)); }
+.art-thumb__main { fill: color-mix(in srgb, var(--art-hue) 78%, var(--vl-card)); }
+.art-thumb__ink { fill: color-mix(in srgb, var(--art-hue) 40%, var(--vl-text)); }
+.art-thumb__glow { fill: color-mix(in srgb, #FFD27A 60%, var(--vl-card)); opacity: 0.8; }
+.art-thumb__leaf { fill: color-mix(in srgb, #3FA56E 85%, var(--vl-card)); stroke: color-mix(in srgb, #3FA56E 60%, var(--vl-text)); }
+.art-thumb__leaf2 { fill: color-mix(in srgb, #6CC48F 85%, var(--vl-card)); }
+.art-thumb__lens { fill: color-mix(in srgb, var(--art-hue) 30%, #0B1020); }
+.art-thumb__hi { fill: #FFFFFF; opacity: 0.85; }
+
+@supports (corner-shape: superellipse(1.75)) {
+  .micro-card,
+  .micro-gallery__item {
+    corner-shape: superellipse(1.75);
+  }
+}

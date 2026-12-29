@@ -30,7 +30,7 @@
     height: var(--vl-h-sm);
     padding: 0 11px;
     font-size: var(--vl-font-size-sm);
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     gap: 6px;
   }
 
@@ -38,7 +38,7 @@
     height: var(--vl-h-md);
     padding: 0 14px;
     font-size: var(--vl-font-size-md);
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     gap: 8px;
   }
 

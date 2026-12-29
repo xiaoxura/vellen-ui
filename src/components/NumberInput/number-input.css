@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: stretch;
     height: var(--vl-h-md);
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     border: 1px solid transparent;
     background-color: var(--vl-fill);
     overflow: hidden;

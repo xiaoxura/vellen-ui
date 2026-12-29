@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { SlidingTabs, toast } from 'vellen-ui'
 import { CheckIcon, CopyIcon } from '../../../src/core/icons'
-import { EditorialDeskExample } from './EditorialDeskExample'
-import { ReleaseStudioExample } from './ReleaseStudioExample'
+import { ExampleEmbed } from '../examples/ExamplePages'
 import { Showcase } from './Showcase'
 import { ThemeFoundryExample } from './ThemeFoundryExample'
 
-type StageId = 'components' | 'release' | 'editorial' | 'foundry'
+type StageId = 'components' | 'analytics' | 'mail' | 'shop' | 'foundry'
 
 const STAGES: ReadonlyArray<{ id: StageId; label: string }> = [
   { id: 'components', label: '组件' },
-  { id: 'release', label: '发布台' },
-  { id: 'editorial', label: '阅读室' },
+  { id: 'analytics', label: '数据分析' },
+  { id: 'mail', label: '邮箱' },
+  { id: 'shop', label: '电商' },
   { id: 'foundry', label: '调色工坊' },
 ]
 
@@ -73,8 +73,9 @@ export function Home() {
 
       <section className="home-tray" aria-label="组件与场景预览">
         {stage === 'components' && <Showcase />}
-        {stage === 'release' && <ReleaseStudioExample />}
-        {stage === 'editorial' && <EditorialDeskExample />}
+        {(stage === 'analytics' || stage === 'mail' || stage === 'shop') && (
+          <ExampleEmbed key={stage} slug={stage} />
+        )}
         {stage === 'foundry' && <ThemeFoundryExample />}
       </section>
     </main>

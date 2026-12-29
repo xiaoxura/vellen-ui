@@ -3,6 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    max-width: 100%;
   }
 
   .vl-pin--sm {
@@ -14,10 +15,12 @@
   }
 
   .vl-pin__cell {
+    flex: 0 1 auto;
     width: 44px;
+    min-width: 0;
     height: var(--vl-h-lg);
     padding: 0;
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-box);
     border: 1px solid transparent;
     background-color: var(--vl-fill);
     color: var(--vl-text);

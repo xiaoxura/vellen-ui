@@ -8,7 +8,7 @@
     color: var(--vl-text);
     background-color: var(--vl-fill);
     border: 1px solid transparent;
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
@@ -17,7 +17,7 @@
 
   .vl-input {
     height: var(--vl-h-md);
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .vl-input--sm {
@@ -40,6 +40,7 @@
   .vl-textarea {
     min-height: 92px;
     padding: 11px 14px;
+    border-radius: var(--vl-radius-box);
     line-height: var(--vl-leading-ui, 1.5);
     resize: vertical;
   }
@@ -101,8 +102,8 @@
     gap: 8px;
     width: 100%;
     height: var(--vl-h-md);
-    padding: 0 12px;
-    border-radius: var(--vl-radius-control);
+    padding: 0 14px;
+    border-radius: var(--vl-radius-field);
     border: 1px solid transparent;
     background-color: var(--vl-fill);
     color: var(--vl-text);

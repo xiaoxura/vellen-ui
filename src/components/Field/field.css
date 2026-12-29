@@ -51,7 +51,7 @@
   .vl-field__label {
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-sm);
-    font-weight: 500;
+    font-weight: 600;
     color: var(--vl-text);
     line-height: 1.35;
   }
@@ -68,7 +68,7 @@
 
   .vl-field__desc {
     margin: 0;
-    font-size: var(--vl-font-size-xs);
+    font-size: var(--vl-font-size-sm);
     line-height: 1.45;
     color: var(--vl-text-muted);
   }

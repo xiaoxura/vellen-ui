@@ -1,104 +1,159 @@
 @layer components {
   .vl-toast-viewport {
     position: fixed;
-    top: 16px;
+    top: 18px;
     left: 50%;
     transform: translateX(-50%);
     z-index: var(--vl-z-toast);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
     max-width: min(460px, calc(100vw - 32px));
     pointer-events: none;
   }
 
+  .vl-toast-slot {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    pointer-events: none;
+    will-change: transform;
+  }
+
   .vl-toast {
     pointer-events: auto;
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
     width: fit-content;
     max-width: 100%;
-    min-width: min(240px, 100%);
-    padding: 11px 16px;
-    border-radius: var(--vl-radius-card);
-    border: 1px solid var(--vl-border);
+    min-width: min(260px, 100%);
+    padding: 10px 12px 10px 11px;
+    border-radius: 20px;
+    border: 1px solid var(--vl-hairline);
     background-color: var(--vl-card-elevated);
     color: var(--vl-text);
     font-family: var(--vl-font-ui);
-    font-size: var(--vl-font-size-sm);
-    line-height: 1.45;
-    backdrop-filter: blur(12px);
-    box-shadow: var(--vl-shadow-toast);
+    font-size: var(--vl-font-size-md);
+    line-height: 1.4;
+    box-shadow: inset 0 1.5px 0 var(--vl-hi), var(--vl-shadow-toast);
+    will-change: transform, opacity;
   }
 
   .vl-toast--enter {
-    animation: vl-toast-in var(--vl-spring-soft-dur) var(--vl-spring-soft) forwards;
+    animation:
+      vl-toast-in var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy) both,
+      vl-toast-in-fade calc(140ms * var(--vl-ms)) var(--vl-ease-out) both;
   }
 
   .vl-toast--exit {
-    animation: vl-toast-out var(--vl-dur-2) var(--vl-ease-in) forwards;
-  }
-
-  .vl-toast--success {
-    border-color: color-mix(in srgb, var(--vl-verified) 20%, var(--vl-border));
-    background-color: color-mix(in srgb, var(--vl-verified) 6%, var(--vl-card-elevated));
-  }
-
-  .vl-toast--info {
-    border-color: color-mix(in srgb, var(--vl-accent) 20%, var(--vl-border));
-    background-color: color-mix(in srgb, var(--vl-accent) 6%, var(--vl-card-elevated));
-  }
-
-  .vl-toast--warning {
-    border-color: color-mix(in srgb, var(--vl-warning) 22%, var(--vl-border));
-    background-color: color-mix(in srgb, var(--vl-warning) 7%, var(--vl-card-elevated));
-  }
-
-  .vl-toast--error {
-    border-color: color-mix(in srgb, var(--vl-danger) 22%, var(--vl-border));
-    background-color: color-mix(in srgb, var(--vl-danger) 6%, var(--vl-card-elevated));
+    pointer-events: none;
+    animation: vl-toast-out calc(180ms * var(--vl-ms)) var(--vl-ease-in) forwards;
   }
 
   .vl-toast__icon {
-    display: inline-flex;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    margin-top: 2px;
-    animation: vl-toast-icon-pop var(--vl-spring-snappy-dur) var(--vl-spring-snappy) calc(40ms * var(--vl-ms)) both;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    animation: vl-toast-icon-pop var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy) calc(80ms * var(--vl-ms)) both;
   }
 
-  .vl-toast--success .vl-toast__icon { color: var(--vl-verified-text); }
-  .vl-toast--info .vl-toast__icon { color: var(--vl-accent-text); }
-  .vl-toast--warning .vl-toast__icon { color: var(--vl-warning-text); }
-  .vl-toast--error .vl-toast__icon { color: var(--vl-danger-text); }
+  .vl-toast--success .vl-toast__icon {
+    background-color: var(--vl-verified-soft);
+    color: var(--vl-verified-text);
+  }
+
+  .vl-toast--info .vl-toast__icon {
+    background-color: var(--vl-accent-soft);
+    color: var(--vl-accent-text);
+  }
+
+  .vl-toast--warning .vl-toast__icon {
+    background-color: var(--vl-warning-soft);
+    color: var(--vl-warning-text);
+  }
+
+  .vl-toast--error .vl-toast__icon {
+    background-color: var(--vl-danger-soft);
+    color: var(--vl-danger-text);
+  }
+
+  .vl-toast__glyph {
+    display: block;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .vl-toast__glyph path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: vl-toast-glyph-draw calc(260ms * var(--vl-ms)) var(--vl-ease-out) calc(170ms * var(--vl-ms)) forwards;
+  }
+
+  .vl-toast__glyph path + path {
+    animation-delay: calc(250ms * var(--vl-ms));
+  }
+
+  [data-vl-motion="reduced"] .vl-toast__glyph path,
+  [data-motion="reduced"] .vl-toast__glyph path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-vl-motion="full"]):not([data-motion="full"]) .vl-toast__glyph path {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
 
   .vl-toast__message {
     flex: 1 1 auto;
     min-width: 0;
-    font-weight: 500;
+    font-weight: 550;
     overflow-wrap: anywhere;
   }
 
   .vl-toast__action {
     flex-shrink: 0;
-    padding: 2px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 11px;
     border: 0;
-    border-radius: var(--vl-radius-xs);
-    background: transparent;
-    color: var(--vl-accent-text);
+    border-radius: var(--vl-radius-pill);
+    background-color: color-mix(in srgb, var(--vl-text) 7%, transparent);
+    color: var(--vl-text);
     font-family: var(--vl-font-ui);
     font-size: var(--vl-font-size-xs);
     font-weight: 600;
+    line-height: 1;
     cursor: pointer;
     white-space: nowrap;
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
   }
 
   @media (hover: hover) {
     .vl-toast__action:hover {
-      text-decoration: underline;
+      background-color: color-mix(in srgb, var(--vl-text) 12%, transparent);
     }
+  }
+
+  .vl-toast__action:active {
+    transform: scale(0.95);
   }
 
   .vl-toast__close {
@@ -106,9 +161,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
-    margin-right: -4px;
+    width: 28px;
+    height: 28px;
+    margin-right: -2px;
     padding: 0;
     border: 0;
     border-radius: var(--vl-radius-pill);
@@ -116,8 +171,13 @@
     color: var(--vl-text-muted);
     cursor: pointer;
     transition:
-      color var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-toast__action + .vl-toast__close {
+    margin-left: -4px;
   }
 
   @media (hover: hover) {
@@ -125,5 +185,9 @@
       color: var(--vl-text);
       background-color: var(--vl-hover);
     }
+  }
+
+  .vl-toast__close:active {
+    transform: scale(0.92);
   }
 }

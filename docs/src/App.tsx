@@ -3,6 +3,7 @@ import { Button, ConfirmViewport, Drawer, SlidingNav, ToastViewport } from 'vell
 import { SiteHeader } from './chrome'
 import { DocNavContext } from './doc/DocKit'
 import { Gallery } from './gallery/Gallery'
+import { ExamplePage, ExamplesIndex } from './examples/ExamplePages'
 import { Home } from './home/Home'
 import { DOC_GROUPS, DOC_PAGES } from './pages/registry'
 import { href, useRoutePath } from './router'
@@ -15,7 +16,7 @@ function SidebarList({
   onNavigate?: () => void
 }) {
   return (
-    <SlidingNav className="docs-sidebar__nav" aria-label="文档导航">
+    <SlidingNav className="docs-sidebar__nav" pillVariant="raised" aria-label="文档导航">
       {DOC_GROUPS.map((group) => {
         const items = DOC_PAGES.filter((p) => p.group === group)
         if (items.length === 0) return null
@@ -99,6 +100,10 @@ export function App() {
         <Home />
       ) : path === '/components' ? (
         <Gallery />
+      ) : path === '/examples' ? (
+        <ExamplesIndex />
+      ) : path.startsWith('/examples/') ? (
+        <ExamplePage slug={path.slice('/examples/'.length)} />
       ) : (
         <DocsLayout path={path} />
       )}

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useState } from 'react'
 import {
   Button,
@@ -29,7 +30,7 @@ const BUTTON_PROPS: PropRow[] = [
     name: 'pill',
     type: 'boolean',
     default: 'false',
-    description: '是否使用胶囊圆角（9999px）。',
+    description: '强制使用胶囊圆角（9999px）。默认圆角由 --vl-radius-field 决定，默认已是胶囊；把该变量改成固定值后，可用 pill 让个别按钮保持胶囊。',
   },
   {
     name: 'loading',
@@ -144,26 +145,28 @@ export function ButtonDocPage() {
 
       <DocSection
         title="尺寸"
-        description="提供 xs、sm、md、lg 四档高度，开启 pill 可切换为胶囊圆角。"
+        description="提供 xs、sm、md、lg 四档高度。默认是胶囊圆角，把 --vl-radius-field 改成固定值就能换回圆角矩形。"
       >
         <Demo
           code={`<Button size="xs">小号 xs</Button>
 <Button size="sm">紧凑 sm</Button>
 <Button size="md">默认 md</Button>
 <Button size="lg">大号 lg</Button>
-<Button variant="accent" pill>胶囊按钮</Button>`}
+<Button variant="accent" style={{ '--vl-radius-field': '12px' }}>圆角矩形</Button>`}
         >
           <Button size="xs" variant="secondary">小号 xs</Button>
           <Button size="sm" variant="secondary">紧凑 sm</Button>
           <Button size="md" variant="primary">默认 md</Button>
           <Button size="lg" variant="primary">大号 lg</Button>
-          <Button size="md" variant="accent" pill>胶囊按钮</Button>
+          <Button size="md" variant="accent" style={{ '--vl-radius-field': '12px' } as React.CSSProperties}>
+            圆角矩形
+          </Button>
         </Demo>
       </DocSection>
 
       <DocSection
         title="图标"
-        description="支持前置图标、后置箭头、方形或圆形纯图标按钮，以及传入 href 渲染为链接。"
+        description="支持前置图标、后置箭头、圆形纯图标按钮，以及传入 href 渲染为链接。"
       >
         <Demo
           code={`<Button variant="secondary" leading={<UploadCloudIcon size={15} />}>上传文件</Button>

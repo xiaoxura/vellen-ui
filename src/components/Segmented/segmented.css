@@ -4,7 +4,7 @@
     display: inline-flex;
     align-items: center;
     padding: 4px;
-    border-radius: calc(var(--vl-radius-control) + 2px);
+    border-radius: var(--vl-radius-field);
     background-color: var(--vl-fill);
     border: 0;
     isolation: isolate;
@@ -31,7 +31,7 @@
     bottom: 4px;
     left: 0;
     z-index: 0;
-    border-radius: calc(var(--vl-radius-control) - 2px);
+    border-radius: var(--vl-radius-field);
     background-color: var(--vl-card);
     border: 0;
     box-shadow:
@@ -62,7 +62,7 @@
     height: var(--vl-h-sm);
     padding: 0 14px;
     border: 0;
-    border-radius: calc(var(--vl-radius-control) - 2px);
+    border-radius: var(--vl-radius-field);
     background: transparent;
     color: var(--vl-text-muted);
     font-family: var(--vl-font-ui);

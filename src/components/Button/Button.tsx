@@ -16,7 +16,7 @@ export type ButtonStatus = 'idle' | 'loading' | 'success' | 'error'
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
-  /** Render with full capsule pill corners (9999px). Default: false. */
+  /** Force capsule corners (9999px) even when --vl-radius-field is overridden to a fixed length. Default: false. */
   pill?: boolean
   /** Shorthand for loading state (sets aria-busy and prevents clicks). */
   loading?: boolean

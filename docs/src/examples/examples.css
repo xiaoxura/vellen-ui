@@ -1,0 +1,394 @@
+/* ==========================================================================
+ * vellen-ui docs · Shared shell for full example apps (analytics / mail / shop)
+ * Every example renders inside `.app-shell`. The container decides the height:
+ * the home tray embed uses a fixed height, the /examples/:slug page fills the
+ * viewport. Only --vl-* tokens; motion is scaled by var(--vl-ms).
+ * ========================================================================== */
+
+.app-shell {
+  --app-sidebar-w: 220px;
+  display: grid;
+  grid-template-columns: var(--app-sidebar-w) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--vl-radius-card);
+  border: 1px solid var(--vl-hairline);
+  background-color: var(--vl-bg);
+  color: var(--vl-text);
+  font-size: var(--vl-font-size-md);
+}
+
+.app-shell--no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+/* —— Sidebar —— */
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  min-width: 0;
+  padding: 14px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--vl-hairline);
+  background-color: color-mix(in srgb, var(--vl-text) 2%, var(--vl-bg));
+}
+
+[data-vl-color-mode="dark"] .app-sidebar,
+[data-color-mode="dark"] .app-sidebar {
+  background-color: var(--vl-surface);
+}
+
+@media (max-width: 860px) {
+  .app-sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--vl-hairline);
+  }
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.app-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background-color: var(--vl-accent);
+  color: var(--vl-accent-fg);
+}
+
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (max-width: 860px) {
+  .app-nav {
+    flex-direction: row;
+  }
+}
+
+.app-nav__label {
+  padding: 8px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vl-text-subtle);
+}
+
+@media (max-width: 860px) {
+  .app-nav__label {
+    display: none;
+  }
+}
+
+.app-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--vl-radius-control);
+  background: transparent;
+  color: var(--vl-text-muted);
+  font-family: var(--vl-font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--vl-dur-1) var(--vl-ease-out),
+    color var(--vl-dur-1) var(--vl-ease-out),
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+}
+
+.app-nav__item:active {
+  transform: scale(0.985);
+}
+
+.app-nav__item svg {
+  flex-shrink: 0;
+}
+
+.app-nav__item > .app-nav__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vl-text-subtle);
+}
+
+@media (hover: hover) {
+  .app-nav__item:hover:not([aria-current="page"]) {
+    color: var(--vl-text);
+  }
+
+  .app-nav:not([data-hover-enabled="true"]) .app-nav__item:hover:not([aria-current="page"]) {
+    background-color: var(--vl-hover);
+  }
+}
+
+.app-nav__item[aria-current="page"] {
+  color: var(--vl-text);
+  font-weight: 600;
+}
+
+.app-nav:not([data-ready="true"]) .app-nav__item[aria-current="page"] {
+  background-color: var(--vl-card-elevated);
+  box-shadow: inset 0 0 0 1px var(--vl-hairline);
+}
+
+/* —— Main column —— */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.app-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--vl-hairline);
+  background-color: var(--vl-card);
+}
+
+.app-topbar__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.app-topbar__sub {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--vl-text-muted);
+}
+
+.app-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+}
+
+/* —— Reusable panels inside apps —— */
+.app-panel {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--vl-radius-card);
+  border: 1px solid var(--vl-hairline);
+  background-color: var(--vl-card);
+  box-shadow: inset 0 1.5px 0 var(--vl-hi);
+}
+
+.app-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.app-panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.app-muted {
+  color: var(--vl-text-muted);
+  font-size: 13px;
+}
+
+.app-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— Frames that host an app —— */
+.app-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 760px;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .app-embed {
+    height: 720px;
+  }
+}
+
+.app-embed__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  padding-left: 6px;
+}
+
+.app-embed__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-embed__body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.app-page {
+  box-sizing: border-box;
+  max-width: 1440px;
+  height: calc(100dvh - 64px);
+  min-height: 560px;
+  margin: 0 auto;
+  padding: 4px clamp(12px, 2vw, 24px) 20px;
+}
+
+@supports (corner-shape: superellipse(1.75)) {
+  .app-shell,
+  .app-panel {
+    corner-shape: superellipse(1.75);
+  }
+}
+
+/* —— /examples index & page bar —— */
+.examples-lead {
+  max-width: 640px;
+  margin: -6px 0 24px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--vl-text-muted);
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+
+.examples-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--vl-radius-card);
+  border: 1px solid var(--vl-hairline);
+  background-color: var(--vl-card);
+  box-shadow: inset 0 1.5px 0 var(--vl-hi);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--vl-dur-2) var(--vl-ease-out),
+    transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+}
+
+@media (hover: hover) {
+  .examples-card:hover {
+    border-color: var(--vl-border-strong);
+    transform: translateY(-2px);
+  }
+}
+
+.examples-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.examples-card__arrow {
+  color: var(--vl-text-subtle);
+}
+
+.examples-card__title {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.examples-card__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--vl-text-muted);
+}
+
+.examples-page-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 10px;
+}
+
+.examples-back {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--vl-radius-pill);
+  background-color: var(--vl-fill);
+  color: var(--vl-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.examples-page-bar__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.app-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-page__body {
+  flex: 1 1 auto;
+  min-height: 0;
+}

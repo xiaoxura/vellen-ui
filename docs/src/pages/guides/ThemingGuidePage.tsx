@@ -55,9 +55,9 @@ const DENSITY_SPEC = [
     compact: '26px / 30px / 36px / 42px',
   },
   {
-    metric: '圆角阶梯 (--vl-radius-control/card/panel)',
-    comfortable: '12px / 18px / 22px',
-    compact: '10px / 14px / 18px',
+    metric: '圆角阶梯 (--vl-radius-field/control/card/panel)',
+    comfortable: '胶囊 / 12px / 22px / 26px',
+    compact: '胶囊 / 10px / 16px / 18px',
   },
   {
     metric: '卡片与表头内边距',

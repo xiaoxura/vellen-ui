@@ -6,22 +6,24 @@ import { VellenProvider } from 'vellen-ui'
 import { App } from './App'
 import { SiteHeader } from './chrome'
 import { Demo, DocNavContext, DocPage, PropsTable } from './doc/DocKit'
+import { ExamplePage, ExamplesIndex } from './examples/ExamplePages'
+import { EXAMPLES } from './examples/registry'
 import { Gallery } from './gallery/Gallery'
 import { GALLERY_PREVIEWS } from './gallery/galleryPreviews'
 import { Home } from './home/Home'
 import { DOC_GROUPS, DOC_PAGES } from './pages/registry'
 import { LEGACY_ROUTE_REDIRECTS, resolveRoutePath } from './router'
 
-describe('docs site architecture, routing & 50-page suite', () => {
-  it('registers 50 distinct pages across 7 groups and maps all 47 component gallery previews', () => {
-    expect(DOC_GROUPS).toHaveLength(7)
-    expect(DOC_PAGES).toHaveLength(50)
+describe('docs site architecture, routing & 57-page suite', () => {
+  it('registers 57 distinct pages across 8 groups and maps all 54 component gallery previews', () => {
+    expect(DOC_GROUPS).toHaveLength(8)
+    expect(DOC_PAGES).toHaveLength(57)
 
     const uniquePaths = new Set(DOC_PAGES.map((p) => p.path))
-    expect(uniquePaths.size).toBe(50)
+    expect(uniquePaths.size).toBe(57)
 
     const componentPages = DOC_PAGES.filter((p) => p.group !== '开始')
-    expect(componentPages).toHaveLength(47)
+    expect(componentPages).toHaveLength(54)
     for (const page of componentPages) {
       expect(typeof GALLERY_PREVIEWS[page.path]).toBe('function')
     }
@@ -66,6 +68,9 @@ describe('docs site architecture, routing & 50-page suite', () => {
     const siteCss = readFileSync(resolve(__dirname, 'site.css'), 'utf8')
     const docCss = readFileSync(resolve(__dirname, 'doc/doc.css'), 'utf8')
     const homeCss = readFileSync(resolve(__dirname, 'home/home.css'), 'utf8')
+    const showcaseCss = readFileSync(resolve(__dirname, 'home/showcase.css'), 'utf8')
+    const exampleCss = ['examples/examples.css', 'examples/analytics/analytics.css', 'examples/mail/mail.css', 'examples/shop/shop.css']
+      .map((f) => readFileSync(resolve(__dirname, f), 'utf8'))
 
     const sidebarIdx = siteCss.indexOf('.docs-sidebar {')
     const hideDesktopIdx = siteCss.indexOf('.docs-sidebar.docs-sidebar--desktop')
@@ -80,7 +85,7 @@ describe('docs site architecture, routing & 50-page suite', () => {
     expect(siteCss).toContain('@media (max-width: 520px)')
     expect(siteCss).toContain('white-space: nowrap;')
 
-    for (const css of [siteCss, docCss, homeCss]) {
+    for (const css of [siteCss, docCss, homeCss, showcaseCss, ...exampleCss]) {
       expect(css).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
       expect(css).not.toContain('!important')
       // Every :hover rule in docs stylesheets must be guarded inside @media (hover: hover)
@@ -91,7 +96,7 @@ describe('docs site architecture, routing & 50-page suite', () => {
     }
     expect(docCss).toContain('.demo-stage > *')
     expect(docCss).toContain('color: var(--vl-danger-text);')
-    expect(homeCss).toContain('column-count: 4;')
+    expect(showcaseCss).toContain('column-count: 4;')
     expect(homeCss).toContain('color: var(--vl-verified-text);')
   })
 
@@ -137,30 +142,57 @@ describe('docs site architecture, routing & 50-page suite', () => {
     docView.unmount()
   })
 
-  it('renders Home 4-column micro-card masonry and switches cleanly across all 4 tabs', () => {
+  it('renders Home micro-card masonry and switches cleanly across all 4 tabs', () => {
     const view = render(
       <VellenProvider>
         <Home />
       </VellenProvider>,
     )
 
-    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(16)
-    expect(screen.getByText('个人名片')).toBeInTheDocument()
-    expect(screen.getByText('本月收入')).toBeInTheDocument()
-    expect(screen.getByText('圆点颜色')).toBeInTheDocument()
+    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(26)
+    expect(view.container.querySelectorAll('.micro-card--media')).toHaveLength(2)
+    expect(screen.getByText('林夏')).toBeInTheDocument()
+    expect(screen.getByText('净收入')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: '切换站点主题色' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '存储空间 72%' })).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('tab', { name: '发布台' }))
-    expect(screen.getByText('版本发布台')).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('tab', { name: '阅读室' }))
-    expect(screen.getByText('排版阅读室')).toBeInTheDocument()
+    for (const [tab, title] of [['数据分析', '数据分析看板'], ['邮箱', '邮箱'], ['电商', '电商商城']] as const) {
+      fireEvent.click(screen.getByRole('tab', { name: tab }))
+      expect(view.container.querySelector('.app-embed__title')?.textContent).toBe(title)
+      expect(view.container.querySelector('.app-embed .app-shell')).not.toBeNull()
+      expect(screen.getByRole('link', { name: /全屏打开/ })).toHaveAttribute('href', expect.stringContaining('#/examples/'))
+    }
 
     fireEvent.click(screen.getByRole('tab', { name: '调色工坊' }))
     expect(screen.getByText('主题调色工坊')).toBeInTheDocument()
     view.unmount()
   })
 
-  it('renders Component Gallery and all 50 individual documentation pages cleanly', () => {
+  it('renders the examples index and every example app page', () => {
+    const index = render(
+      <VellenProvider>
+        <ExamplesIndex />
+      </VellenProvider>,
+    )
+    expect(screen.getByText('示例应用')).toBeInTheDocument()
+    expect(index.container.querySelectorAll('.examples-card')).toHaveLength(EXAMPLES.length)
+    index.unmount()
+
+    for (const ex of EXAMPLES) {
+      const view = render(
+        <VellenProvider>
+          <ExamplePage slug={ex.slug} />
+        </VellenProvider>,
+      )
+      expect(view.container.querySelector('.examples-page-bar__title')?.textContent).toBe(ex.title)
+      if (ex.kind === 'full') {
+        expect(view.container.querySelector('.app-page .app-shell')).not.toBeNull()
+      }
+      view.unmount()
+    }
+  })
+
+  it('renders Component Gallery and all 57 individual documentation pages cleanly', () => {
     const gallery = render(
       <VellenProvider>
         <Gallery />

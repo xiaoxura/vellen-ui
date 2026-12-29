@@ -4,7 +4,7 @@
  * ========================================================================== */
 
 .home-main {
-  max-width: 1380px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 12px clamp(16px, 3vw, 36px) 84px;
   display: flex;
@@ -113,12 +113,14 @@
   color: var(--vl-verified-text);
 }
 
-/* —— Warm 28px Outer Tray —— */
+/* —— Outer Tray: soft fill + hairline + top highlight, concentric with cards —— */
 .home-tray {
-  padding: 20px;
+  --tray-gap: 12px;
+  padding: var(--tray-gap);
   min-width: 0;
-  border-radius: 28px;
-  background-color: color-mix(in srgb, var(--vl-text) 2.4%, var(--vl-bg));
+  border-radius: calc(var(--vl-radius-card) + var(--tray-gap));
+  background-color: color-mix(in srgb, var(--vl-text) 2.6%, var(--vl-bg));
+  box-shadow: inset 0 0 0 1px var(--vl-hairline), inset 0 1.5px 0 var(--vl-hi);
 }
 
 [data-vl-color-mode="dark"] .home-tray,
@@ -128,113 +130,8 @@
 
 @media (max-width: 540px) {
   .home-tray {
-    padding: 12px;
-    border-radius: 22px;
+    --tray-gap: 8px;
   }
-}
-
-/* —— 4-Column 16 Curated Micro-Cards Masonry —— */
-.showcase-masonry {
-  column-count: 4;
-  column-gap: 16px;
-}
-
-@media (max-width: 1180px) {
-  .showcase-masonry {
-    column-count: 3;
-  }
-}
-
-@media (max-width: 860px) {
-  .showcase-masonry {
-    column-count: 2;
-  }
-}
-
-@media (max-width: 540px) {
-  .showcase-masonry {
-    column-count: 1;
-  }
-}
-
-.micro-card {
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  display: inline-block;
-  vertical-align: top;
-  width: 100%;
-  margin: 0 0 16px;
-  padding: 20px;
-  border-radius: var(--vl-radius-card);
-  border: 1px solid var(--vl-border);
-  background-color: var(--vl-card);
-  box-shadow: var(--vl-shadow-card);
-}
-
-.micro-card__title {
-  margin: 0 0 14px;
-  font-size: 13.5px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--vl-text);
-}
-
-.micro-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.micro-profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.micro-metric {
-  font-family: var(--vl-font-code);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--vl-text);
-}
-
-.micro-soft-row {
-  padding: 8px 12px;
-  border-radius: var(--vl-radius-control);
-  background-color: var(--vl-fill);
-  display: flex;
-  align-items: center;
-}
-
-.micro-dots {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.micro-color-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 28px;
-  padding: 0 11px;
-  border-radius: 9999px;
-  background-color: var(--vl-fill);
-  color: var(--vl-text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.micro-color-pill__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
-  flex-shrink: 0;
 }
 
 /* —— Shared Scene Frame (Release / Editorial / Foundry) —— */
@@ -437,7 +334,6 @@
 
 @supports (corner-shape: superellipse(1.75)) {
   .home-tray,
-  .micro-card,
   .ex-frame,
   .editorial-sheet,
   .foundry-preview-box {

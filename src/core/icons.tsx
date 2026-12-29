@@ -283,3 +283,66 @@ export function DensityIcon({ size = 15, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function StarIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} fill="currentColor" stroke="none" {...props}>
+      <path d="M12 2.9c.4 0 .8.2 1 .6l2.3 4.7 5.1.8c.9.1 1.3 1.2.6 1.9l-3.7 3.6.9 5.1c.2.9-.8 1.6-1.6 1.2L12 18.3l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.1L3 10.9c-.7-.7-.3-1.8.6-1.9l5.1-.8L11 3.5c.2-.4.6-.6 1-.6Z" />
+    </svg>
+  )
+}
+
+export function SparklesIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} strokeWidth={1.85} {...props}>
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+      <path d="M19 3v3M20.5 4.5h-3M5 17v2.5M6.25 18.25h-2.5" />
+    </svg>
+  )
+}
+
+export function ArrowUpIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} strokeWidth={2.2} {...props}>
+      <path d="M12 19V5" />
+      <path d="m6 11 6-6 6 6" />
+    </svg>
+  )
+}
+
+export function StopIcon({ size = 13, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} fill="currentColor" stroke="none" {...props}>
+      <rect x="6" y="6" width="12" height="12" rx="3" />
+    </svg>
+  )
+}
+
+export function TerminalIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} strokeWidth={1.9} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="m7 9 3 3-3 3" />
+      <path d="M13 15h4" />
+    </svg>
+  )
+}
+
+export function ImageSparkIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} strokeWidth={1.75} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="3.5" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="m4 17.5 5-4.5 3.5 3.2 2.5-2.2L20 18.5" />
+    </svg>
+  )
+}
+
+export function RefreshIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...svgDefaults(size)} strokeWidth={1.9} {...props}>
+      <path d="M20 11a8 8 0 1 0 2 5.3" />
+      <path d="M20 4v7h-7" />
+    </svg>
+  )
+}

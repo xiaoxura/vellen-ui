@@ -54,7 +54,15 @@ export {
 
 export { Tabs, type TabItem, type TabsProps } from './components/Tabs/Tabs'
 
-export { SlidingNav, type SlidingNavProps } from './components/SlidingNav/SlidingNav'
+export {
+  NavGroup,
+  NavItem,
+  SlidingNav,
+  type NavGroupProps,
+  type NavItemProps,
+  type SlidingNavPillVariant,
+  type SlidingNavProps,
+} from './components/SlidingNav/SlidingNav'
 export {
   SlidingTabs,
   type SlidingTabsPillVariant,
@@ -93,6 +101,8 @@ export { CodeBlock, type CodeBlockProps } from './components/CodeBlock/CodeBlock
 export { Tooltip, type TooltipProps, type TooltipSide } from './components/Tooltip/Tooltip'
 
 export { Slider, type SliderProps } from './components/Slider/Slider'
+
+export { Rating, type RatingProps, type RatingSize } from './components/Rating/Rating'
 
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination'
 
@@ -213,3 +223,41 @@ export {
   type ToastOptions,
   type ToastType,
 } from './components/Toast/Toast'
+
+export {
+  Thinking,
+  type ThinkingProps,
+  type ThinkingStatus,
+  type ThinkingVariant,
+} from './components/Thinking/Thinking'
+
+export {
+  ImageGeneration,
+  type ImageGenerationProps,
+  type ImageGenerationStatus,
+} from './components/ImageGeneration/ImageGeneration'
+
+export {
+  PromptInput,
+  type PromptInputProps,
+} from './components/PromptInput/PromptInput'
+
+export {
+  ToolCall,
+  type ToolCallProps,
+  type ToolCallStatus,
+} from './components/ToolCall/ToolCall'
+
+export {
+  StreamingText,
+  type StreamingTextCursor,
+  type StreamingTextProps,
+} from './components/StreamingText/StreamingText'
+
+export {
+  SuggestionChips,
+  type SuggestionChipsLayout,
+  type SuggestionChipsProps,
+  type SuggestionChipsSize,
+  type SuggestionItem,
+} from './components/SuggestionChips/SuggestionChips'

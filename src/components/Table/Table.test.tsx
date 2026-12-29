@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { Table, type TableColumn } from './Table'
@@ -291,5 +291,65 @@ describe('Table', () => {
     recoveredRow.focus()
     await user.keyboard('{Enter}')
     expect(onRowClick).toHaveBeenCalledWith(SAMPLE_ROWS[0], 0)
+  })
+
+  it('tracks hovered rows with a sliding highlight backdrop and hides on pointer leave', () => {
+    const { container } = render(
+      <Table columns={COLUMNS} data={SAMPLE_ROWS} rowKey={(r) => r.id} />,
+    )
+
+    const table = container.querySelector('table') as HTMLTableElement
+    const tbody = table.querySelector('tbody') as HTMLTableSectionElement
+    const rows = Array.from(tbody.querySelectorAll('tr'))
+
+    vi.spyOn(table, 'getBoundingClientRect').mockReturnValue({
+      top: 100,
+      bottom: 300,
+      left: 0,
+      right: 500,
+      width: 500,
+      height: 200,
+      x: 0,
+      y: 100,
+      toJSON: () => ({}),
+    })
+    rows.forEach((row, index) => {
+      vi.spyOn(row, 'getBoundingClientRect').mockReturnValue({
+        top: 140 + index * 48,
+        bottom: 188 + index * 48,
+        left: 0,
+        right: 500,
+        width: 500,
+        height: 48,
+        x: 0,
+        y: 140 + index * 48,
+        toJSON: () => ({}),
+      })
+    })
+
+    expect(table).toHaveAttribute('data-hl-ready', 'true')
+    expect(table).not.toHaveAttribute('data-hl')
+
+    // Touch pointer should not stick hover highlight (define pointerType for jsdom)
+    const touchOver = new MouseEvent('pointerover', { bubbles: true })
+    Object.defineProperty(touchOver, 'pointerType', { value: 'touch' })
+    fireEvent(rows[0], touchOver)
+    expect(table).not.toHaveAttribute('data-hl')
+
+    // Mouse hover row 1 -> positions at y=40, h=48
+    fireEvent.pointerOver(rows[0], { pointerType: 'mouse' })
+    expect(table).toHaveAttribute('data-hl', 'true')
+    expect(table.style.getPropertyValue('--vl-hl-y')).toBe('40px')
+    expect(table.style.getPropertyValue('--vl-hl-h')).toBe('48px')
+
+    // Move to row 2 -> smoothly updates y=88
+    fireEvent.pointerOver(rows[1], { pointerType: 'mouse' })
+    expect(table).toHaveAttribute('data-hl', 'true')
+    expect(table.style.getPropertyValue('--vl-hl-y')).toBe('88px')
+    expect(table.style.getPropertyValue('--vl-hl-h')).toBe('48px')
+
+    // Leave tbody -> clears data-hl
+    fireEvent.pointerLeave(tbody)
+    expect(table).not.toHaveAttribute('data-hl')
   })
 })

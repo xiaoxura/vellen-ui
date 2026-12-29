@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cx } from '../../core/cx'
 import { InboxIcon, SortIcon } from '../../core/icons'
 import { Checkbox } from '../Selection/Selection'
@@ -175,6 +175,91 @@ function TableInner<T>(
   const wrapStyle: React.CSSProperties | undefined =
     maxHeight !== undefined ? { maxHeight, overflowY: 'auto', ...style } : style
 
+  /* —— Sliding row hover / focus highlight backdrop —— */
+  const tableElRef = useRef<HTMLTableElement | null>(null)
+  const tbodyElRef = useRef<HTMLTableSectionElement | null>(null)
+  const hlActiveRef = useRef(false)
+  const hlRowRef = useRef<HTMLTableRowElement | null>(null)
+
+  const setTableRef = useCallback(
+    (node: HTMLTableElement | null) => {
+      tableElRef.current = node
+      if (typeof forwardedRef === 'function') forwardedRef(node)
+      else if (forwardedRef) {
+        ;(forwardedRef as React.MutableRefObject<HTMLTableElement | null>).current = node
+      }
+    },
+    [forwardedRef],
+  )
+
+  const hideHighlight = useCallback(() => {
+    const table = tableElRef.current
+    hlActiveRef.current = false
+    hlRowRef.current = null
+    if (!table) return
+    delete table.dataset.hl
+    delete table.dataset.hlJump
+  }, [])
+
+  const moveHighlightToRow = useCallback((tr: HTMLTableRowElement | null) => {
+    const table = tableElRef.current
+    const tbody = tbodyElRef.current
+    if (!table || !tbody || !tr || !tbody.contains(tr)) {
+      hideHighlight()
+      return
+    }
+    if (tr.dataset.empty === 'true' || tr.classList.contains('vl-table__skeleton-row')) {
+      hideHighlight()
+      return
+    }
+    const tableRect = table.getBoundingClientRect()
+    const rowRect = tr.getBoundingClientRect()
+    const y = rowRect.height > 0 ? rowRect.top - tableRect.top : tr.offsetTop
+    const h = rowRect.height > 0 ? rowRect.height : tr.offsetHeight
+
+    const wasActive = hlActiveRef.current
+    hlRowRef.current = tr
+    if (!wasActive) {
+      table.dataset.hlJump = 'true'
+      table.style.setProperty('--vl-hl-y', `${y}px`)
+      table.style.setProperty('--vl-hl-h', `${h}px`)
+      // Flush geometry before revealing so the first hover fades in place instead of gliding from y=0
+      void table.offsetHeight
+      delete table.dataset.hlJump
+    } else {
+      table.style.setProperty('--vl-hl-y', `${y}px`)
+      table.style.setProperty('--vl-hl-h', `${h}px`)
+    }
+    table.dataset.hl = 'true'
+    hlActiveRef.current = true
+  }, [hideHighlight])
+
+  useEffect(() => {
+    hideHighlight()
+  }, [displayRows, loading, hideHighlight])
+
+  const handleTbodyPointerOver = (e: React.PointerEvent<HTMLTableSectionElement>) => {
+    if (loading || e.pointerType === 'touch') return
+    const tr = (e.target as HTMLElement | null)?.closest('tr') as HTMLTableRowElement | null
+    if (tr && tr !== hlRowRef.current) {
+      moveHighlightToRow(tr)
+    }
+  }
+
+  const handleTbodyFocus = (e: React.FocusEvent<HTMLTableSectionElement>) => {
+    if (loading) return
+    const tr = (e.target as HTMLElement | null)?.closest('tr') as HTMLTableRowElement | null
+    if (tr && tr.matches(':focus-visible')) {
+      moveHighlightToRow(tr)
+    }
+  }
+
+  const handleTbodyBlur = (e: React.FocusEvent<HTMLTableSectionElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      hideHighlight()
+    }
+  }
+
   return (
     <div
       data-loading={loading && displayRows.length > 0 ? 'true' : undefined}
@@ -182,7 +267,8 @@ function TableInner<T>(
       className={cx('vl-table-wrap', className)}
     >
       <table
-        ref={forwardedRef}
+        ref={setTableRef}
+        data-hl-ready="true"
         aria-busy={loading || undefined}
         className={cx(
           'vl-table',
@@ -257,7 +343,13 @@ function TableInner<T>(
             })}
           </tr>
         </thead>
-        <tbody>
+        <tbody
+          ref={tbodyElRef}
+          onPointerOver={handleTbodyPointerOver}
+          onPointerLeave={hideHighlight}
+          onFocus={handleTbodyFocus}
+          onBlur={handleTbodyBlur}
+        >
           {loading && displayRows.length === 0 ? (
             Array.from({ length: Math.max(1, loadingRows) }, (_, rIdx) => (
               <tr key={`sk-${rIdx}`} className="vl-table__skeleton-row" aria-hidden="true">
@@ -277,7 +369,7 @@ function TableInner<T>(
               </tr>
             ))
           ) : displayRows.length === 0 ? (
-            <tr>
+            <tr data-empty="true">
               <td colSpan={totalCols} className="vl-table__empty">
                 {empty !== undefined ? (
                   empty

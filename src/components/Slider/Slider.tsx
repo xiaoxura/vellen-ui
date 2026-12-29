@@ -65,7 +65,7 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
         <div
           aria-hidden="true"
           className="vl-slider__thumb"
-          style={{ left: `calc(${percent}% - ${(percent / 100) * 14}px)` }}
+          style={{ left: `calc(${percent}% - ${(percent / 100) * 34}px)` }}
         />
 
         <input

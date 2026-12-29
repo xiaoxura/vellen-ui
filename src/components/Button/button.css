@@ -83,7 +83,7 @@
     padding: 0 11px;
     font-size: var(--vl-font-size-xs);
     gap: 4px;
-    border-radius: var(--vl-radius-sm);
+    border-radius: var(--vl-radius-field);
   }
 
   .vl-btn--sm {
@@ -91,7 +91,7 @@
     padding: 0 14px;
     font-size: var(--vl-font-size-sm);
     gap: 6px;
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
   }
 
   .vl-btn--md {
@@ -99,7 +99,7 @@
     padding: 0 18px;
     font-size: var(--vl-font-size-md);
     gap: 7px;
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
   }
 
   .vl-btn--lg {
@@ -107,14 +107,14 @@
     padding: 0 22px;
     font-size: var(--vl-font-size-lg);
     gap: 8px;
-    border-radius: calc(var(--vl-radius-control) + 2px);
+    border-radius: var(--vl-radius-field);
   }
 
   .vl-btn--icon {
     width: var(--vl-h-sm);
     height: var(--vl-h-sm);
     padding: 0;
-    border-radius: var(--vl-radius-control);
+    border-radius: var(--vl-radius-field);
   }
 
   .vl-btn--pill {

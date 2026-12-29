@@ -91,6 +91,13 @@ export function SiteHeader({ path }: { path: string }) {
         onSelect: () => navigate('/components'),
       },
       {
+        id: 'act-examples',
+        label: '查看示例应用',
+        subtitle: '/examples',
+        group: '导航',
+        onSelect: () => navigate('/examples'),
+      },
+      {
         id: 'act-toggle-mode',
         label: '切换浅色 / 深色模式',
         group: '外观',
@@ -139,6 +146,13 @@ export function SiteHeader({ path }: { path: string }) {
                 aria-current={path.startsWith('/docs') ? 'page' : undefined}
               >
                 文档
+              </a>
+              <a
+                href={href('/examples')}
+                className="site-nav__link vl-focusable"
+                aria-current={path.startsWith('/examples') ? 'page' : undefined}
+              >
+                示例
               </a>
             </SlidingNav>
           </div>

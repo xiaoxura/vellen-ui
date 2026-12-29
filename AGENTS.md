@@ -18,8 +18,8 @@ Read this file before adding or modifying any component in `vellen-ui`.
 - **CSS tokens**: `--vl-*`
   - Core 6 palette inputs (themes only need to define these; everything else derives via `color-mix()`):
     `--vl-accent`, `--vl-accent-fg`, `--vl-bg`, `--vl-text`, `--vl-surface`, `--vl-code-bg` (plus optional `--vl-sidebar`, `--vl-verified`, `--vl-warning`, `--vl-danger`).
-  - Derived semantic tokens: `--vl-text-muted`, `--vl-text-subtle`, `--vl-border`, `--vl-border-strong`, `--vl-accent-soft`, `--vl-accent-border`, `--vl-accent-hover`, `--vl-surface-hover`, `--vl-card`, `--vl-card-elevated`, `--vl-skeleton-base`, `--vl-skeleton-shine`.
-  - Density & geometry tokens: `--vl-h-xs`, `--vl-h-sm`, `--vl-h-md`, `--vl-h-lg`, `--vl-radius-xs`, `--vl-radius-sm`, `--vl-radius-control`, `--vl-radius-card`, `--vl-radius-panel`.
+  - Derived semantic tokens: `--vl-text-muted`, `--vl-text-subtle`, `--vl-border`, `--vl-border-strong`, `--vl-hairline`, `--vl-accent-soft`, `--vl-accent-border`, `--vl-accent-hover`, `--vl-surface-hover`, `--vl-card`, `--vl-card-elevated`, `--vl-skeleton-base`, `--vl-skeleton-shine`.
+  - Density & geometry tokens: `--vl-h-xs`, `--vl-h-sm`, `--vl-h-md`, `--vl-h-lg`, `--vl-radius-xs`, `--vl-radius-sm`, `--vl-radius-control`, `--vl-radius-box`, `--vl-radius-card`, `--vl-radius-panel`, plus `--vl-radius-field` (single-line controls and buttons; capsule by default, override with a fixed length for rounded rectangles) and `--vl-corner-field` (`round` by default; set `superellipse(1.75)` together with a fixed field radius for squircle controls).
   - Motion tokens: `--vl-ms` (1 by default, 0 under `prefers-reduced-motion: reduce` or `data-motion="reduced"`), `--vl-dur-1..4`, `--vl-ease-out`, `--vl-ease-in`, `--vl-spring-soft`, `--vl-spring`, `--vl-spring-snappy` (with `linear()` spring physics under `@supports`).
 - **CSS classes**: `.vl-<component>`, modifiers `.vl-<component>--<variant|size>`, sub-parts `.vl-<component>__<part>`, states via `aria-*`, `data-*`, or `.is-*`.
 

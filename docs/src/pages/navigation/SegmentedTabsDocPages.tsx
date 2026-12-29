@@ -302,13 +302,13 @@ export function TabsDocPage() {
           layout="block"
           code={`<Tabs
   defaultValue="all"
-  extra={<span className="u-muted">共 47 个组件</span>}
+  extra={<span className="u-muted">共 54 个组件</span>}
   items={[{ value: 'all', label: '全部' }, { value: 'forms', label: '表单' }, { value: 'overlays', label: '浮层' }]}
 />`}
         >
           <Tabs
             defaultValue="all"
-            extra={<span className="u-muted">共 47 个组件</span>}
+            extra={<span className="u-muted">共 54 个组件</span>}
             items={[
               { value: 'all', label: '全部文档' },
               { value: 'forms', label: '表单控件' },

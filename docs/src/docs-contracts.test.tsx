@@ -215,6 +215,7 @@ describe('deep source-to-docs AST signature, default & runtime contract suite', 
       'DropdownMenuEntry',
       'DescriptionItem',
       'FileDropRejection',
+      'SuggestionItem',
       'ThemeId',
     ])
 

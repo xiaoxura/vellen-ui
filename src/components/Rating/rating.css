@@ -1,0 +1,78 @@
+@layer components {
+  .vl-rating {
+    --vl-rating-gap: 4px;
+    --vl-rating-color: var(--vl-accent);
+    --vl-rating-empty: var(--vl-well-2);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vl-rating-gap);
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .vl-rating--sm {
+    --vl-rating-gap: 2px;
+  }
+
+  .vl-rating--lg {
+    --vl-rating-gap: 6px;
+  }
+
+  .vl-rating__item {
+    display: inline-flex;
+    padding: 2px;
+    margin: -2px;
+    border: 0;
+    border-radius: var(--vl-radius-xs);
+    background: none;
+    color: inherit;
+    line-height: 0;
+  }
+
+  button.vl-rating__item {
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  @media (hover: hover) {
+    .vl-rating:not(.vl-rating--disabled) button.vl-rating__item:hover {
+      transform: scale(1.14);
+    }
+  }
+
+  .vl-rating:not(.vl-rating--disabled) button.vl-rating__item:active {
+    transform: scale(0.9);
+    transition-duration: var(--vl-dur-1);
+  }
+
+  .vl-rating__glyph {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .vl-rating__base {
+    color: var(--vl-rating-empty);
+  }
+
+  .vl-rating__fill {
+    position: absolute;
+    inset: 0;
+    color: var(--vl-rating-color);
+    clip-path: inset(0 calc(100% - var(--vl-rating-fill, 0%)) 0 0);
+    transition: clip-path var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  .vl-rating--previewing .vl-rating__fill {
+    color: color-mix(in srgb, var(--vl-rating-color) 78%, var(--vl-bg));
+  }
+
+  .vl-rating--disabled {
+    opacity: 0.5;
+  }
+
+  .vl-rating--disabled button.vl-rating__item {
+    cursor: not-allowed;
+  }
+}
