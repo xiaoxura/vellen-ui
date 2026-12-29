@@ -14,16 +14,16 @@ import { Home } from './home/Home'
 import { DOC_GROUPS, DOC_PAGES } from './pages/registry'
 import { LEGACY_ROUTE_REDIRECTS, resolveRoutePath } from './router'
 
-describe('docs site architecture, routing & 57-page suite', () => {
-  it('registers 57 distinct pages across 8 groups and maps all 54 component gallery previews', () => {
+describe('docs site architecture, routing & 62-page suite', () => {
+  it('registers 62 distinct pages across 8 groups and maps all 59 component gallery previews', () => {
     expect(DOC_GROUPS).toHaveLength(8)
-    expect(DOC_PAGES).toHaveLength(57)
+    expect(DOC_PAGES).toHaveLength(62)
 
     const uniquePaths = new Set(DOC_PAGES.map((p) => p.path))
-    expect(uniquePaths.size).toBe(57)
+    expect(uniquePaths.size).toBe(62)
 
     const componentPages = DOC_PAGES.filter((p) => p.group !== '开始')
-    expect(componentPages).toHaveLength(54)
+    expect(componentPages).toHaveLength(59)
     for (const page of componentPages) {
       expect(typeof GALLERY_PREVIEWS[page.path]).toBe('function')
     }
@@ -69,7 +69,7 @@ describe('docs site architecture, routing & 57-page suite', () => {
     const docCss = readFileSync(resolve(__dirname, 'doc/doc.css'), 'utf8')
     const homeCss = readFileSync(resolve(__dirname, 'home/home.css'), 'utf8')
     const showcaseCss = readFileSync(resolve(__dirname, 'home/showcase.css'), 'utf8')
-    const exampleCss = ['examples/examples.css', 'examples/analytics/analytics.css', 'examples/mail/mail.css', 'examples/shop/shop.css']
+    const exampleCss = ['examples/examples.css', 'examples/analytics/analytics.css', 'examples/mail/mail.css', 'examples/shop/shop.css', 'examples/ai-studio/ai-studio.css']
       .map((f) => readFileSync(resolve(__dirname, f), 'utf8'))
 
     const sidebarIdx = siteCss.indexOf('.docs-sidebar {')
@@ -109,7 +109,7 @@ describe('docs site architecture, routing & 57-page suite', () => {
     expect(screen.getByRole('link', { name: '组件' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: '文档' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: '首页' })).toBeNull()
-    expect(screen.getByRole('group', { name: '快捷切换主题色' }).querySelectorAll('button')).toHaveLength(6)
+    expect(screen.getByRole('group', { name: '快捷切换主题色' }).querySelectorAll('button')).toHaveLength(7)
     fireEvent.click(screen.getByRole('button', { name: '切换主题：林地' }))
     expect(document.documentElement.getAttribute('data-vl-theme')).toBe('lindi')
     headerView.unmount()
@@ -149,14 +149,14 @@ describe('docs site architecture, routing & 57-page suite', () => {
       </VellenProvider>,
     )
 
-    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(26)
+    expect(view.container.querySelectorAll('.micro-card')).toHaveLength(27)
     expect(view.container.querySelectorAll('.micro-card--media')).toHaveLength(2)
     expect(screen.getByText('林夏')).toBeInTheDocument()
     expect(screen.getByText('净收入')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: '切换站点主题色' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: '存储空间 72%' })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: '存储空间' })).toHaveAttribute('aria-valuenow', '72')
 
-    for (const [tab, title] of [['数据分析', '数据分析看板'], ['邮箱', '邮箱'], ['电商', '电商商城']] as const) {
+    for (const [tab, title] of [['数据分析', '数据分析看板'], ['邮箱', '邮箱'], ['电商', '电商商城'], ['AI 工坊', 'AI 对话与生图工作台']] as const) {
       fireEvent.click(screen.getByRole('tab', { name: tab }))
       expect(view.container.querySelector('.app-embed__title')?.textContent).toBe(title)
       expect(view.container.querySelector('.app-embed .app-shell')).not.toBeNull()
@@ -192,7 +192,7 @@ describe('docs site architecture, routing & 57-page suite', () => {
     }
   })
 
-  it('renders Component Gallery and all 57 individual documentation pages cleanly', () => {
+  it('renders Component Gallery and all 62 individual documentation pages cleanly', () => {
     const gallery = render(
       <VellenProvider>
         <Gallery />

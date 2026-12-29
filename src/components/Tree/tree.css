@@ -1,0 +1,116 @@
+@layer components {
+  .vl-tree {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-family: var(--vl-font-ui);
+    color: var(--vl-text);
+  }
+
+  .vl-tree::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: -1;
+    height: var(--vl-tree-hh, 0px);
+    transform: translate3d(0, var(--vl-tree-hy, 0px), 0);
+    border-radius: var(--vl-radius-control);
+    background-color: color-mix(in srgb, var(--vl-text) 5%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform calc(150ms * var(--vl-ms)) var(--vl-ease-out),
+      height calc(150ms * var(--vl-ms)) var(--vl-ease-out),
+      opacity calc(110ms * var(--vl-ms)) var(--vl-ease-out);
+  }
+
+  .vl-tree[data-hl="true"]::before {
+    opacity: 1;
+  }
+
+  .vl-tree[data-hl-jump="true"]::before {
+    transition: none;
+  }
+
+  .vl-tree__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding-right: 10px;
+    border-radius: var(--vl-radius-control);
+    font-size: var(--vl-font-size-sm);
+    font-weight: 500;
+    color: var(--vl-text-muted);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-tree__item:hover:not(.vl-tree__item--disabled) {
+      color: var(--vl-text);
+    }
+  }
+
+  .vl-tree__item[data-selected="true"] {
+    background-color: var(--vl-fill);
+    color: var(--vl-text);
+    font-weight: 600;
+  }
+
+  .vl-tree__item--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vl-tree__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+    transition: transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-tree__chevron--open {
+    transform: rotate(90deg);
+  }
+
+  .vl-tree__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--vl-text-subtle);
+  }
+
+  .vl-tree__item[data-selected="true"] .vl-tree__icon {
+    color: var(--vl-accent-text);
+  }
+
+  .vl-tree__label {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-tree__badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    color: var(--vl-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+}

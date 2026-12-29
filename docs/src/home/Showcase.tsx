@@ -34,6 +34,8 @@ export function Showcase() {
   const [billing, setBilling] = useState('year')
   const [price, setPrice] = useState(680)
   const [faved, setFaved] = useState(false)
+  const [cartHop, setCartHop] = useState(0)
+  const [toolAction, setToolAction] = useState('')
   const [saveStatus, setSaveStatus] = useState<ButtonStatus>('idle')
   const [range, setRange] = useState<keyof typeof REVENUE>('m1')
   const [pin, setPin] = useState('382')
@@ -140,12 +142,24 @@ export function Showcase() {
               variant="ghost"
               aria-label="收藏"
               aria-pressed={faved}
-              className={faved ? 'micro-fav is-on' : 'micro-fav'}
+              className={faved ? 'micro-icon-btn micro-fav is-on' : 'micro-icon-btn micro-fav'}
               onClick={() => setFaved((v) => !v)}
             >
-              <HeartIcon size={17} filled={faved} />
+              <HeartIcon size={18} filled={faved} />
             </Button>
-            <Button variant="primary" leading={<BagIcon size={15} />} onClick={() => toast.success('已加入购物车')}>
+            <Button
+              variant="primary"
+              className="micro-cart-btn"
+              leading={
+                <span key={cartHop} className={cartHop > 0 ? 'micro-cart-icon is-hop' : 'micro-cart-icon'}>
+                  <BagIcon size={15} />
+                </span>
+              }
+              onClick={() => {
+                setCartHop((n) => n + 1)
+                toast.success('已加入购物车')
+              }}
+            >
               加入购物车
             </Button>
           </div>
@@ -228,26 +242,33 @@ export function Showcase() {
         <Button variant="secondary" block leading={<KeyIcon size={15} />}>使用通行密钥</Button>
       </MicroCard>
 
-      <MicroCard title="提示与菜单">
+      <MicroCard title="提示与菜单" extra={toolAction || undefined}>
         <div className="micro-toolbar" role="toolbar" aria-label="编辑工具">
           {([
-            ['插入链接', <LinkIcon key="l" size={16} />],
-            ['插入图片', <ImageIcon key="i" size={16} />],
-            ['添加附件', <ClipIcon key="c" size={16} />],
-            ['评论', <CommentIcon key="m" size={16} />],
-            ['撤销', <UndoIcon key="u" size={16} />],
-          ] as const).map(([label, icon]) => (
-            <Tooltip key={label} content={label}>
-              <Button size="icon" variant="ghost" aria-label={label}>{icon}</Button>
+            ['插入链接', '⌘K', <LinkIcon key="l" size={16} />],
+            ['插入图片', undefined, <ImageIcon key="i" size={16} />],
+            ['添加附件', undefined, <ClipIcon key="c" size={16} />],
+            ['评论', '⌘⌥M', <CommentIcon key="m" size={16} />],
+            ['撤销', '⌘Z', <UndoIcon key="u" size={16} />],
+          ] as const).map(([label, shortcut, icon]) => (
+            <Tooltip key={label} content={label} shortcut={shortcut}>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={label}
+                onClick={() => setToolAction(label)}
+              >
+                {icon}
+              </Button>
             </Tooltip>
           ))}
           <DropdownMenu
             trigger={<Button size="icon" variant="ghost" aria-label="更多操作"><MoreIcon size={16} /></Button>}
             items={[
-              { id: 'dup', label: '创建副本', shortcut: '⌘D', onSelect: () => toast.info('已创建副本') },
-              { id: 'share', label: '复制分享链接', onSelect: () => toast.success('链接已复制') },
+              { id: 'dup', label: '创建副本', shortcut: '⌘D', onSelect: () => { setToolAction('已创建副本'); toast.info('已创建副本') } },
+              { id: 'share', label: '复制分享链接', onSelect: () => { setToolAction('已复制链接'); toast.success('链接已复制') } },
               { kind: 'separator' },
-              { id: 'del', label: '移至回收站', danger: true, onSelect: () => toast.warning('已移至回收站') },
+              { id: 'del', label: '移至回收站', danger: true, onSelect: () => { setToolAction('已移至回收站'); toast.warning('已移至回收站') } },
             ]}
           />
         </div>

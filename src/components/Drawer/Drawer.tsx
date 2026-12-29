@@ -1,10 +1,10 @@
-import React, { useCallback, useId, useRef } from 'react'
+import React, { useCallback, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
 import { CloseIcon } from '../../core/icons'
 import { useBodyScrollLock, useFocusTrap, useOverlayEscape } from '../../core/overlayStack'
 
-export type DrawerSide = 'left' | 'right'
+export type DrawerSide = 'left' | 'right' | 'bottom'
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -50,6 +50,9 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
     const titleId = useId()
     const descId = useId()
     const panelRef = useRef<HTMLDivElement | null>(null)
+    const dragStartRef = useRef<{ y: number; time: number } | null>(null)
+    const [dragOffset, setDragOffset] = useState(0)
+    const [dragging, setDragging] = useState(false)
 
     const setMergedRef = useCallback(
       (node: HTMLDivElement | null) => {
@@ -65,6 +68,34 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
   useFocusTrap(open, panelRef)
 
   if (!open || typeof document === 'undefined') return null
+
+  const isBottom = side === 'bottom'
+
+  const handleDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isBottom || preventClose) return
+    dragStartRef.current = { y: e.clientY, time: Date.now() }
+    setDragging(true)
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+  }
+
+  const handleDragMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return
+    const dy = Math.max(0, e.clientY - dragStartRef.current.y)
+    setDragOffset(dy)
+  }
+
+  const handleDragEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return
+    const dy = Math.max(0, e.clientY - dragStartRef.current.y)
+    const dt = Math.max(1, Date.now() - dragStartRef.current.time)
+    const velocity = dy / dt
+    dragStartRef.current = null
+    setDragging(false)
+    setDragOffset(0)
+    if (dy > 80 || (dy > 28 && velocity > 0.45)) {
+      onClose()
+    }
+  }
 
   return createPortal(
     <div
@@ -85,6 +116,12 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
       <div
         ref={setMergedRef}
         tabIndex={-1}
+        data-dragging={dragging ? 'true' : undefined}
+        style={
+          isBottom && dragOffset > 0
+            ? { transform: `translateY(${dragOffset}px)` }
+            : undefined
+        }
         className={cx(
           'vl-drawer-panel',
           `vl-drawer-panel--${side}`,
@@ -92,6 +129,18 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
           className,
         )}
       >
+        {isBottom && (
+          <div
+            className="vl-drawer__handle-bar"
+            onPointerDown={handleDragStart}
+            onPointerMove={handleDragMove}
+            onPointerUp={handleDragEnd}
+            onPointerCancel={handleDragEnd}
+            aria-hidden="true"
+          >
+            <span className="vl-drawer__handle" />
+          </div>
+        )}
         {!hideHeader && (
           <div className="vl-drawer__header">
             <div style={{ minWidth: 0, flex: 1 }}>

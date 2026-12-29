@@ -19,6 +19,7 @@ const BASE_FILES = ['styles/tokens.css', 'styles/motion.css', 'styles/base.css']
 const COMPONENT_CSS_ENTRIES = [
   { name: 'button', path: 'components/Button/button.css' },
   { name: 'input', path: 'components/Input/input.css' },
+  { name: 'password-confirm', path: 'components/PasswordConfirm/password-confirm.css' },
   { name: 'select', path: 'components/Select/select.css' },
   { name: 'segmented', path: 'components/Segmented/segmented.css' },
   { name: 'switch', path: 'components/Switch/switch.css' },
@@ -40,6 +41,10 @@ const COMPONENT_CSS_ENTRIES = [
   { name: 'tool-call', path: 'components/ToolCall/tool-call.css' },
   { name: 'streaming-text', path: 'components/StreamingText/streaming-text.css' },
   { name: 'suggestion-chips', path: 'components/SuggestionChips/suggestion-chips.css' },
+  { name: 'tree', path: 'components/Tree/tree.css' },
+  { name: 'split-pane', path: 'components/SplitPane/split-pane.css' },
+  { name: 'hotkey', path: 'components/Hotkey/hotkey.css' },
+  { name: 'image', path: 'components/Image/image.css' },
   { name: 'pagination', path: 'components/Pagination/pagination.css', deps: ['button', 'select'] },
   { name: 'color-picker', path: 'components/ColorPicker/color-picker.css' },
   { name: 'date-picker', path: 'components/DatePicker/date-picker.css' },

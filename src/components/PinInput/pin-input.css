@@ -33,7 +33,8 @@
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-pin--sm .vl-pin__cell {
@@ -58,6 +59,7 @@
     outline: none;
     background-color: var(--vl-card);
     border-color: var(--vl-accent);
+    transform: scale(1.045);
     box-shadow:
       0 0 0 3px var(--vl-accent-soft),
       0 1px 3px rgb(15 18 28 / 0.05);

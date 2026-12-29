@@ -22,7 +22,8 @@
     cursor: pointer;
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-filedrop--compact .vl-filedrop__zone {
@@ -46,7 +47,8 @@
     flex-shrink: 0;
     transition:
       color var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-filedrop--compact .vl-filedrop__icon {
@@ -64,11 +66,13 @@
   .vl-filedrop__zone[data-dragging="true"] {
     border-color: var(--vl-accent);
     background-color: var(--vl-accent-soft);
+    transform: scale(1.012);
   }
 
   .vl-filedrop__zone[data-dragging="true"] .vl-filedrop__icon {
     color: var(--vl-accent-text);
     background-color: var(--vl-card);
+    transform: translateY(-3px) scale(1.12);
   }
 
   .vl-filedrop__zone--error {

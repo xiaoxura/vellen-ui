@@ -14,7 +14,7 @@
       background-color var(--vl-dur-2) var(--vl-ease-out),
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
-      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-color-trigger--sm {
@@ -98,13 +98,19 @@
     border-radius: var(--vl-radius-xs);
     border: 1px solid rgb(128 128 128 / 0.18);
     cursor: pointer;
-    transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+    transition: transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   @media (hover: hover) {
     .vl-color-swatch:hover {
       transform: scale(1.14);
     }
+  }
+
+  .vl-color-swatch:active {
+    transform: scale(0.88);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-color-swatch[aria-pressed="true"] {

@@ -46,7 +46,7 @@
     transition:
       background-color var(--vl-dur-2) var(--vl-ease-out),
       border-color var(--vl-dur-2) var(--vl-ease-out),
-      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   @media (hover: hover) {
@@ -73,16 +73,23 @@
 
   .vl-check-field:active:not(.vl-check-field--disabled) .vl-checkbox-box,
   .vl-check-field:active:not(.vl-check-field--disabled) .vl-radio-circle {
-    transform: scale(0.9);
+    transform: scale(0.84);
     transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-checkbox-mark {
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(0.75);
     transition:
       opacity var(--vl-dur-1) var(--vl-ease-out),
-      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-checkbox-mark path {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    transition: stroke-dashoffset var(--vl-dur-1) var(--vl-ease-in);
   }
 
   .vl-check-native:checked + .vl-checkbox-box .vl-checkbox-mark,
@@ -90,6 +97,13 @@
   .vl-checkbox-box[data-indeterminate="true"] .vl-checkbox-mark {
     opacity: 1;
     transform: scale(1);
+  }
+
+  .vl-check-native:checked + .vl-checkbox-box .vl-checkbox-mark path,
+  .vl-check-native:indeterminate + .vl-checkbox-box .vl-checkbox-mark path,
+  .vl-checkbox-box[data-indeterminate="true"] .vl-checkbox-mark path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--vl-dur-3) var(--vl-ease-out) calc(45ms * var(--vl-ms));
   }
 
   .vl-radio-circle {
@@ -104,7 +118,7 @@
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       background-color var(--vl-dur-2) var(--vl-ease-out),
-      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-check-native:checked + .vl-radio-circle {
@@ -117,11 +131,12 @@
     border-radius: 9999px;
     background-color: var(--vl-accent);
     transform: scale(0);
-    transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+    transition: transform var(--vl-dur-1) var(--vl-ease-in);
   }
 
   .vl-check-native:checked + .vl-radio-circle .vl-radio-dot {
     transform: scale(1);
+    transition: transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-check-text {
@@ -175,7 +190,14 @@
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       background-color var(--vl-dur-2) var(--vl-ease-out),
-      box-shadow var(--vl-dur-2) var(--vl-ease-out);
+      box-shadow var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-radio-card:active:not(.vl-check-field--disabled) {
+    transform: scale(0.98);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   @media (hover: hover) {

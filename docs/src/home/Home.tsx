@@ -5,13 +5,14 @@ import { ExampleEmbed } from '../examples/ExamplePages'
 import { Showcase } from './Showcase'
 import { ThemeFoundryExample } from './ThemeFoundryExample'
 
-type StageId = 'components' | 'analytics' | 'mail' | 'shop' | 'foundry'
+type StageId = 'components' | 'analytics' | 'mail' | 'shop' | 'ai-studio' | 'foundry'
 
 const STAGES: ReadonlyArray<{ id: StageId; label: string }> = [
   { id: 'components', label: '组件' },
   { id: 'analytics', label: '数据分析' },
   { id: 'mail', label: '邮箱' },
   { id: 'shop', label: '电商' },
+  { id: 'ai-studio', label: 'AI 工坊' },
   { id: 'foundry', label: '调色工坊' },
 ]
 
@@ -73,7 +74,7 @@ export function Home() {
 
       <section className="home-tray" aria-label="组件与场景预览">
         {stage === 'components' && <Showcase />}
-        {(stage === 'analytics' || stage === 'mail' || stage === 'shop') && (
+        {(stage === 'analytics' || stage === 'mail' || stage === 'shop' || stage === 'ai-studio') && (
           <ExampleEmbed key={stage} slug={stage} />
         )}
         {stage === 'foundry' && <ThemeFoundryExample />}

@@ -79,6 +79,9 @@
   }
 
   .vl-cmd__list {
+    position: relative;
+    --vl-mh-radius: var(--vl-radius-control);
+    --vl-mh-bg: var(--vl-fill);
     max-height: min(360px, 52vh);
     overflow-y: auto;
     padding: 8px;
@@ -113,8 +116,11 @@
     transition: background-color var(--vl-dur-1) var(--vl-ease-out);
   }
 
-  .vl-cmd__item[data-highlighted="true"] {
+  .vl-cmd__list:not([data-mh="true"]) .vl-cmd__item[data-highlighted="true"] {
     background-color: var(--vl-fill);
+  }
+
+  .vl-cmd__item[data-highlighted="true"] {
     color: var(--vl-text);
   }
 

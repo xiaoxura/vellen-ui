@@ -52,9 +52,49 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Shared gliding highlight backdrop for DropdownMenu, ContextMenu, Select, Combobox, CommandPalette */
+  .vl-mh-list {
+    isolation: isolate;
+  }
+
+  .vl-mh-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: var(--vl-mh-w, 0px);
+    height: var(--vl-mh-h, 0px);
+    transform: translate3d(var(--vl-mh-x, 0px), var(--vl-mh-y, 0px), 0);
+    border-radius: var(--vl-mh-radius, var(--vl-radius-sm));
+    background-color: var(--vl-mh-bg, var(--vl-surface-hover));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform calc(140ms * var(--vl-ms)) var(--vl-ease-out),
+      width calc(140ms * var(--vl-ms)) var(--vl-ease-out),
+      height calc(140ms * var(--vl-ms)) var(--vl-ease-out),
+      background-color calc(120ms * var(--vl-ms)) var(--vl-ease-out),
+      opacity calc(100ms * var(--vl-ms)) var(--vl-ease-out);
+  }
+
+  .vl-mh-list[data-mh="true"]::before {
+    opacity: 1;
+  }
+
+  .vl-mh-list[data-mh-danger="true"]::before {
+    background-color: var(--vl-danger-soft);
+  }
+
+  .vl-mh-list[data-mh-jump="true"]::before {
+    transition: none;
+  }
+
   /* Continuous curvature superellipse progressive enhancement for boxed surfaces */
   @supports (corner-shape: superellipse(1.75)) {
     .vl-textarea,
+    .vl-pwc__stack,
+    .vl-pwc__slot,
     .vl-pin__cell,
     .vl-card,
     .vl-table-wrap,
@@ -78,6 +118,7 @@
     .vl-cmd-panel,
     .vl-thinking--card,
     .vl-imggen,
+    .vl-image,
     .vl-prompt,
     .vl-toolcall,
     .vl-suggestions--grid .vl-suggestions__item,
@@ -96,6 +137,7 @@
     .vl-combobox,
     .vl-number,
     .vl-date-trigger,
+    .vl-hotkey,
     .vl-color-trigger,
     .vl-color-trigger__swatch,
     .vl-segmented,

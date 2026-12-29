@@ -63,7 +63,14 @@
     user-select: none;
     transition:
       background-color var(--vl-dur-1) var(--vl-ease-out),
-      color var(--vl-dur-1) var(--vl-ease-out);
+      color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-pagination__page:active:not(:disabled) {
+    transform: scale(0.92);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   @media (hover: hover) {

@@ -1,8 +1,11 @@
 import type React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import {
+  Button,
+  ColorPicker,
   CommandPalette,
   Dialog,
+  Popover,
   Segmented,
   SlidingNav,
   ThemeToggle,
@@ -54,6 +57,14 @@ function BrandLogo() {
 export function SiteHeader({ path }: { path: string }) {
   const { theme, density, setTheme, setDensity, toggleColorMode } = useVellen()
   const [themeOpen, setThemeOpen] = useState(false)
+  const [customAccent, setCustomAccent] = useState<string | null>(null)
+
+  const applyCustomAccent = (hex: string | null) => {
+    setCustomAccent(hex)
+    if (typeof document === 'undefined') return
+    if (hex) document.documentElement.style.setProperty('--vl-accent', hex)
+    else document.documentElement.style.removeProperty('--vl-accent')
+  }
   const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
@@ -165,9 +176,12 @@ export function SiteHeader({ path }: { path: string }) {
                   type="button"
                   className="site-color-dot vl-focusable"
                   aria-label={`切换主题：${item.name}`}
-                  aria-pressed={theme === item.id}
+                  aria-pressed={!customAccent && theme === item.id}
                   title={item.name}
-                  onClick={() => setTheme(item.id)}
+                  onClick={() => {
+                    applyCustomAccent(null)
+                    setTheme(item.id)
+                  }}
                 >
                   <span
                     className="site-color-dot__core"
@@ -175,6 +189,60 @@ export function SiteHeader({ path }: { path: string }) {
                   />
                 </button>
               ))}
+              <Popover
+                width={236}
+                align="end"
+                trigger={
+                  <button
+                    type="button"
+                    className="site-color-dot site-color-dot--custom vl-focusable"
+                    aria-label="自定义强调色"
+                    aria-pressed={Boolean(customAccent)}
+                    title={customAccent ? `自定义强调色：${customAccent}` : '自定义强调色'}
+                  >
+                    <span
+                      className="site-color-dot__core site-color-dot__core--rainbow"
+                      style={
+                        customAccent
+                          ? ({ '--dot-color': customAccent } as React.CSSProperties)
+                          : undefined
+                      }
+                    />
+                  </button>
+                }
+              >
+                {({ close }) => (
+                  <div className="u-stack-sm">
+                    <div className="u-between">
+                      <strong style={{ fontSize: 13 }}>自定义强调色</strong>
+                      {customAccent && (
+                        <Button
+                          size="xs"
+                          variant="ghost"
+                          onClick={() => {
+                            applyCustomAccent(null)
+                            close()
+                          }}
+                        >
+                          恢复默认
+                        </Button>
+                      )}
+                    </div>
+                    <span className="u-muted">实时覆盖 --vl-accent，全站语义色自动派生。</span>
+                    <div className="u-between">
+                      <ColorPicker
+                        size="sm"
+                        aria-label="选择自定义强调色"
+                        value={customAccent ?? currentMeta?.swatches.accent ?? '#2563EB'}
+                        onChange={(hex) => applyCustomAccent(hex)}
+                      />
+                      <span className="vl-mono" style={{ fontSize: 12 }}>
+                        {(customAccent ?? currentMeta?.swatches.accent ?? '#2563EB').toUpperCase()}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </Popover>
             </div>
 
             <button

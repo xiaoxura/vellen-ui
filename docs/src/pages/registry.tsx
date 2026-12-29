@@ -35,6 +35,7 @@ import {
   SwitchDocPage,
 } from './forms/SelectionSwitchDocPages'
 import { InputDocPage, SecretInputDocPage } from './forms/TextInputsDocPages'
+import { PasswordConfirmDocPage } from './forms/PasswordConfirmDocPage'
 import {
   GettingStartedPage,
   MotionGuidePage,
@@ -78,6 +79,12 @@ import {
   SliderDocPage,
 } from './pickers/SliderFileDropDocPages'
 import { RatingDocPage } from './pickers/RatingDocPage'
+import {
+  HotkeyDocPage,
+  ImageDocPage,
+  SplitPaneDocPage,
+  TreeDocPage,
+} from './utilities/UtilityDocPages'
 import {
   ImageGenerationDocPage,
   ThinkingDocPage,
@@ -129,8 +136,10 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/field', title: 'Field 表单项', subtitle: 'Field', group: '表单与输入', render: () => <FieldDocPage /> },
   { path: '/docs/input', title: 'Input & Textarea', subtitle: 'Input · Textarea', group: '表单与输入', render: () => <InputDocPage /> },
   { path: '/docs/secret-input', title: 'SecretInput 密钥', subtitle: 'SecretInput', group: '表单与输入', render: () => <SecretInputDocPage /> },
+  { path: '/docs/password-confirm', title: 'PasswordConfirm 密码确认', subtitle: 'PasswordConfirm', group: '表单与输入', render: () => <PasswordConfirmDocPage /> },
   { path: '/docs/number-input', title: 'NumberInput 步进', subtitle: 'NumberInput', group: '表单与输入', render: () => <NumberInputDocPage /> },
   { path: '/docs/pin-input', title: 'PinInput 验证码', subtitle: 'PinInput', group: '表单与输入', render: () => <PinInputDocPage /> },
+  { path: '/docs/hotkey', title: 'Hotkey & Kbd 快捷键', subtitle: 'HotkeyInput · Kbd', group: '表单与输入', render: () => <HotkeyDocPage /> },
   { path: '/docs/select', title: 'Select 下拉选择', subtitle: 'Select', group: '表单与输入', render: () => <SelectDocPage /> },
   { path: '/docs/combobox', title: 'Combobox 搜索选择', subtitle: 'Combobox', group: '表单与输入', render: () => <ComboboxDocPage /> },
   { path: '/docs/checkbox', title: 'Checkbox 复选框', subtitle: 'Checkbox', group: '表单与输入', render: () => <CheckboxDocPage /> },
@@ -153,6 +162,7 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/steps', title: 'Steps 步骤条', subtitle: 'Steps', group: '导航与结构', render: () => <StepsDocPage /> },
   { path: '/docs/pagination', title: 'Pagination 分页', subtitle: 'Pagination', group: '导航与结构', render: () => <PaginationDocPage /> },
   { path: '/docs/divider', title: 'Divider 分割线', subtitle: 'Divider', group: '导航与结构', render: () => <DividerDocPage /> },
+  { path: '/docs/split-pane', title: 'SplitPane 拖拽分栏', subtitle: 'SplitPane', group: '导航与结构', render: () => <SplitPaneDocPage /> },
 
   /* —— 5. 数据与展示 (10 页) —— */
   { path: '/docs/table', title: 'Table 数据表格', subtitle: 'Table', group: '数据与展示', render: () => <TableDocPage /> },
@@ -165,6 +175,8 @@ export const DOC_PAGES: readonly DocPageMeta[] = [
   { path: '/docs/tag', title: 'Tag 交互标签', subtitle: 'Tag', group: '数据与展示', render: () => <TagDocPage /> },
   { path: '/docs/avatar', title: 'Avatar & Group', subtitle: 'Avatar · AvatarGroup', group: '数据与展示', render: () => <AvatarDocPage /> },
   { path: '/docs/code-block', title: 'CodeBlock 代码块', subtitle: 'CodeBlock', group: '数据与展示', render: () => <CodeBlockDocPage /> },
+  { path: '/docs/tree', title: 'Tree 树形目录', subtitle: 'Tree', group: '数据与展示', render: () => <TreeDocPage /> },
+  { path: '/docs/image', title: 'Image 图片与灯箱', subtitle: 'Image', group: '数据与展示', render: () => <ImageDocPage /> },
 
   /* —— 6. 浮层与菜单 (7 页) —— */
   { path: '/docs/dialog', title: 'Dialog 对话框', subtitle: 'Dialog', group: '浮层与菜单', render: () => <DialogDocPage /> },

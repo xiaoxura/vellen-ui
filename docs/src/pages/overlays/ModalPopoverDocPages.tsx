@@ -177,7 +177,7 @@ export function DialogDocPage() {
 const DRAWER_PROPS: PropRow[] = [
   { name: 'open', type: 'boolean', required: true, description: '受控打开状态。' },
   { name: 'onClose', type: '() => void', required: true, description: '请求关闭回调。' },
-  { name: 'side', type: "'left' | 'right'", default: "'right'", description: '滑出边缘（左侧目录常用 left，右侧详情常用 right）。' },
+  { name: 'side', type: "'left' | 'right' | 'bottom'", default: "'right'", description: '滑出边缘：left / right 侧滑抽屉，或 bottom 底部面板（带拖拽手柄可下拉关闭）。' },
   { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: '抽屉面板宽度档位（320 / 420 / 560 / 720px）。' },
   { name: 'title / description', type: 'React.ReactNode', description: '顶栏标题与补充说明。' },
   { name: 'headerActions / footer', type: 'React.ReactNode', description: '顶栏右侧附加区与底部固定操作栏。' },
@@ -209,6 +209,9 @@ export function DrawerDocPage() {
           </Button>
           <Button variant="secondary" onClick={() => setConfig({ side: 'left', size: 'sm' })}>
             左侧导航抽屉 (left · sm)
+          </Button>
+          <Button variant="secondary" onClick={() => setConfig({ side: 'bottom', size: 'md' })}>
+            底部面板 (bottom)
           </Button>
           <Button variant="secondary" onClick={() => setConfig({ side: 'right', size: 'lg' })}>
             右侧宽幅抽屉 (lg)

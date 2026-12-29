@@ -7,6 +7,7 @@ import {
   CardContent,
   EmptyState,
   Progress,
+  ProgressRing,
   Segmented,
   Skeleton,
   Spinner,
@@ -91,6 +92,17 @@ export function EmptyStateDocPage() {
   )
 }
 
+const PROGRESS_RING_PROPS: PropRow[] = [
+  { name: 'value', type: 'number', required: true, description: '当前数值（0..max）。' },
+  { name: 'max', type: 'number', default: '100', description: '最大值上限。' },
+  { name: 'size', type: 'number', default: '76', description: '圆环外径（px）。' },
+  { name: 'strokeWidth', type: 'number', default: '9', description: '轨道与进度描边宽度（px）。' },
+  { name: 'tone', type: "'accent' | 'verified' | 'warning' | 'danger'", default: "'accent'", description: '语义色系。' },
+  { name: 'showValue', type: 'boolean', default: 'true', description: '是否在圆环中心显示百分比数字。' },
+  { name: 'label', type: 'string', description: '无障碍进度条名称（aria-label）。' },
+  { name: 'children', type: 'React.ReactNode', description: '自定义中心内容（传入时覆盖默认百分比数字）。' },
+]
+
 const PROGRESS_PROPS: PropRow[] = [
   { name: 'value', type: 'number', required: true, description: '当前进度值（自动约束在 [0, max] 范围内）。' },
   { name: 'max', type: 'number', default: '100', description: '最大值基准。' },
@@ -154,11 +166,32 @@ export function ProgressDocPage() {
         </Demo>
       </DocSection>
 
+      <DocSection
+        title="环形进度（ProgressRing）"
+        description="适合仪表盘、额度卡片或紧凑状态区，支持自定义直径、描边粗细与语义色。"
+      >
+        <Demo
+          code={`<ProgressRing value={72} label="存储空间" />
+<ProgressRing value={100} tone="verified" label="同步完成" />
+<ProgressRing value={86} tone="warning" size={64} strokeWidth={7} label="内存占用" />`}
+        >
+          <ProgressRing value={val} label="当前进度" />
+          <ProgressRing value={100} tone="verified" label="同步完成" />
+          <ProgressRing value={86} tone="warning" size={64} strokeWidth={7} label="内存占用" />
+          <ProgressRing value={34} tone="danger" size={64} strokeWidth={7} label="剩余配额" />
+        </Demo>
+      </DocSection>
+
       <DocSection title="API">
         <PropsTable
           title="ProgressProps"
           extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，支持 ref 转发"
           rows={PROGRESS_PROPS}
+        />
+        <PropsTable
+          title="ProgressRingProps"
+          extendsNote="继承 React.HTMLAttributes<HTMLDivElement>，ref 转发至外层 <div role='progressbar'>"
+          rows={PROGRESS_RING_PROPS}
         />
         <A11yNotes
           items={[

@@ -9,6 +9,7 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useMenuHighlight } from '../../core/menuHighlight'
 import { CheckIcon, ChevronDownIcon, CloseIcon } from '../../core/icons'
 import { useOverlayEscape } from '../../core/overlayStack'
 import {
@@ -207,6 +208,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     )
 
     useOverlayEscape(open, () => closeMenu(true))
+    useMenuHighlight(menuRef, open, highlightedIndex, menuPos)
 
     useLayoutEffect(() => {
       if (!open) return
@@ -361,7 +363,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
               id={listboxId}
               role="listbox"
               aria-label={ariaLabel}
-              className={cx('vl-select-menu', menuPos?.openUp && 'vl-select-menu--up', menuClassName)}
+              className={cx('vl-select-menu vl-mh-list', menuPos?.openUp && 'vl-select-menu--up', menuClassName)}
               style={
                 menuPos
                   ? {

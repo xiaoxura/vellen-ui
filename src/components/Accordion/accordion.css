@@ -70,7 +70,9 @@
     justify-content: center;
     flex-shrink: 0;
     color: var(--vl-text-subtle);
-    transition: transform var(--vl-dur-3) var(--vl-ease-out);
+    transition:
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy),
+      color var(--vl-dur-2) var(--vl-ease-out);
   }
 
   .vl-accordion__chevron[data-open="true"] {
@@ -101,6 +103,9 @@
   .vl-accordion__panel[data-open="true"] > .vl-accordion__inner {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vl-dur-2) var(--vl-ease-out) calc(45ms * var(--vl-ms)),
+      transform var(--vl-spring-soft-dur) var(--vl-spring-soft) calc(35ms * var(--vl-ms));
   }
 
   .vl-accordion__content {

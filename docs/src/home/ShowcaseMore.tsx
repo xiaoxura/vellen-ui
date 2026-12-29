@@ -2,11 +2,11 @@ import type React from 'react'
 import { useState } from 'react'
 import {
   Accordion, Avatar, Badge, Button, ColorPicker, DatePicker, Dialog, Drawer, Field, Input, LiveDot,
-  ImageGeneration, NumberInput, Progress, Rating, StreamingText, Table, Tag, Textarea, Thinking, ToolCall, VELLEN_THEMES, confirm, toast, useVellen,
+  ImageGeneration, NumberInput, PasswordConfirm, Progress, ProgressRing, Rating, StreamingText, Table, Tag, Textarea, Thinking, ToolCall, VELLEN_THEMES, confirm, toast, useVellen,
   type BuiltinThemeId,
 } from 'vellen-ui'
 import {
-  BellIcon, MailIcon, PlusIcon, ProgressRing, SheetIcon, SidebarIcon, ThumbArt, WindowIcon,
+  BellIcon, MailIcon, PlusIcon, SheetIcon, SidebarIcon, ThumbArt, WindowIcon,
   type ThumbKind,
 } from './showcaseArt'
 import { MicroCard } from './MicroCard'
@@ -43,6 +43,7 @@ export function ShowcaseMore() {
   const { theme, setTheme } = useVellen()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(false)
   const [following, setFollowing] = useState(false)
   const [tags, setTags] = useState<string[]>(['设计', '前端', '文档', '紧急'])
   const [due, setDue] = useState('2026-12-31')
@@ -62,19 +63,8 @@ export function ShowcaseMore() {
         <div className="u-row" style={{ gap: 8 }}>
           <Button variant="secondary" leading={<WindowIcon size={15} />} onClick={() => setDialogOpen(true)}>对话框</Button>
           <Button variant="secondary" leading={<SidebarIcon size={15} />} onClick={() => setDrawerOpen(true)}>抽屉</Button>
-          <Button
-            variant="secondary"
-            leading={<SheetIcon size={15} />}
-            onClick={async () => {
-              const ok = await confirm({
-                title: '确认归档当前项目？',
-                description: '归档后项目会移到历史列表，随时可以恢复。',
-                confirmText: '确认归档',
-              })
-              if (ok) toast.success('项目已归档')
-            }}
-          >
-            二次确认
+          <Button variant="secondary" leading={<SheetIcon size={15} />} onClick={() => setSheetOpen(true)}>
+            底部面板
           </Button>
         </div>
         <Dialog
@@ -97,6 +87,32 @@ export function ShowcaseMore() {
             <Progress label="本月推送额度" value={42} showValue />
             <p className="micro-hint">抽屉从侧边滑入，按 Esc 或点击遮罩关闭。</p>
           </div>
+        </Drawer>
+        <Drawer
+          open={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+          side="bottom"
+          size="sm"
+          title="快捷操作"
+          description="向下拖动顶部小横条或按 Esc 即可收起底部面板。"
+          footer={
+            <Button
+              variant="primary"
+              onClick={async () => {
+                setSheetOpen(false)
+                const ok = await confirm({
+                  title: '确认归档当前项目？',
+                  description: '归档后项目会移到历史列表，随时可以恢复。',
+                  confirmText: '确认归档',
+                })
+                if (ok) toast.success('项目已归档')
+              }}
+            >
+              归档项目…
+            </Button>
+          }
+        >
+          <p className="micro-hint">适合移动端筛选、分享菜单与轻量确认流程。</p>
         </Drawer>
       </MicroCard>
 
@@ -180,7 +196,7 @@ export function ShowcaseMore() {
 
       <MicroCard title="进度">
         <div className="micro-progress">
-          <ProgressRing value={72} size={88} label="存储空间" />
+          <ProgressRing value={72} size={88} strokeWidth={10} label="存储空间" />
           <div className="micro-progress__bars">
             <Progress label="上传 4 / 6 个文件" value={66} />
             <Progress label="备份完成" value={100} tone="verified" />
@@ -211,6 +227,13 @@ export function ShowcaseMore() {
           onChange={(e) => setFeedback(e.target.value)}
           placeholder="说说哪里做得好（选填）"
           aria-label="补充说明"
+        />
+      </MicroCard>
+
+      <MicroCard title="密码逐位确认" extra="对比">
+        <PasswordConfirm
+          defaultValue="vellen-2026"
+          defaultConfirmValue="vellen-2025"
         />
       </MicroCard>
 

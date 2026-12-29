@@ -19,6 +19,7 @@ import {
   Input,
   LiveDot,
   NumberInput,
+  PasswordConfirm,
   PinInput,
   Progress,
   RadioGroup,
@@ -36,7 +37,12 @@ import {
   Tabs,
   Tag,
   ThemeToggle,
+  HotkeyInput,
+  Image,
   ImageGeneration,
+  Kbd,
+  SplitPane,
+  Tree,
   PromptInput,
   StreamingText,
   SuggestionChips,
@@ -45,6 +51,7 @@ import {
   ToolCall,
 } from 'vellen-ui'
 import { InboxIcon, SearchIcon, UploadCloudIcon } from '../../../src/core/icons'
+import { AI_DEMO_STUDIO_ART } from '../pages/ai/ThinkingAndImageDocPages'
 
 export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> = {
   '/docs/button': () => (
@@ -75,6 +82,15 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
   '/docs/secret-input': () => (
     <div style={{ width: 204 }}>
       <SecretInput size="sm" mono defaultValue="sk_live_98a7c4e2" readOnly />
+    </div>
+  ),
+  '/docs/password-confirm': () => (
+    <div style={{ width: 220, transform: 'scale(0.84)', transformOrigin: 'center center' }}>
+      <PasswordConfirm
+        defaultValue="moss-4290"
+        defaultConfirmValue="moss-4280"
+        showStatus={false}
+      />
     </div>
   ),
   '/docs/number-input': () => (
@@ -376,5 +392,36 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
   ),
   '/docs/suggestion-chips': () => (
     <SuggestionChips size="sm" items={['总结要点', '换个风格']} />
+  ),
+  '/docs/hotkey': () => (
+    <div className="u-row" style={{ gap: 8 }}>
+      <Kbd keys={['⌘', 'K']} />
+      <div style={{ width: 112 }}>
+        <HotkeyInput defaultValue="Mod+P" aria-label="快捷键预览" style={{ minWidth: 0, height: 30, padding: '0 8px' }} />
+      </div>
+    </div>
+  ),
+  '/docs/split-pane': () => (
+    <div style={{ width: 184, height: 64, borderRadius: 10, border: '1px solid var(--vl-hairline)', overflow: 'hidden', background: 'var(--vl-card)' }}>
+      <SplitPane
+        defaultSize={42}
+        first={<div style={{ padding: 8, fontSize: 11, color: 'var(--vl-text-muted)' }}>左栏</div>}
+        second={<div style={{ padding: 8, fontSize: 11, color: 'var(--vl-text-muted)', background: 'var(--vl-bg)', height: '100%' }}>右栏</div>}
+      />
+    </div>
+  ),
+  '/docs/tree': () => (
+    <div style={{ width: 176 }}>
+      <Tree
+        defaultExpandedIds={['a']}
+        defaultSelectedId="b"
+        nodes={[{ id: 'a', label: 'styles', children: [{ id: 'b', label: 'tokens.css' }] }]}
+      />
+    </div>
+  ),
+  '/docs/image': () => (
+    <div style={{ width: 148 }}>
+      <Image src={AI_DEMO_STUDIO_ART} alt="陶瓷杯预览" aspectRatio="16 / 10" />
+    </div>
   ),
 }

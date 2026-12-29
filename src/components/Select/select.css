@@ -14,7 +14,14 @@
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-select:active:not(:disabled) {
+    transform: scale(0.975);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-select--xs {
@@ -125,7 +132,7 @@
     align-items: center;
     flex-shrink: 0;
     color: var(--vl-text-subtle);
-    transition: transform var(--vl-dur-2) var(--vl-ease-out);
+    transition: transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-select[aria-expanded="true"] .vl-select__chevron {
@@ -179,7 +186,7 @@
     transition: background-color var(--vl-dur-1) var(--vl-ease-out);
   }
 
-  .vl-select-option[data-highlighted="true"] {
+  .vl-select-menu:not([data-mh="true"]) .vl-select-option[data-highlighted="true"] {
     background-color: var(--vl-surface-hover);
   }
 

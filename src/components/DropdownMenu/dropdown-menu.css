@@ -60,7 +60,7 @@
     transition: background-color var(--vl-dur-1) var(--vl-ease-out);
   }
 
-  .vl-menu__item[data-highlighted="true"] {
+  .vl-menu:not([data-mh="true"]) .vl-menu__item[data-highlighted="true"] {
     background-color: var(--vl-surface-hover);
   }
 
@@ -68,7 +68,7 @@
     color: var(--vl-danger-text);
   }
 
-  .vl-menu__item--danger[data-highlighted="true"] {
+  .vl-menu:not([data-mh="true"]) .vl-menu__item--danger[data-highlighted="true"] {
     background-color: var(--vl-danger-soft);
   }
 

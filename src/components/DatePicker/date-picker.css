@@ -15,7 +15,14 @@
     transition:
       border-color var(--vl-dur-2) var(--vl-ease-out),
       box-shadow var(--vl-dur-2) var(--vl-ease-out),
-      background-color var(--vl-dur-2) var(--vl-ease-out);
+      background-color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-date-trigger:active:not(:disabled) {
+    transform: scale(0.975);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-date-trigger--xs {
@@ -158,7 +165,16 @@
     background: transparent;
     color: var(--vl-text-muted);
     cursor: pointer;
-    transition: background-color var(--vl-dur-1) var(--vl-ease-out), color var(--vl-dur-1) var(--vl-ease-out);
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-date-nav-btn:active:not(:disabled) {
+    transform: scale(0.86);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   @media (hover: hover) {
@@ -219,7 +235,14 @@
     cursor: pointer;
     transition:
       background-color var(--vl-dur-1) var(--vl-ease-out),
-      border-color var(--vl-dur-1) var(--vl-ease-out);
+      border-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-date-cell:active:not(:disabled) {
+    transform: scale(0.88);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-date-cell--muted {
@@ -268,6 +291,15 @@
     font-family: var(--vl-font-ui);
     font-size: 12.5px;
     cursor: pointer;
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-month-cell:active:not(:disabled) {
+    transform: scale(0.92);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   @media (hover: hover) {

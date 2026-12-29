@@ -26,6 +26,13 @@ export {
 } from './components/Input/SecretInput'
 
 export {
+  PasswordConfirm,
+  type PasswordConfirmProps,
+  type PasswordConfirmState,
+  type PasswordConfirmStatus,
+} from './components/PasswordConfirm/PasswordConfirm'
+
+export {
   Select,
   type SelectChangeEvent,
   type SelectOptionEntry,
@@ -83,7 +90,9 @@ export {
 
 export {
   Progress,
+  ProgressRing,
   type ProgressProps,
+  type ProgressRingProps,
   type ProgressTone,
 } from './components/Progress/Progress'
 
@@ -266,3 +275,28 @@ export {
   type SuggestionChipsSize,
   type SuggestionItem,
 } from './components/SuggestionChips/SuggestionChips'
+
+export {
+  Tree,
+  type TreeNode,
+  type TreeProps,
+} from './components/Tree/Tree'
+
+export {
+  SplitPane,
+  type SplitPaneDirection,
+  type SplitPaneProps,
+} from './components/SplitPane/SplitPane'
+
+export {
+  HotkeyInput,
+  Kbd,
+  formatHotkeyTokens,
+  type HotkeyInputProps,
+  type KbdProps,
+} from './components/Hotkey/Hotkey'
+
+export {
+  Image,
+  type ImageProps,
+} from './components/Image/Image'

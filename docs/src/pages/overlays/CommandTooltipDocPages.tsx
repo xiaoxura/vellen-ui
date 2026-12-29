@@ -135,9 +135,10 @@ export function CommandPaletteDocPage() {
 const TOOLTIP_PROPS: PropRow[] = [
   { name: 'content', type: 'React.ReactNode', required: true, description: '提示主文字（传空串、null 或 false 时不渲染提示框）。' },
   { name: 'subLabel', type: 'React.ReactNode', description: '次行快捷键或补充说明（如 "⌘C · 复制链接"）。' },
+  { name: 'shortcut', type: 'string', description: '显示在主文字右侧的轻量快捷键角标（如 "⌘K"）。' },
   { name: 'side / placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: '首选弹出方向，贴近视口边缘时自动反向翻转。' },
   { name: 'sideOffset', type: 'number', default: '10', description: '提示框与触发元素边缘的像素间距。' },
-  { name: 'delay', type: 'number', default: '100', description: '首次悬停延迟毫秒数；唤醒后 350ms 内划过相邻按钮将 0ms 瞬时切换。' },
+  { name: 'delay', type: 'number', default: '100', description: '首次悬停延迟毫秒数；唤醒后 400ms 内划过相邻按钮将 0ms 无闪烁弹簧滑动切换。' },
   { name: 'disabled', type: 'boolean', default: 'false', description: '禁用提示。' },
   { name: 'children', type: 'React.ReactElement', required: true, description: '单个触发子元素，自动合并 ref 并注入 aria-describedby。' },
   { name: 'className', type: 'string', description: '提示框附加类名。' },

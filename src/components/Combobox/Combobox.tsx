@@ -9,6 +9,7 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useMenuHighlight } from '../../core/menuHighlight'
 import { CheckIcon, ChevronDownIcon, CloseIcon } from '../../core/icons'
 import { useOverlayEscape } from '../../core/overlayStack'
 import { computeSelectMenuPosition, type SelectMenuPosition } from '../Select/selectUtils'
@@ -210,6 +211,7 @@ export const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
       [multiple, selectedValues, emitValues],
     )
 
+    useMenuHighlight(menuRef, open, highlightIdx, filtered.length)
     useOverlayEscape(open, () => {
       setOpen(false)
       setQuery('')
@@ -308,7 +310,7 @@ export const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
               id={listboxId}
               role="listbox"
               aria-multiselectable={multiple || undefined}
-              className={cx('vl-combobox__menu', coords?.openUp && 'vl-combobox__menu--up')}
+              className={cx('vl-combobox__menu vl-mh-list', coords?.openUp && 'vl-combobox__menu--up')}
               style={
                 coords
                   ? {

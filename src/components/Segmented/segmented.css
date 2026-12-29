@@ -71,7 +71,15 @@
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: color var(--vl-dur-2) var(--vl-ease-out);
+    transition:
+      color var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-segmented__item:active:not(:disabled) {
+    transform: scale(0.93);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-segmented--sm .vl-segmented__item {

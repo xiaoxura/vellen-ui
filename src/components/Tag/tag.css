@@ -18,7 +18,8 @@
     transition:
       background-color var(--vl-dur-1) var(--vl-ease-out),
       border-color var(--vl-dur-1) var(--vl-ease-out),
-      color var(--vl-dur-1) var(--vl-ease-out);
+      color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   .vl-tag--sm {
@@ -33,6 +34,12 @@
     padding: 0;
     gap: 2px;
     cursor: pointer;
+  }
+
+  .vl-tag--clickable:active {
+    transform: scale(0.94);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-tag--clickable.vl-tag--closable {
@@ -151,6 +158,16 @@
     opacity: 0.65;
     cursor: pointer;
     flex-shrink: 0;
+    transition:
+      opacity var(--vl-dur-1) var(--vl-ease-out),
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
+  }
+
+  .vl-tag__close:active {
+    transform: scale(0.82);
+    transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   @media (hover: hover) {

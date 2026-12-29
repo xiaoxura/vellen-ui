@@ -3,6 +3,7 @@ import { EditorialDeskExample } from '../home/EditorialDeskExample'
 import { ReleaseStudioExample } from '../home/ReleaseStudioExample'
 import { AnalyticsApp } from './analytics'
 import { MailApp } from './mail'
+import { AiStudioApp } from './ai-studio'
 import { ShopApp } from './shop'
 
 export interface ExampleMeta {
@@ -40,6 +41,14 @@ export const EXAMPLES: readonly ExampleMeta[] = [
     description: '商品列表、详情、购物车和结账流程，购物车数量在各个页面之间同步。',
     kind: 'full',
     render: () => <ShopApp />,
+  },
+  {
+    slug: 'ai-studio',
+    title: 'AI 对话与生图工作台',
+    domain: 'AI 工作台',
+    description: '串联思考过程、工具调用、流式输出、文生图显影、文件树与拖拽分栏的完整 AI 创作界面。',
+    kind: 'full',
+    render: () => <AiStudioApp />,
   },
   {
     slug: 'release',

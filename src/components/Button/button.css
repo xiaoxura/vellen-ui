@@ -14,6 +14,8 @@
     border-style: solid;
     border-width: 1px;
     border-color: transparent;
+    outline: 2px solid transparent;
+    outline-offset: 5px;
     text-decoration: none;
     touch-action: manipulation;
     transition:
@@ -21,13 +23,20 @@
       background-color var(--vl-dur-2) var(--vl-ease-out),
       border-color var(--vl-dur-2) var(--vl-ease-out),
       opacity var(--vl-dur-2) var(--vl-ease-out),
-      box-shadow var(--vl-dur-2) var(--vl-ease-out),
-      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+      outline-color var(--vl-dur-2) var(--vl-ease-out),
+      outline-offset var(--vl-dur-3) var(--vl-ease-out),
+      transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
     will-change: transform;
   }
 
+  .vl-btn.vl-focusable:focus-visible {
+    box-shadow: none;
+    outline-color: var(--vl-accent);
+    outline-offset: 2px;
+  }
+
   .vl-btn:active:not(:disabled):not([aria-disabled="true"]) {
-    transform: scale(0.96);
+    transform: scale(0.95);
     transition-duration: var(--vl-dur-1);
     transition-timing-function: var(--vl-ease-out);
   }
@@ -52,7 +61,7 @@
   .vl-btn[data-status="loading"] .vl-btn__content,
   .vl-btn[data-status="success"] .vl-btn__content,
   .vl-btn[data-status="error"] .vl-btn__content {
-    transform: translateY(-135%);
+    transform: translateY(-14px) scale(0.9);
     opacity: 0;
   }
 
@@ -64,7 +73,7 @@
     justify-content: center;
     gap: 6px;
     pointer-events: none;
-    animation: vl-btn-morph-in var(--vl-dur-3) var(--vl-spring-snappy) both;
+    animation: vl-btn-morph-in var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy) both;
   }
 
   .vl-btn[data-status="error"] {
@@ -224,7 +233,7 @@
   @keyframes vl-btn-morph-in {
     from {
       opacity: 0;
-      transform: translateY(55%) scale(0.88);
+      transform: translateY(14px) scale(0.55);
     }
     to {
       opacity: 1;

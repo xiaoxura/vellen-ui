@@ -1,0 +1,121 @@
+@layer components {
+  .vl-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .vl-split--horizontal {
+    flex-direction: row;
+  }
+
+  .vl-split--vertical {
+    flex-direction: column;
+  }
+
+  .vl-split--dragging {
+    user-select: none;
+  }
+
+  .vl-split__pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .vl-split__pane--first {
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+
+  .vl-split__pane--second {
+    flex: 1 1 0%;
+  }
+
+  .vl-split__handle {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    touch-action: none;
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-split--horizontal > .vl-split__handle {
+    width: 12px;
+    cursor: col-resize;
+  }
+
+  .vl-split--vertical > .vl-split__handle {
+    height: 12px;
+    cursor: row-resize;
+  }
+
+  .vl-split__handle::before {
+    content: '';
+    position: absolute;
+    background-color: var(--vl-hairline);
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-split--horizontal > .vl-split__handle::before {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  .vl-split--vertical > .vl-split__handle::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .vl-split__pill {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--vl-radius-pill);
+    background-color: var(--vl-border-strong);
+    transition:
+      background-color var(--vl-dur-1) var(--vl-ease-out),
+      transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+  }
+
+  .vl-split--horizontal > .vl-split__handle > .vl-split__pill {
+    width: 4px;
+    height: 28px;
+  }
+
+  .vl-split--vertical > .vl-split__handle > .vl-split__pill {
+    width: 28px;
+    height: 4px;
+  }
+
+  @media (hover: hover) {
+    .vl-split__handle:hover::before {
+      background-color: var(--vl-accent-border);
+    }
+
+    .vl-split__handle:hover > .vl-split__pill {
+      background-color: var(--vl-accent);
+      transform: scale(1.12);
+    }
+  }
+
+  .vl-split--dragging > .vl-split__handle::before {
+    background-color: var(--vl-accent);
+  }
+
+  .vl-split--dragging > .vl-split__handle > .vl-split__pill {
+    background-color: var(--vl-accent);
+    transform: scale(1.18);
+  }
+}

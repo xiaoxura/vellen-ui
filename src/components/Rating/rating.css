@@ -33,18 +33,19 @@
   button.vl-rating__item {
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform var(--vl-spring-snappy-dur) var(--vl-spring-snappy);
+    transition: transform var(--vl-spring-bouncy-dur) var(--vl-spring-bouncy);
   }
 
   @media (hover: hover) {
     .vl-rating:not(.vl-rating--disabled) button.vl-rating__item:hover {
-      transform: scale(1.14);
+      transform: scale(1.15);
     }
   }
 
   .vl-rating:not(.vl-rating--disabled) button.vl-rating__item:active {
-    transform: scale(0.9);
+    transform: scale(0.84);
     transition-duration: var(--vl-dur-1);
+    transition-timing-function: var(--vl-ease-out);
   }
 
   .vl-rating__glyph {

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useMenuHighlight } from '../../core/menuHighlight'
 import { useOverlayEscape } from '../../core/overlayStack'
 import type { DropdownMenuEntry, DropdownMenuItem } from '../DropdownMenu/DropdownMenu'
 
@@ -41,6 +42,7 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
   }, [])
 
   useOverlayEscape(open, close)
+  useMenuHighlight(menuRef, open, highlightIdx, pos)
 
   useEffect(() => {
     if (!open) return
@@ -151,7 +153,7 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
             id={menuId}
             role="menu"
             aria-label={ariaLabel}
-            className={cx('vl-menu', menuClassName)}
+            className={cx('vl-menu vl-mh-list', menuClassName)}
             style={{ left: pos.x, top: pos.y }}
           >
             {items.map((entry, idx) => {

@@ -15,6 +15,7 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useMenuHighlight } from '../../core/menuHighlight'
 import { useOverlayEscape } from '../../core/overlayStack'
 import { computeSelectMenuPosition, type SelectMenuPosition } from '../Select/selectUtils'
 
@@ -119,6 +120,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
   }, [])
 
   useOverlayEscape(open, () => closeMenu(true))
+  useMenuHighlight(menuRef, open, highlightIdx, coords)
 
   const updatePosition = useCallback(() => {
     const trig = triggerRef.current
@@ -247,7 +249,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
             role="menu"
             aria-label={ariaLabel}
             className={cx(
-              'vl-menu',
+              'vl-menu vl-mh-list',
               align === 'end' && 'vl-menu--end',
               coords?.openUp && 'vl-menu--up',
               className,

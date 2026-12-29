@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../core/cx'
+import { useMenuHighlight } from '../../core/menuHighlight'
 import { CloseIcon, SearchIcon } from '../../core/icons'
 import { useBodyScrollLock, useFocusTrap, useOverlayEscape } from '../../core/overlayStack'
 
@@ -45,6 +46,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
 
     const panelRef = useRef<HTMLDivElement | null>(null)
     const inputRef = useRef<HTMLInputElement | null>(null)
+  const listRef = useRef<HTMLDivElement | null>(null)
     const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
 
     const setMergedRef = useCallback(
@@ -57,6 +59,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
     )
 
   useOverlayEscape(open, onClose)
+  useMenuHighlight(listRef, open, highlightIdx, query)
   useBodyScrollLock(open)
   useFocusTrap(open, panelRef)
 
@@ -177,7 +180,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
           )}
         </div>
 
-        <div id={listboxId} role="listbox" className="vl-cmd__list">
+        <div ref={listRef} id={listboxId} role="listbox" className="vl-cmd__list vl-mh-list">
           {filtered.length === 0 ? (
             <div className="vl-cmd__empty">{emptyText}</div>
           ) : (

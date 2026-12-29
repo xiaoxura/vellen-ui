@@ -1,0 +1,169 @@
+@layer components {
+  .vl-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--vl-radius-box);
+    border: 1px solid var(--vl-hairline);
+    background-color: var(--vl-fill);
+    line-height: 0;
+  }
+
+  .vl-image__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      opacity var(--vl-dur-3) var(--vl-ease-out),
+      transform var(--vl-dur-3) var(--vl-ease-out);
+  }
+
+  .vl-image__fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    color: var(--vl-text-subtle);
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-xs);
+    line-height: 1.4;
+  }
+
+  .vl-image__trigger {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .vl-image__pill {
+    padding: 4px 10px;
+    border-radius: var(--vl-radius-pill);
+    border: 1px solid var(--vl-hairline);
+    background-color: color-mix(in srgb, var(--vl-card) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--vl-text);
+    font-family: var(--vl-font-ui);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity var(--vl-dur-2) var(--vl-ease-out),
+      transform var(--vl-dur-2) var(--vl-ease-out);
+  }
+
+  @media (hover: hover) {
+    .vl-image--previewable:hover .vl-image__img {
+      transform: scale(1.025);
+    }
+
+    .vl-image--previewable:hover .vl-image__pill,
+    .vl-image--previewable:focus-within .vl-image__pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* —— Lightbox Overlay —— */
+  .vl-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vl-z-dialog);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgb(10 12 18 / 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: vl-backdrop-in var(--vl-dur-2) var(--vl-ease-out) both;
+  }
+
+  .vl-lightbox__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: min(92vw, 1080px);
+    max-height: 90dvh;
+    outline: none;
+  }
+
+  .vl-lightbox__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-end;
+  }
+
+  .vl-lightbox__btn,
+  .vl-lightbox__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: var(--vl-radius-pill);
+    background-color: rgb(255 255 255 / 0.12);
+    color: #FFFFFF;
+    font-family: var(--vl-font-ui);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--vl-dur-1) var(--vl-ease-out);
+  }
+
+  .vl-lightbox__btn {
+    padding: 0 14px;
+  }
+
+  .vl-lightbox__close {
+    width: 34px;
+    padding: 0;
+  }
+
+  @media (hover: hover) {
+    .vl-lightbox__btn:hover,
+    .vl-lightbox__close:hover {
+      background-color: rgb(255 255 255 / 0.22);
+    }
+  }
+
+  .vl-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(90dvh - 96px);
+    border-radius: var(--vl-radius-card);
+    box-shadow: var(--vl-shadow-dialog);
+    cursor: zoom-in;
+    transition: transform var(--vl-spring-dur) var(--vl-spring);
+    animation: vl-dialog-in var(--vl-spring-soft-dur) var(--vl-spring-soft) both;
+  }
+
+  .vl-lightbox__img[data-zoomed="true"] {
+    cursor: zoom-out;
+    transform: scale(1.32);
+  }
+
+  .vl-lightbox__caption {
+    font-family: var(--vl-font-ui);
+    font-size: var(--vl-font-size-sm);
+    color: rgb(255 255 255 / 0.85);
+    text-align: center;
+  }
+}

@@ -1,0 +1,193 @@
+/* ==========================================================================
+ * vellen-ui docs · AI Studio example app (ai- prefix)
+ * Uses only --vl-* semantic tokens, @media (hover: hover), and var(--vl-ms).
+ * ========================================================================== */
+
+.ai-nav-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-quota {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--vl-radius-box);
+  border: 1px solid var(--vl-hairline);
+  background-color: var(--vl-card);
+}
+
+.ai-quota__meta {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ai-quota__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vl-text);
+}
+
+@media (max-width: 860px) {
+  .ai-quota {
+    display: none;
+  }
+}
+
+.ai-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+}
+
+.ai-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ai-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ai-welcome {
+  margin: auto;
+  max-width: 560px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 18px 0;
+}
+
+.ai-welcome__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--vl-radius-box);
+  background-color: var(--vl-accent-soft);
+  color: var(--vl-accent-text);
+}
+
+.ai-welcome__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ai-welcome__desc {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--vl-text-muted);
+}
+
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ai-msg--user {
+  align-items: flex-end;
+}
+
+.ai-bubble {
+  max-width: min(82%, 520px);
+  padding: 10px 15px;
+  border-radius: 18px 18px 6px 18px;
+  background-color: var(--vl-fill);
+  color: var(--vl-text);
+  font-size: var(--vl-font-size-md);
+  line-height: 1.55;
+}
+
+.ai-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-imggen-wrap {
+  max-width: 360px;
+  width: 100%;
+}
+
+.ai-composer {
+  flex-shrink: 0;
+  padding: 12px clamp(16px, 2.5vw, 28px) 16px;
+  border-top: 1px solid var(--vl-hairline);
+  background-color: var(--vl-bg);
+}
+
+.ai-inspector {
+  height: 100%;
+  min-height: 0;
+  padding: 14px 16px;
+  background-color: var(--vl-card);
+  overflow-y: auto;
+}
+
+.ai-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.ai-gallery__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-gallery__cap {
+  font-size: 12px;
+  color: var(--vl-text-muted);
+  line-height: 1.4;
+}
+
+.ai-files {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+}
+
+@media (max-width: 980px) {
+  .ai-split {
+    flex-direction: column;
+  }
+
+  .ai-split > .vl-split__handle {
+    display: none;
+  }
+
+  .ai-split > .vl-split__pane--first {
+    min-height: 100%;
+    flex-grow: 1;
+  }
+
+  .ai-split > .vl-split__pane--second {
+    display: none;
+  }
+}

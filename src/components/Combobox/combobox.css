@@ -220,7 +220,7 @@
     transition: background-color var(--vl-dur-1) var(--vl-ease-out);
   }
 
-  .vl-combobox__option[data-highlighted="true"] {
+  .vl-combobox__menu:not([data-mh="true"]) .vl-combobox__option[data-highlighted="true"] {
     background-color: var(--vl-surface-hover);
   }
 

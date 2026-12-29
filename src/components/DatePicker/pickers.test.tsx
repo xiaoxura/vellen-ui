@@ -49,17 +49,29 @@ describe('Slider, Pagination, ColorPicker, DatePicker, Tooltip', () => {
     expect(onDateChange).toHaveBeenCalledWith('2026-12-15')
   })
 
-  it('shows portal Tooltip with subLabel on pointer enter', async () => {
+  it('shows portal Tooltip with shortcut, subLabel, and warm handoff between sibling buttons', async () => {
     const user = userEvent.setup()
     render(
-      <Tooltip content="保存设置" subLabel="⌘S" delay={0}>
-        <button type="button">保存</button>
-      </Tooltip>,
+      <div>
+        <Tooltip content="保存设置" shortcut="⌘S" subLabel="自动同步" delay={0}>
+          <button type="button">保存</button>
+        </Tooltip>
+        <Tooltip content="插入链接" shortcut="⌘K" delay={120}>
+          <button type="button">链接</button>
+        </Tooltip>
+      </div>,
     )
 
     await user.hover(screen.getByRole('button', { name: '保存' }))
-    const tip = screen.getByRole('tooltip')
-    expect(tip).toHaveTextContent('保存设置')
-    expect(tip).toHaveTextContent('⌘S')
+    const tip1 = screen.getByRole('tooltip')
+    expect(tip1).toHaveTextContent('保存设置')
+    expect(tip1).toHaveTextContent('⌘S')
+    expect(tip1).toHaveTextContent('自动同步')
+
+    // Moving straight to a sibling button triggers instant warm handoff without waiting 120ms delay
+    await user.hover(screen.getByRole('button', { name: '链接' }))
+    const tip2 = screen.getByRole('tooltip')
+    expect(tip2).toHaveTextContent('插入链接')
+    expect(tip2).toHaveAttribute('data-warm', 'true')
   })
 })

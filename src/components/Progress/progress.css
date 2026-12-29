@@ -47,4 +47,47 @@
   .vl-progress--verified .vl-progress__fill { background-color: var(--vl-verified); }
   .vl-progress--warning .vl-progress__fill { background-color: var(--vl-warning); }
   .vl-progress--danger .vl-progress__fill { background-color: var(--vl-danger); }
+
+  /* —— ProgressRing —— */
+  .vl-ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--vl-font-ui);
+    color: var(--vl-text);
+  }
+
+  .vl-ring svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  .vl-ring__track,
+  .vl-ring__bar {
+    fill: none;
+  }
+
+  .vl-ring__track {
+    stroke: var(--vl-well-2);
+  }
+
+  .vl-ring__bar {
+    stroke: var(--vl-accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--vl-spring-soft-dur) var(--vl-spring-soft);
+  }
+
+  .vl-ring--verified .vl-ring__bar { stroke: var(--vl-verified); }
+  .vl-ring--warning .vl-ring__bar { stroke: var(--vl-warning); }
+  .vl-ring--danger .vl-ring__bar { stroke: var(--vl-danger); }
+
+  .vl-ring__value {
+    position: relative;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
 }

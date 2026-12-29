@@ -158,6 +158,30 @@
     0 0 0 3.5px var(--dot-color, var(--vl-accent));
 }
 
+.site-color-dot__core--rainbow {
+  position: relative;
+  background: conic-gradient(
+    from 200deg,
+    #FF5F7E,
+    #FF9F43,
+    #FFD43B,
+    #40C057,
+    #3B82F6,
+    #9775FA,
+    #F06595,
+    #FF5F7E
+  );
+}
+
+.site-color-dot--custom[aria-pressed="true"] .site-color-dot__core--rainbow::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background-color: var(--dot-color, var(--vl-accent));
+  box-shadow: 0 0 0 1.5px var(--vl-bg);
+}
+
 /* —— Borderless Pure Icon Action Buttons —— */
 .site-icon-btn {
   display: inline-flex;
