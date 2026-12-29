@@ -87,8 +87,8 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
   '/docs/password-confirm': () => (
     <div style={{ width: 220, transform: 'scale(0.84)', transformOrigin: 'center center' }}>
       <PasswordConfirm
-        defaultValue="moss-4290"
-        defaultConfirmValue="moss-4280"
+        defaultValue="vell-2026"
+        defaultConfirmValue="vell-2025"
         showStatus={false}
       />
     </div>

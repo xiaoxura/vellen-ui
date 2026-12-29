@@ -99,7 +99,7 @@ export function App() {
 | `vellen-ui/page.css` | 可选页面级 `html`/`body` 画布底色、选区高亮与细滚动条 |
 | `vellen-ui/tailwind.css` | Tailwind CSS v4 `@theme inline` 语义颜色与字体桥接 |
 | `vellen-ui/styles/base.css` | 按需引入时的前置基础包（令牌、动效与焦点环） |
-| `vellen-ui/styles/<name>.css` | 43 份单组件样式（如 `button.css`、`table.css`、`dialog.css`） |
+| `vellen-ui/styles/<name>.css` | 56 份单组件样式（如 `button.css`、`table.css`、`password-confirm.css`） |
 
 按需最小引入示例：
 

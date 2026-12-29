@@ -119,8 +119,8 @@ const PASSWORD_CONFIRM_PROPS: PropRow[] = [
 ]
 
 export function PasswordConfirmDocPage() {
-  const [pw, setPw] = useState('moss-lantern-42')
-  const [cf, setCf] = useState('moss-lantarn-42')
+  const [pw, setPw] = useState('vellen-studio-42')
+  const [cf, setCf] = useState('vellen-stodio-42')
   const [valid, setValid] = useState(false)
 
   const handleChange = (nextPw: string, nextCf: string, st: PasswordConfirmState) => {
@@ -136,12 +136,12 @@ export function PasswordConfirmDocPage() {
     >
       <DocSection
         title="逐位定位与一键对比"
-        description="默认已填入一处第 10 位错别字（e 与 a）。点击「对比」同步查看明文，或直接点击光束内的错位字母就地修正，观察一致瞬间的翡翠绿波纹。"
+        description="默认已填入一处第 10 位错别字（u 与 o）。点击「对比」同步查看明文，或直接点击光束内的错位字母就地修正，观察一致瞬间的翡翠绿波纹。"
       >
         <Demo
           layout="block"
-          code={`const [pw, setPw] = useState('moss-lantern-42')
-const [cf, setCf] = useState('moss-lantarn-42')
+          code={`const [pw, setPw] = useState('vellen-studio-42')
+const [cf, setCf] = useState('vellen-stodio-42')
 const [valid, setValid] = useState(false)
 
 <PasswordConfirm
@@ -165,7 +165,7 @@ const [valid, setValid] = useState(false)
                     设置登录密码
                   </div>
                   <div className="u-muted" style={{ fontSize: 13, marginTop: 3 }}>
-                    用于 nora@example.com
+                    用于 studio@vellen.dev
                   </div>
                 </div>
 
@@ -189,10 +189,10 @@ const [valid, setValid] = useState(false)
                   <Button
                     size="xs"
                     variant="ghost"
-                    onClick={() => handleChange('moss-lantern-42', 'moss-lantarn-42', {
+                    onClick={() => handleChange('vellen-studio-42', 'vellen-stodio-42', {
                       status: 'mismatch',
-                      password: 'moss-lantern-42',
-                      confirm: 'moss-lantarn-42',
+                      password: 'vellen-studio-42',
+                      confirm: 'vellen-stodio-42',
                       mismatchIndex: 9,
                       mismatchIndices: [9],
                       valid: false,
@@ -203,10 +203,10 @@ const [valid, setValid] = useState(false)
                   <Button
                     size="xs"
                     variant="ghost"
-                    onClick={() => handleChange('moss-lantern-42', 'moss-lantern-42', {
+                    onClick={() => handleChange('vellen-studio-42', 'vellen-studio-42', {
                       status: 'match',
-                      password: 'moss-lantern-42',
-                      confirm: 'moss-lantern-42',
+                      password: 'vellen-studio-42',
+                      confirm: 'vellen-studio-42',
                       mismatchIndex: null,
                       mismatchIndices: [],
                       valid: true,
@@ -266,8 +266,8 @@ const [valid, setValid] = useState(false)
   compareLabel="Compare"
   hideCompareLabel="Hide"
   autoHideOnMatch={false}
-  defaultValue="moss-lantern-42"
-  defaultConfirmValue="moss-lantarn-42"
+  defaultValue="vellen-studio-42"
+  defaultConfirmValue="vellen-stodio-42"
   formatStatus={(st, min) => {
     if (st.status === 'too-short') return \`At least \${min} characters\`
     if (st.status === 'match') return 'Passwords match'
@@ -286,8 +286,8 @@ const [valid, setValid] = useState(false)
               compareLabel="Compare"
               hideCompareLabel="Hide"
               autoHideOnMatch={false}
-              defaultValue="moss-lantern-42"
-              defaultConfirmValue="moss-lantarn-42"
+              defaultValue="vellen-studio-42"
+              defaultConfirmValue="vellen-stodio-42"
               formatStatus={(st, min) => {
                 if (st.status === 'too-short') return `At least ${min} characters`
                 if (st.status === 'match') return 'Passwords match'

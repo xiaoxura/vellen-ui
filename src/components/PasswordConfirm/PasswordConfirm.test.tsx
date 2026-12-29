@@ -20,14 +20,14 @@ describe('PasswordConfirm', () => {
     expect(screen.getByRole('status')).toHaveTextContent('再输入一次以确认一致')
 
     // Too short while typing password < minLength
-    await user.type(pwInput, 'moss')
+    await user.type(pwInput, 'vell')
     expect(screen.getByRole('status')).toHaveTextContent('至少需要 8 位字符')
 
-    await user.type(pwInput, '-lantern-42')
+    await user.type(pwInput, 'en-studio-42')
     expect(screen.getByRole('status')).toHaveTextContent('再输入一次以确认一致')
 
-    // Type confirm with a typo at character 10 (0-based index 9: 'e' -> 'a')
-    await user.type(cfInput, 'moss-lantarn-42')
+    // Type confirm with a typo at character 10 (0-based index 9: 'u' -> 'o')
+    await user.type(cfInput, 'vellen-stodio-42')
     expect(screen.getByRole('status')).toHaveTextContent('第 10 位字符不一致')
     expect(pwInput).toHaveAttribute('aria-invalid', 'true')
     expect(cfInput).toHaveAttribute('aria-invalid', 'true')
@@ -44,7 +44,7 @@ describe('PasswordConfirm', () => {
     expect(screen.getByRole('button', { name: '隐藏' })).toHaveAttribute('aria-pressed', 'true')
 
     // Fix character 10 -> matches, triggers green wave, and auto-hides plaintext
-    fireEvent.change(cfInput, { target: { value: 'moss-lantern-42' } })
+    fireEvent.change(cfInput, { target: { value: 'vellen-studio-42' } })
     expect(screen.getByRole('status')).toHaveTextContent('密码一致')
     expect(beam).not.toHaveAttribute('data-visible')
     expect(pwInput.type).toBe('password')
@@ -96,8 +96,8 @@ describe('PasswordConfirm', () => {
   it('places caret at clicked character index when track has real layout width', () => {
     const { container } = render(
       <PasswordConfirm
-        defaultValue="moss-lantern-42"
-        defaultConfirmValue="moss-lantarn-42"
+        defaultValue="vellen-studio-42"
+        defaultConfirmValue="vellen-stodio-42"
       />,
     )
 

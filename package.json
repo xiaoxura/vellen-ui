@@ -47,6 +47,10 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite --config vite.docs.config.ts",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-styles.mjs",
