@@ -83,11 +83,16 @@ export {
 
 export {
   Progress,
-  Skeleton,
   type ProgressProps,
   type ProgressTone,
-  type SkeletonProps,
 } from './components/Progress/Progress'
+
+export {
+  Skeleton,
+  type SkeletonAnimation,
+  type SkeletonProps,
+  type SkeletonVariant,
+} from './components/Skeleton/Skeleton'
 
 export {
   Table,

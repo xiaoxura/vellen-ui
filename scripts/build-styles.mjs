@@ -28,6 +28,7 @@ const COMPONENT_CSS_ENTRIES = [
   { name: 'group', path: 'components/Group/group.css' },
   { name: 'avatar', path: 'components/Avatar/avatar.css' },
   { name: 'progress', path: 'components/Progress/progress.css' },
+  { name: 'skeleton', path: 'components/Skeleton/skeleton.css' },
   { name: 'table', path: 'components/Table/table.css', deps: ['selection'] },
   { name: 'code-block', path: 'components/CodeBlock/code-block.css' },
   { name: 'tooltip', path: 'components/Tooltip/tooltip.css' },

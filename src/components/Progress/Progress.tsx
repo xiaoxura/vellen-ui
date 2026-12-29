@@ -49,22 +49,3 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
   },
 )
 Progress.displayName = 'Progress'
-
-export interface SkeletonProps extends React.HTMLAttributes<HTMLSpanElement> {
-  width?: number | string
-  height?: number | string
-  circle?: boolean
-}
-
-export const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
-  ({ width = '100%', height = 14, circle = false, className, style, ...props }, ref) => (
-    <span
-      ref={ref}
-      aria-hidden="true"
-      className={cx('vl-skeleton', circle && 'vl-skeleton--circle', className)}
-      style={{ width, height, ...style }}
-      {...props}
-    />
-  ),
-)
-Skeleton.displayName = 'Skeleton'

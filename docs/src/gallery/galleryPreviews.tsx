@@ -342,10 +342,9 @@ export const GALLERY_PREVIEWS: Readonly<Record<string, () => React.ReactNode>> =
   ),
   '/docs/skeleton': () => (
     <div className="u-row" style={{ width: 196, flexWrap: 'nowrap', gap: 10 }}>
-      <Skeleton circle width={28} height={28} />
-      <div className="u-stack-sm" style={{ flex: 1 }}>
-        <Skeleton width="60%" height={10} />
-        <Skeleton width="90%" height={10} />
+      <Skeleton variant="circle" width={30} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <Skeleton lines={2} lineGap={7} height={10} />
       </div>
     </div>
   ),

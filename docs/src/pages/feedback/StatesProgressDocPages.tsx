@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import {
+  Avatar,
   Badge,
   Button,
   Card,
   CardContent,
   EmptyState,
   Progress,
+  Segmented,
   Skeleton,
   Spinner,
   type ProgressTone,
+  type SkeletonAnimation,
   toast,
 } from 'vellen-ui'
 import { InboxIcon, SearchIcon } from '../../../../src/core/icons'
@@ -168,60 +171,164 @@ export function ProgressDocPage() {
 }
 
 const SKELETON_PROPS: PropRow[] = [
-  { name: 'width', type: 'number | string', default: "'100%'", description: '宽度（数字默认补 px，字符串支持百分比如 "65%"）。' },
-  { name: 'height', type: 'number | string', default: '14', description: '高度。' },
-  { name: 'circle', type: 'boolean', default: 'false', description: '设为 true 时渲染正圆占位（适合头像骨架）。' },
+  { name: 'variant', type: "'text' | 'circle' | 'rect' | 'pill'", default: "'text'", description: '几何形状：文字行（text）、正圆头像（circle）、媒体/卡片方块（rect）、胶囊按钮（pill）。' },
+  { name: 'width', type: 'number | string', description: '宽度（数字默认 px，字符串支持 % 等）。text/rect 默认 100%，circle 默认 40，pill 默认 88。' },
+  { name: 'height', type: 'number | string', description: '高度。默认：text 13、rect 96、pill 32，circle 默认与宽度相等。' },
+  { name: 'circle', type: 'boolean', default: 'false', description: 'variant="circle" 的简写（向后兼容）。' },
+  { name: 'lines', type: 'number', default: '1', description: 'variant="text" 时渲染的行数，大于 1 时末行自动缩短至 68%。' },
+  { name: 'lineGap', type: 'number', default: '10', description: '多行文字骨架之间的垂直间距（px）。' },
+  { name: 'animation', type: "'shimmer' | 'pulse' | 'none'", default: "'shimmer'", description: '动效模式：斜向流光扫过（shimmer）、柔和呼吸（pulse）或静止底色（none）。' },
+  { name: 'radius', type: 'number | string', description: '自定义圆角覆盖值。' },
 ]
 
 export function SkeletonDocPage() {
+  const [loading, setLoading] = useState(true)
+  const [anim, setAnim] = useState<SkeletonAnimation>('shimmer')
+
   return (
     <DocPage
       title="Skeleton 骨架屏"
-      lead="在异步内容加载完成前预先撑开版面尺寸的柔和流光占位块，避免数据返回时页面跳动。"
+      lead="在异步内容到达前预先勾勒版面轮廓，等数据返回后原地替换不跳动；支持文字多行、圆形头像、媒体块、胶囊按钮及三种动效模式。"
     >
       <DocSection
-        title="占位与内容对比"
-        description="并排对比加载中的圆形与文本条骨架，以及加载完成后的真实名片卡片。"
+        title="四种形状"
+        description="text 为单行文字、circle 为头像、rect 为图片或卡片块、pill 为胶囊按钮或标签。"
       >
         <Demo
           layout="block"
-          code={`<div className="u-row">
-  <Skeleton circle width={38} height={38} />
-  <div className="u-stack-sm" style={{ flex: 1 }}>
-    <Skeleton width="45%" height={14} />
-    <Skeleton width="72%" height={12} />
-  </div>
-</div>`}
+          code={`<Skeleton width="55%" />
+<Skeleton variant="circle" width={44} />
+<Skeleton variant="rect" width={200} height={112} />
+<Skeleton variant="pill" width={96} />`}
         >
-          <div className="u-grid-2">
-            <Card aria-busy="true">
-              <CardContent className="u-stack">
-                <div className="u-row" style={{ flexWrap: 'nowrap', gap: 12 }}>
-                  <Skeleton circle width={38} height={38} />
-                  <div className="u-stack-sm" style={{ flex: 1 }}>
-                    <Skeleton width="45%" height={14} />
-                    <Skeleton width="72%" height={12} />
-                  </div>
-                </div>
-                <Skeleton width="100%" height={12} />
-                <Skeleton width="84%" height={12} />
-              </CardContent>
-            </Card>
+          <div className="u-stack" style={{ maxWidth: 420, margin: '0 auto' }}>
+            <Skeleton width="55%" />
+            <div className="u-row" style={{ gap: 14 }}>
+              <Skeleton variant="circle" width={36} />
+              <Skeleton variant="circle" width={48} />
+              <Skeleton variant="pill" width={92} />
+              <Skeleton variant="pill" width={68} height={26} />
+            </div>
+            <Skeleton variant="rect" width={220} height={112} />
+          </div>
+        </Demo>
+      </DocSection>
 
-            <Card>
+      <DocSection
+        title="多行段落与动效模式"
+        description="通过 lines 一键生成段落骨架（末行自动收短至 68%），可在流光、呼吸与静止三种模式间切换。"
+      >
+        <Demo
+          layout="block"
+          code={`<Skeleton lines={4} animation="shimmer" />`}
+        >
+          <div className="u-stack" style={{ maxWidth: 480, margin: '0 auto' }}>
+            <div>
+              <Segmented<SkeletonAnimation>
+                size="sm"
+                aria-label="骨架屏动效模式"
+                value={anim}
+                onChange={setAnim}
+                options={[
+                  { value: 'shimmer', label: '斜向流光' },
+                  { value: 'pulse', label: '柔和呼吸' },
+                  { value: 'none', label: '静止底色' },
+                ]}
+              />
+            </div>
+            <Skeleton lines={4} animation={anim} />
+          </div>
+        </Demo>
+      </DocSection>
+
+      <DocSection
+        title="加载态与真实内容切换"
+        description="按真实内容的轮廓拼接骨架并在外层卡片标注 aria-busy，点击按钮体验原地切换。"
+      >
+        <Demo
+          layout="block"
+          code={`<Card aria-busy={loading}>
+  <CardContent className="u-stack">
+    {loading ? (
+      <>
+        <div className="u-row" style={{ flexWrap: 'nowrap', gap: 12 }}>
+          <Skeleton variant="circle" width={40} />
+          <Skeleton lines={2} width="58%" />
+        </div>
+        <Skeleton variant="rect" height={110} />
+        <Skeleton lines={3} />
+      </>
+    ) : (
+      /* 真实卡片内容 */
+    )}
+  </CardContent>
+</Card>`}
+        >
+          <div className="u-stack" style={{ maxWidth: 440, margin: '0 auto' }}>
+            <Card aria-busy={loading}>
               <CardContent className="u-stack">
-                <div className="u-between">
-                  <div>
-                    <div style={{ fontWeight: 650 }}>林知微 · 产品设计师</div>
-                    <div className="u-muted">更新于 12 分钟前</div>
-                  </div>
-                  <Badge size="sm" variant="verified">在线</Badge>
-                </div>
-                <div style={{ fontSize: 13.5, lineHeight: 1.6 }}>
-                  已完成新版本按钮圆角、无边框输入框与首页微卡片排版校对。
-                </div>
+                {loading ? (
+                  <>
+                    <div className="u-row" style={{ flexWrap: 'nowrap', gap: 12 }}>
+                      <Skeleton variant="circle" width={40} />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <Skeleton lines={2} lineGap={8} width="62%" />
+                      </div>
+                      <Skeleton variant="pill" width={54} height={24} />
+                    </div>
+                    <Skeleton variant="rect" height={108} />
+                    <Skeleton lines={3} />
+                    <div className="u-row" style={{ gap: 8 }}>
+                      <Skeleton variant="pill" width={88} height={32} />
+                      <Skeleton variant="pill" width={72} height={32} />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="u-row" style={{ flexWrap: 'nowrap', gap: 12 }}>
+                      <Avatar name="林知微" size="md" />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontWeight: 650 }}>林知微 · 产品设计师</div>
+                        <div className="u-muted">更新于 3 分钟前</div>
+                      </div>
+                      <Badge size="sm" variant="verified">已发布</Badge>
+                    </div>
+                    <div
+                      style={{
+                        height: 108,
+                        borderRadius: 'var(--vl-radius-box)',
+                        background:
+                          'linear-gradient(125deg, var(--vl-accent-soft), color-mix(in srgb, var(--vl-verified) 14%, var(--vl-card)))',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: 13.5,
+                        fontWeight: 600,
+                        color: 'var(--vl-accent-text)',
+                      }}
+                    >
+                      vellen-ui 2.0 视觉规范预览图
+                    </div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.62, color: 'var(--vl-text-muted)' }}>
+                      已完成胶囊控件、表格跟随高亮、浮起白底侧栏导航以及 6 个 AI 交互组件的浅深色走查。
+                    </div>
+                    <div className="u-row" style={{ gap: 8 }}>
+                      <Button size="sm" variant="primary" onClick={() => toast.success('已打开预览')}>
+                        查看详情
+                      </Button>
+                      <Button size="sm" variant="secondary" onClick={() => toast.info('链接已复制')}>
+                        分享
+                      </Button>
+                    </div>
+                  </>
+                )}
               </CardContent>
             </Card>
+            <div>
+              <Button size="sm" variant="secondary" onClick={() => setLoading((v) => !v)}>
+                {loading ? '切换为已加载内容' : '回到加载骨架'}
+              </Button>
+            </div>
           </div>
         </Demo>
       </DocSection>
@@ -229,12 +336,13 @@ export function SkeletonDocPage() {
       <DocSection title="API">
         <PropsTable
           title="SkeletonProps"
-          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，支持 ref 转发"
+          extendsNote="继承 React.HTMLAttributes<HTMLSpanElement>，ref 转发至 <span>"
           rows={SKELETON_PROPS}
         />
         <A11yNotes
           items={[
-            <>单个骨架节点标记 <code>aria-hidden=&quot;true&quot;</code>，建议在父级加载容器上添加 <code>aria-busy=&quot;true&quot;</code>；减弱动效模式下流光动画自动静止。</>,
+            <>单个骨架节点自带 <code>aria-hidden=&quot;true&quot;</code>，不暴露给读屏也不参与键盘焦点。</>,
+            <>建议在父级加载容器标注 <code>aria-busy=&quot;true&quot;</code>，数据到达后移除；减弱动效环境下自动停在静态底色。</>,
           ]}
         />
       </DocSection>

@@ -47,27 +47,4 @@
   .vl-progress--verified .vl-progress__fill { background-color: var(--vl-verified); }
   .vl-progress--warning .vl-progress__fill { background-color: var(--vl-warning); }
   .vl-progress--danger .vl-progress__fill { background-color: var(--vl-danger); }
-
-  /* —— Skeleton —— */
-  .vl-skeleton {
-    display: block;
-    border-radius: var(--vl-radius-sm);
-    background: linear-gradient(
-      90deg,
-      var(--vl-skeleton-base) 25%,
-      var(--vl-skeleton-shine) 50%,
-      var(--vl-skeleton-base) 75%
-    );
-    background-size: 200% 100%;
-    animation: vl-shimmer calc(1500ms * var(--vl-ms)) ease-in-out infinite;
-  }
-
-  .vl-skeleton--circle {
-    border-radius: 9999px;
-  }
-
-  @keyframes vl-shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
 }
